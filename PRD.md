@@ -29,9 +29,9 @@ This is a polished draft with intentional content slots. The founder will supply
 
 **Working positioning:** a social media creative agency that edits video, builds landing pages, and helps plan and review content.
 
-**Working headline:** “Make the video. Plan what’s next.”
+**Working headline:** “Edit social video. Plan your next post.”
 
-**Supporting message:** Autogrow edits video, builds landing pages, and helps clients plan what to publish. The team reviews audience response to guide the next round of content.
+**Supporting message:** Autogrow edits short- and long-form social video, builds landing pages, and helps clients plan what to publish. The team reviews views, watch time, and clicks to guide the next round of content.
 
 **Voice:** confident but not grandiose; specific, warm, plain-spoken, and craft-aware. Avoid guaranteed virality, vague growth promises, empty superlatives, and generic urgency.
 
@@ -97,13 +97,13 @@ Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current 
 
 ## 9. Visual and interaction direction
 
-**Aesthetic:** an independent edit suite / production notebook. Think precise frame marks, timecode, restrained editorial layouts, tactile paper/grain, and short production annotations. Keep the mood intentional and grounded in the work. Use the supplied structural reference as a guide, not a mandate.
+**Aesthetic:** a small post-production studio. Use a dark neutral work surface, quiet dividers, a restrained green from the draft logo, and frame marks around the showreel and portfolio slots. Keep labels readable and let approved client work carry the visual detail.
 
 - Dark first: near-black olive charcoal surfaces, warm off-white text, muted neutral labels, one acid-green accent sampled loosely from the draft mark.
 - Two type families only: Geist for display/body; DM Mono for metadata and production annotations.
-- Uneven editorial composition and varied media aspect ratios; avoid uniform three-card feature rows, generic blobs, stock imagery, fake client logos, and unearned claims.
-- React Bits free components support selected interactions: DarkVeil adds a restrained green shader behind the hero, CardNav provides the expandable navigation, Magnet gives the contact CTA a small cursor pull, and ProfileCard frames team placeholders. Keep the shader confined to the hero and tune it for mobile and reduced-motion settings; portfolio media remains the visual priority. Keep copied source in the repo and respect each component’s license.
-- Motion should clarify hierarchy and feedback. Respect `prefers-reduced-motion`; do not use cursor hijacking or scroll-jacking.
+- Use varied media aspect ratios; avoid empty decorative backgrounds, stock imagery, fake client logos, and unearned claims.
+- React Bits CardNav handles navigation and ProfileCard frames team placeholders. Keep interactions simple and respect `prefers-reduced-motion`.
+- Use motion only when it clarifies a change or interaction. Do not use cursor hijacking or scroll-jacking.
 
 ## 10. Technical requirements
 

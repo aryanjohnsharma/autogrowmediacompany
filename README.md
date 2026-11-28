@@ -4,7 +4,7 @@
 
 # Autogrow Media Company
 
-**Make good work travel.**
+**Make the video. Plan what’s next.**
 
 Video editing · Landing pages · End-to-end content partnership
 
@@ -20,17 +20,17 @@ Video editing · Landing pages · End-to-end content partnership
 
 ---
 
-An independent creative partner for brands that want their ideas to move people. This repository contains the first website draft: an editorial, portfolio-led experience with room for real work, real people and proof that can be verified.
+Autogrow edits social video, builds landing pages, and helps teams plan content. This repository contains the first website draft, with clear slots for approved work, client feedback, results, and team details.
 
 > The logo, portfolio entries, client proof and team details currently include draft or placeholder material. Replace these with approved assets before launch. The enquiry form is a UI prototype and does not send data yet.
 
 ## The feel
 
-- A dark-first, warm charcoal interface with a restrained green accent drawn from the draft identity.
-- Geist for clear, modern display and body copy; DM Mono for production notes and metadata.
-- A production-notebook language: timecodes, frame marks, aspect ratios, tactile grain and generous editorial spacing.
-- A light-mode switch, responsive CardNav, subtle scroll reveals, and a filterable work index.
-- React Bits’ free DarkVeil on the hero, CardNav for navigation, Magnet for a restrained CTA interaction, and ProfileCard for the team placeholders.
+- A dark-first charcoal interface with the green from the draft logo reserved for key actions.
+- Geist for headings and body copy; DM Mono for production notes and metadata.
+- Frame marks and aspect ratios around the showreel and portfolio slots.
+- A light-mode switch, responsive CardNav, and a filterable work index.
+- React Bits’ CardNav and static ProfileCard placeholders for the team.
 - Team photos, portfolio videos, client proof, and outcomes remain labelled placeholders until approved assets are provided.
 - Reduced-motion support and no autoplaying video.
 
@@ -58,7 +58,7 @@ Other launch content and acceptance criteria live in [PRD.md](PRD.md). The draft
 
 ## Stack
 
-React · Vite · CSS · Lucide and Hugeicons · React Bits (free DarkVeil, CardNav, Magnet and ProfileCard components). Fonts load from Google Fonts in this draft. The scroll reveal uses the browser Intersection Observer API. React Bits components are copied into `src/components` and kept reviewable. The project registry is configured in `components.json`. If adding other React Bits components, retain their license and source attribution as applicable.
+React · Vite · CSS · Lucide · React Bits (free CardNav and ProfileCard components). Fonts load from Google Fonts in this draft. React Bits components are copied into `src/components` and kept reviewable. The project registry is configured in `components.json`. If adding other React Bits components, retain their license and source attribution as applicable.
 
 ## Before launch
 
@@ -68,6 +68,10 @@ React · Vite · CSS · Lucide and Hugeicons · React Bits (free DarkVeil, CardN
 - [ ] Connect the form to the selected inbox or CRM and add real success/error states.
 - [ ] Add privacy/terms links and confirm any analytics/consent requirements.
 - [ ] Confirm copy, mobile layout, keyboard states, reduced motion and social preview.
+
+## Credit
+
+The design review follows guidance from [unslop by Damir Sokolovsky](https://github.com/heydamir/unslop), licensed under CC BY 4.0.
 
 <div align="center">
 
