@@ -91,7 +91,7 @@ function App() {
         <div className="hero-intro">
           <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
           <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
-          <div className="hero-actions reveal delay-2"><CallCta className="call-cta-hero" href="#contact" label="Talk about a project"/><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
+          <div className="hero-actions reveal delay-2"><CallCta className="call-cta-hero" href={CAL_BOOKING_URL || undefined} label="Talk about a project" hoverLabel="Let’s talk!" disabled={!CAL_BOOKING_URL}/><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
