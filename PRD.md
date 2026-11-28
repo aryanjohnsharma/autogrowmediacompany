@@ -13,11 +13,11 @@ This is a polished draft with intentional content slots. The founder will supply
 - Communicate the three offers and how they connect within the first screen and a short scroll.
 - Establish an ownable visual identity that feels considered, direct, and human rather than template-led.
 - Give future visitors enough evidence to assess craft and fit: work samples, process, real people, quotes, and substantiated results.
-- Drive qualified enquiries through one clear primary path: a short project enquiry.
+- Drive qualified conversations through one clear primary path: book a Google Meet through Cal.com.
 - Work well on mobile, support keyboard and reduced-motion preferences, and offer dark and light themes.
 - Make the draft easy to complete by replacing labelled placeholders without redesigning the page.
 
-**Launch acceptance:** all `[PLACEHOLDER]` content is either replaced with founder-approved material or removed; sample media links load and have poster/fallback states; contact form submits to the chosen inbox/CRM; responsive layouts and theme toggle work; no fabricated claims remain; final logo and legal/privacy links are supplied.
+**Launch acceptance:** all `[PLACEHOLDER]` content is either replaced with founder-approved material or removed; sample media links load and have poster/fallback states; the booking CTA opens the approved Cal.com event and its Google Meet flow; responsive layouts and theme toggle work; no fabricated claims remain; final logo and legal/privacy links are supplied.
 
 ## 3. Audience
 
@@ -40,11 +40,11 @@ This is a polished draft with intentional content slots. The founder will supply
 ### In scope for this first release
 
 - One responsive, single-page marketing site with sticky navigation and anchor links.
-- Hero with direct value proposition, primary enquiry CTA, secondary work CTA, and a featured reel slot.
+- Hero with direct value proposition, primary booking CTA, secondary work CTA, and a featured reel slot.
 - Filterable selected-work grid with video/page types and labelled media placeholders.
 - Point-of-view narrative, three service descriptions, and a three-step working loop.
 - Testimonial, verified metric, client logo, and team placeholders.
-- Enquiry form UI with name, work email, service interest, optional context, confirmation state.
+- Cal.com booking callout with a direct event link for scheduling a Google Meet. No on-site lead form.
 - Dark theme on first visit, user-controlled light/dark toggle.
 - Minimal footer and essential navigation.
 - Master PRD and project README.
@@ -65,7 +65,7 @@ This is a polished draft with intentional content slots. The founder will supply
 6. **Approach:** find the signal → make the thing → read the room. Avoid implying guaranteed reach or sales.
 7. **Proof:** real quote with named/approved attribution; validated metrics with context and time period; client marks used with permission.
 8. **Team:** founder and collaborators with approved names, roles, short bios, and portraits.
-9. **Enquiry:** quick lead form with clear labels and success/error states; route to approved CRM/email endpoint.
+9. **Booking:** a concise Cal.com callout links directly to the approved event page, where visitors can select a time for a Google Meet. Do not collect lead details in an on-site form.
 10. **Footer:** split brand-and-link directory, centered copyright, then a full-bleed mountain photo with an oversized bold wordmark between the base photo and its matching transparent foreground cutout. Keep privacy/terms links for when policy details are supplied.
 
 ## 7. Content and asset slots
@@ -79,7 +79,7 @@ This is a polished draft with intentional content slots. The founder will supply
 | Company location | Hero metadata | Add only when confirmed by the company |
 | Client proof | Proof section | Exact quote, name, role, company, consent; verified metric, baseline, period, source |
 | Team | Team section | Name, role, approved bio, portrait, alt text |
-| Contact details | Footer and form | Email address, CRM/form endpoint, response-time expectation |
+| Booking details | Contact section | Approved Cal.com event URL and confirmation that it creates a Google Meet |
 | Brand system | CSS tokens | Final SVG logo, chosen green value, light-mode approval, any usage rules |
 | Legal | Footer | Privacy notice, terms if needed, cookie/analytics disclosure if applicable |
 | Footer mountain photo | `public/northeast-mountain.jpg` | User-provided Northeast India landscape |
@@ -93,7 +93,7 @@ Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current 
 - Mobile menu opens/closes by button and navigation selection, with correct accessible labels and focus behavior.
 - Work filters show the matching entries and expose selected state to assistive technology.
 - Video cards must open/play only after a valid unlisted URL and poster are added. Use privacy-appropriate embed settings and do not autoplay with sound.
-- Contact form validates name and email, announces submission result accessibly, and sends data only after a real endpoint is configured. Current local draft only shows a confirmation state and does not transmit data.
+- Booking CTA uses the approved Cal.com event URL and opens the scheduling flow accessibly. While no URL is configured, show a disabled placeholder CTA with a clear note; never invent a booking URL.
 - Navigation anchors use smooth scrolling where motion is allowed.
 - Scroll reveals are subtle, one-time, and fall back to visible content for reduced motion or unsupported observers.
 
@@ -110,15 +110,15 @@ Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current 
 ## 10. Technical requirements
 
 - React + Vite single-page frontend; current draft uses plain CSS and Lucide icons.
-- Responsive layout from narrow phones through desktop; semantic landmarks, heading hierarchy, form labels, visible focus styles, 44px touch targets where practical, contrast checks.
+- Responsive layout from narrow phones through desktop; semantic landmarks, heading hierarchy, visible focus styles, 44px touch targets where practical, contrast checks.
 - Lazy-load below-the-fold media and use poster images/reserved aspect ratios to limit layout shift.
 - Build titles, description, theme color, favicon, Open Graph metadata, and social preview before public launch.
-- Keep secrets and form credentials out of client code.
-- Verify production build and manual keyboard/mobile/theme/media/form flows before release.
+- Keep secrets out of client code.
+- Verify production build and manual keyboard/mobile/theme/media/booking flows before release.
 
 ## 11. Analytics and measurement
 
-Add analytics only after selecting a provider and documenting consent/privacy needs. Candidate events: `work_filter_selected`, `work_sample_opened`, `contact_cta_clicked`, `enquiry_form_started`, `enquiry_form_submitted`. Primary KPI: qualified enquiries. Supporting measures: work sample engagement, CTA-to-form-start, form completion, and source attribution. Define a baseline before judging performance; do not optimize for raw views alone.
+Add analytics only after selecting a provider and documenting consent/privacy needs. Candidate events: `work_filter_selected`, `work_sample_opened`, `contact_cta_clicked`, `booking_link_opened`. Primary KPI: qualified booked conversations. Supporting measures: work sample engagement, booking CTA clicks, completed bookings where measurable, and source attribution. Define a baseline before judging performance; do not optimize for raw views alone.
 
 ## 12. Risks and dependencies
 
@@ -142,7 +142,7 @@ Add analytics only after selecting a provider and documenting consent/privacy ne
 - [ ] Replace draft logo and confirm dark/light logo variants.
 - [ ] Add at least 3 approved portfolio entries with links and posters.
 - [ ] Replace/remove all people, quote, logo, and metric placeholders.
-- [ ] Connect form endpoint and verify accessible success/error feedback.
+- [ ] Add the approved Cal.com event URL and verify the Google Meet booking flow.
 - [ ] Add privacy/legal content and analytics only if approved.
 - [ ] Check mobile, keyboard, reduced motion, contrast, and external link behavior.
 - [ ] Verify metadata/social preview, production build, and deployment URL.

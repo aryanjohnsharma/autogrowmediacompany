@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, CheckIcon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, Calendar03Icon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import CardNav from './components/CardNav';
 import ProfileCard from './components/ProfileCard';
 import './styles.css';
@@ -13,7 +13,6 @@ const ArrowDownRight = makeIcon(ArrowDownRight01Icon);
 const ArrowRight = makeIcon(ArrowRight01Icon);
 const ArrowUp = makeIcon(ArrowUp01Icon);
 const ArrowUpRight = makeIcon(ArrowUpRight01Icon);
-const Check = makeIcon(CheckIcon);
 const ChevronDown = makeIcon(ArrowDown01Icon);
 const Instagram = makeIcon(InstagramIcon);
 const Linkedin = makeIcon(LinkedinIcon);
@@ -21,6 +20,8 @@ const Moon = makeIcon(Moon01Icon);
 const Play = makeIcon(PlayIcon);
 const Sun = makeIcon(Sun03Icon);
 const Youtube = makeIcon(YoutubeIcon);
+const Calendar = makeIcon(Calendar03Icon);
+const CAL_BOOKING_URL = ''; // Add the live Cal.com event URL here when it is ready.
 
 const work = [
   { n: '01', type: 'Short-form video', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
@@ -32,7 +33,6 @@ const work = [
 function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
-  const [sent, setSent] = useState(false);
   const audioContext = useRef(null);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
@@ -117,7 +117,22 @@ function App() {
 
       <section className="team section-pad" id="team"><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">06</span> / The team</p><h2>People you’ll<br/><em>work with</em></h2><p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p></div><div className="team-grid">{[['[Name]','[Role]'],['[Name]','[Role]'],['[Name]','[Role]']].map(([n,r],i)=><article className={`team-card reveal team-card-${i}`} key={i}><ProfileCard name={n} title={r} theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/><div className="team-meta"><b>Person slot / 0{i+1}</b><span>Portrait and bio pending</span></div></article>)}</div><p className="team-foot">Names, roles, and portraits to come</p></section>
 
-      <section className="contact section-pad" id="contact"><div className="contact-left reveal"><p className="eyebrow"><span className="section-no">07</span> / Contact</p><h2>What are you<br/>working <em>on?</em></h2><p>Tell us what you’re making and where you need help. A rough brief is enough to start.</p><div className="contact-extra"><span>Video editing</span><span>Landing pages</span><span>Content guidance</span></div></div><form className="contact-form reveal" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Your name<input required name="name" placeholder="Name"/></label><label>Work email<input required name="email" type="email" placeholder="you@company.com"/></label><label>What do you need?<select defaultValue=""><option value="" disabled>Select a service</option><option>Video editing</option><option>Landing page</option><option>Ongoing content support</option><option>Something else</option></select></label><label>Project details <span className="optional">Optional</span><textarea rows="3" placeholder="What are you making? What would you like help with?"/></label><button className="button button-lime submit" type="submit">{sent ? <>Demo submitted <Check size={16}/></> : <>Send enquiry <ArrowUpRight size={16}/></>}</button><span className="form-note">Form preview · Connect to email or CRM before launch</span></form></section>
+      <section className="contact section-pad" id="contact">
+        <div className="contact-left reveal">
+          <p className="eyebrow"><span className="section-no">07</span> / Contact</p>
+          <h2>Let’s talk<br/><em>about the work.</em></h2>
+          <p>Choose a time to talk through the project, the page, or what to make next.</p>
+        </div>
+        <div className="contact-booking reveal">
+          <div className="contact-booking-kicker"><Calendar size={17}/><span>CAL.COM / GOOGLE MEET</span></div>
+          <h3>Book a time.</h3>
+          <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
+          {CAL_BOOKING_URL
+            ? <a className="button button-lime" href={CAL_BOOKING_URL} target="_blank" rel="noreferrer">Book a Google Meet <ArrowUpRight size={16}/></a>
+            : <button className="button button-lime" type="button" disabled>Cal.com link coming soon <ArrowUpRight size={16}/></button>}
+          {!CAL_BOOKING_URL && <span className="contact-booking-note">The booking button will be live when the Cal.com event link is added.</span>}
+        </div>
+      </section>
     </main>
     <footer className="footer">
       <div className="footer-directory">
