@@ -4,7 +4,7 @@
 
 ## 1. Product summary
 
-Build a distinctive, conversion-focused website for Autogrow Media Company, an independent creative partner helping brands make more effective content. The site should explain and sell three connected offers: video editing, landing pages, and ongoing end-to-end content guidance and production. It should make the quality and approach tangible through a portfolio-led story, then make starting a conversation easy.
+Build a clear, conversion-focused website for Autogrow Media Company, a social media creative agency. The site should explain three connected offers: video editing, landing pages, and ongoing content planning and guidance. It should show approved work and make it easy to start a conversation.
 
 This is a polished draft with intentional content slots. The founder will supply final company details, identity assets, team information, portfolio links (Vimeo or unlisted YouTube), testimonials, and verified outcomes. No customer, result, or endorsement is to be invented.
 
@@ -27,11 +27,11 @@ This is a polished draft with intentional content slots. The founder will supply
 
 ## 4. Positioning and message
 
-**Working positioning:** an independent creative partner that connects the idea, the edit, the page, and the next iteration.
+**Working positioning:** a social media creative agency that edits video, builds landing pages, and helps plan and review content.
 
-**Working headline:** “Make good work travel.”
+**Working headline:** “Make the video. Plan what’s next.”
 
-**Supporting message:** Autogrow turns ideas into video, pages, and a content system that gives people a reason to stop, stay, and take action.
+**Supporting message:** Autogrow edits video, builds landing pages, and helps clients plan what to publish. The team reviews audience response to guide the next round of content.
 
 **Voice:** confident but not grandiose; specific, warm, plain-spoken, and craft-aware. Avoid guaranteed virality, vague growth promises, empty superlatives, and generic urgency.
 
@@ -60,7 +60,7 @@ This is a polished draft with intentional content slots. The founder will supply
 1. **Navigation:** temporary wordmark, Work, What we do, Approach, About, Let’s talk; accessible theme toggle; mobile menu.
 2. **Hero:** headline under 12 words; supporting copy; CTA to contact and CTA to work; showreel placeholder with explicit pending label. Trust cues must be real; current year and independent positioning can remain factual once confirmed.
 3. **Work:** editorial portfolio, not generic cards. Provide 9:16 and 16:9 framing, category labels, titles and link slots. Filters: all, video, pages. A media item is not marked playable until its URL exists.
-4. **Point of view:** explain that effective content is purposeful and attention is earned through story/craft.
+4. **The brief:** explain how the audience and goal shape the content, then how response data informs the next round.
 5. **Services:** video editing; landing pages; ongoing content partnership, including guidance, production, distribution learning, and iteration.
 6. **Approach:** find the signal → make the thing → read the room. Avoid implying guaranteed reach or sales.
 7. **Proof:** real quote with named/approved attribution; validated metrics with context and time period; client marks used with permission.
