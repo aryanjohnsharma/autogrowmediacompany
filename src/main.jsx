@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, CheckIcon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
@@ -33,14 +33,43 @@ function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
   const [sent, setSent] = useState(false);
+  const audioContext = useRef(null);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
+  const playButtonSound = event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+
+    const context = audioContext.current || (audioContext.current = new AudioContext());
+    const play = () => {
+      const now = context.currentTime;
+      const primary = button.matches('.button-lime, .card-nav__cta');
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(primary ? 620 : 780, now);
+      oscillator.frequency.exponentialRampToValueAtTime(primary ? 390 : 510, now + 0.045);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(primary ? 0.022 : 0.016, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.06);
+    };
+
+    if (context.state === 'suspended') context.resume().then(play).catch(() => {});
+    else play();
+  };
   const navigationItems = [
     { label: 'Work', description: 'Video and landing page samples.', links: [{ label: 'Selected work', href: '#work' }, { label: 'How we work', href: '#approach' }] },
     { label: 'Services', description: 'Editing, landing pages, and content guidance.', links: [{ label: 'Video editing', href: '#services' }, { label: 'Landing pages', href: '#services' }, { label: 'Content partnership', href: '#services' }] },
     { label: 'Studio', description: 'Our approach and the people doing the work.', links: [{ label: 'Our approach', href: '#approach' }, { label: 'The team', href: '#team' }, { label: 'The brief', href: '#about' }] }
   ];
 
-  return <div className={light ? 'site light' : 'site'}>
+  return <div className={light ? 'site light' : 'site'} onClickCapture={playButtonSound}>
     <header className="nav nav-shell">
       <CardNav className="site-card-nav" logo={<span className="brand cardnav-brand"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>Autogrow<span className="brand-sub">Media Company</span></span></span>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} cta={{ label: 'Let’s talk', href: '#contact' }} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '38px', '--cn-radius': '8px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
       <button className="theme-toggle nav-theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
