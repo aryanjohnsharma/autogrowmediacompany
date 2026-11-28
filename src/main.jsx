@@ -23,6 +23,17 @@ const Youtube = makeIcon(YoutubeIcon);
 const Calendar = makeIcon(Calendar03Icon);
 const CAL_BOOKING_URL = ''; // Add the live Cal.com event URL here when it is ready.
 
+function CallCta({ href, label, hoverLabel = 'Let’s talk!', disabled = false, className = '' }) {
+  const content = <>
+    <span className="call-cta-people" aria-hidden="true"><span className="call-cta-mark">A</span><span className="call-cta-plus">+</span><span className="call-cta-you">YOU</span></span>
+    <span className="call-cta-label"><span>{label}</span><span>{hoverLabel}</span></span>
+    <ArrowUpRight size={16} aria-hidden="true" />
+  </>;
+
+  if (disabled) return <button className={`button call-cta ${className}`} type="button" disabled aria-label={`${label}. Booking link coming soon`}>{content}</button>;
+  return <a className={`button call-cta ${className}`} href={href} aria-label={label}>{content}</a>;
+}
+
 const work = [
   { n: '01', type: 'Short-form video', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
   { n: '02', type: 'Campaign video', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
@@ -80,7 +91,7 @@ function App() {
         <div className="hero-intro">
           <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
           <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
-          <div className="hero-actions reveal delay-2"><a className="button button-lime" href="#contact">Talk about a project <ArrowUpRight size={16}/></a><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
+          <div className="hero-actions reveal delay-2"><CallCta className="call-cta-hero" href="#contact" label="Talk about a project"/><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
@@ -127,10 +138,8 @@ function App() {
           <div className="contact-booking-kicker"><Calendar size={17}/><span>CAL.COM / GOOGLE MEET</span></div>
           <h3>Book a time.</h3>
           <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
-          {CAL_BOOKING_URL
-            ? <a className="button button-lime" href={CAL_BOOKING_URL} target="_blank" rel="noreferrer">Book a Google Meet <ArrowUpRight size={16}/></a>
-            : <button className="button button-lime" type="button" disabled>Cal.com link coming soon <ArrowUpRight size={16}/></button>}
-          {!CAL_BOOKING_URL && <span className="contact-booking-note">The booking button will be live when the Cal.com event link is added.</span>}
+          <CallCta className="call-cta-booking" href={CAL_BOOKING_URL || undefined} label="Book a Google Meet" hoverLabel="Let’s talk!" disabled={!CAL_BOOKING_URL}/>
+          {!CAL_BOOKING_URL && <span className="contact-booking-note">Cal.com booking link to come.</span>}
         </div>
       </section>
     </main>
