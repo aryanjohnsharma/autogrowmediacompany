@@ -77,17 +77,21 @@ function App() {
 
     <main id="top">
       <section className="hero">
-        <div className="hero-topline"><span className="hero-index">Video · Web · Content</span></div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
-            <div className="hero-bottom reveal delay-2"><p>We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p><div className="hero-actions"><a className="button button-lime" href="#contact">Talk about a project <ArrowUpRight size={16}/></a><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div></div>
+        <div className="hero-intro">
+          <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
+          <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
+          <div className="hero-actions reveal delay-2"><a className="button button-lime" href="#contact">Talk about a project <ArrowUpRight size={16}/></a><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
+        </div>
+        <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
+          <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
+          <div className="hero-reel-stage">
+            <article className="hero-reel-card hero-reel-card--one"><span className="hero-reel-index">01 / VIDEO</span><div className="hero-reel-image hero-reel-image--one"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Short<br/>form</span></div><span className="hero-reel-label">9:16 · Short-form edit</span></article>
+            <article className="hero-reel-card hero-reel-card--two"><span className="hero-reel-index">02 / EDIT</span><div className="hero-reel-image hero-reel-image--two"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Hook<br/>to hold</span></div><span className="hero-reel-label">Campaign cut</span></article>
+            <div className="hero-phone-wrap"><span className="hero-phone-topline">Showreel · Video slot</span><div className="hero-phone"><span className="hero-phone-camera"/><div className="hero-phone-screen"><img src="/northeast-mountain.jpg" alt=""/><span className="hero-screen-shade"/><span className="hero-screen-label">Autogrow · sample frame</span><button className="hero-screen-play" type="button" disabled aria-label="Showreel link coming soon"><Play size={18}/></button><span className="hero-screen-bottom">Add unlisted video link</span></div></div><span className="hero-phone-caption">Vimeo / YouTube link to come</span></div>
+            <article className="hero-reel-card hero-reel-card--three"><span className="hero-reel-index">03 / STORY</span><div className="hero-reel-image hero-reel-image--three"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Campaign<br/>story</span></div><span className="hero-reel-label">Content series</span></article>
+            <article className="hero-reel-card hero-reel-card--four"><span className="hero-reel-index">04 / WEB</span><div className="hero-reel-image hero-reel-image--four"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>One page<br/>one action</span></div><span className="hero-reel-label">Landing page</span></article>
           </div>
-          <div className="hero-art reveal delay-2" aria-label="Placeholder for featured video reel">
-            <div className="art-meta"><span>Featured work</span><span>Showreel</span></div>
-            <div className="film-frame"><div className="frame-corner corner-tl"/><div className="frame-corner corner-tr"/><div className="frame-corner corner-bl"/><div className="frame-corner corner-br"/><div className="frame-content"><button className="play-button" aria-label="Showreel link coming soon" disabled><Play fill="currentColor" size={16}/></button><span className="frame-title">Video coming soon</span></div></div>
-            <div className="art-footer"><span>Showreel slot</span><span>Add Vimeo or YouTube link</span></div>
-          </div>
+          <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
         <div className="hero-foot"><span className="scroll-note">Scroll to see how we work <ChevronDown size={16}/></span></div>
       </section>
