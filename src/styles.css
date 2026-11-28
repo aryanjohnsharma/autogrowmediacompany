@@ -38,3 +38,25 @@
 .team-card-2 .profile-card__tile{--pc-backdrop:linear-gradient(135deg,#202c2a,#151a18 68%)}
 .light .team-profile .profile-card__tile{background-color:#e1e3d9}
 @media(max-width:600px){.nav-shell{height:65px}.site-card-nav{max-width:none;width:calc(100% - 44px);margin-left:0;margin-right:auto;transform:none}.site-card-nav .card-nav__panel{border-radius:2px}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__logo .brand{font-size:9px}.nav-theme-toggle{right:var(--pad);width:34px;height:34px}.hero-veil{height:min(620px,100%)}.team-profile .profile-card__tile{aspect-ratio:.9 / 1}}
+
+/* Final alignment and full-width footer wordmark */
+.nav-shell{background:var(--bg);backdrop-filter:blur(18px)}
+.site-card-nav{width:calc(100% - 52px);max-width:none;margin:0 52px 0 0;transform:none}
+.site-card-nav .card-nav__panel{background:var(--bg);box-shadow:none}
+.site-card-nav .card-nav__logo{transform:translateX(26px)}
+.nav-theme-toggle{right:var(--pad);background:var(--bg)}
+.footer{overflow:hidden;padding-bottom:0}
+.footer-wordmark{display:block;position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:21px;padding-top:29px;color:var(--line)}
+.footer-wordmark>span{display:block;font-size:clamp(64px,18vw,252px);font-weight:700;line-height:.76;letter-spacing:-.105em;white-space:nowrap;transition:color .3s}
+.footer-wordmark:hover>span{color:var(--acid)}
+.footer-wordmark>small{position:absolute;right:0;bottom:7px;font:8px var(--mono);letter-spacing:.1em;color:var(--muted)}
+@media(max-width:600px){
+  .nav-shell{background:var(--bg)}
+  .site-card-nav{width:calc(100% - 44px);max-width:none;margin:0 44px 0 0;transform:none}
+  .site-card-nav .card-nav__logo{transform:translateX(22px)}
+  .site-card-nav .card-nav__panel{background:var(--bg);box-shadow:none}
+  .footer{padding-bottom:0}
+  .footer-wordmark{margin-top:18px;padding-top:25px}
+  .footer-wordmark>span{font-size:18vw;letter-spacing:-.105em}
+  .footer-wordmark>small{font-size:7px;bottom:5px}
+}
