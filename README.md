@@ -4,7 +4,7 @@
 
 # Autogrow Media Company
 
-**Make the video. Plan what’s next.**
+**Edit the video. Build the page.**
 
 Video editing · Landing pages · End-to-end content partnership
 

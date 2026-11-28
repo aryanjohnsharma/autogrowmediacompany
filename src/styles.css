@@ -89,6 +89,7 @@
 .film-frame{background:var(--panel);border-color:var(--line)}
 .frame-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px}
 .frame-title{font:14px 'Geist',sans-serif;color:var(--secondary,var(--muted))}
+.film-frame:before,.film-frame:after{content:none}
 .frame-corner{width:12px;height:12px;border-color:var(--acid)}
 .frame-coord,.frame-timecode{font-size:11px;color:var(--muted)}
 .play-button{background:var(--panel2);border-color:var(--line);color:var(--muted);cursor:default}
@@ -178,6 +179,7 @@ button:disabled{cursor:default}
 .theme-toggle,.nav-cta,.card-nav__cta,.card-nav__link,.work-play,.button{border-radius:8px}
 .filters button{border-radius:6px}
 .work-play{width:40px;height:40px}
+.hero-foot>.scroll-note{margin-left:auto}
 .work-play:hover{transform:none;background:var(--panel);border-color:var(--line)}
 .service-row .service-arrow svg,.process-step svg,.work-info svg,.work-caption svg,.hero-actions svg,.text-link svg,.under-link svg,.back-top svg,.footer svg{width:16px;height:16px;stroke-width:1.5}
 @media(min-width:600px){:root{--pad:32px}}

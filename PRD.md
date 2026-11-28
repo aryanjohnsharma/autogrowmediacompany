@@ -29,7 +29,7 @@ This is a polished draft with intentional content slots. The founder will supply
 
 **Working positioning:** a social media creative agency that edits video, builds landing pages, and helps plan and review content.
 
-**Working headline:** “Edit social video. Plan your next post.”
+**Working headline:** “Edit the video. Build the page.”
 
 **Supporting message:** Autogrow edits short- and long-form social video, builds landing pages, and helps clients plan what to publish. The team reviews views, watch time, and clicks to guide the next round of content.
 
