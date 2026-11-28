@@ -89,10 +89,8 @@ function App() {
       <div className="footer-mountain">
         <img className="footer-mountain-image" src="/northeast-mountain.jpg" alt="Mountain landscape at sunset in Northeast India" loading="lazy" />
         <div className="footer-mountain-shade" aria-hidden="true" />
-        <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span><small>Media Company · Video · Web · Content</small></a>
-        {/* Add the transparent ridge cutout here when the user supplies it. */}
-        <div className="footer-mountain-foreground" aria-hidden="true" />
-        <p className="footer-mountain-caption">Northeast India</p>
+        <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span></a>
+        <img className="footer-mountain-foreground" src="/northeast-mountain-foreground.png" alt="" aria-hidden="true" loading="lazy" />
       </div>
     </footer>
   </div>

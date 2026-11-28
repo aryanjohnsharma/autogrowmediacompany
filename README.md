@@ -32,7 +32,7 @@ Autogrow edits social video, builds landing pages, and helps teams plan content.
 - A light-mode switch, responsive CardNav, and a filterable work index.
 - React Bits’ CardNav and static ProfileCard placeholders for the team.
 - Team photos, portfolio videos, client proof, and outcomes remain labelled placeholders until approved assets are provided.
-- A split directory footer closes with a large wordmark over a user-provided Northeast India mountain image.
+- A split directory footer closes with a large wordmark sandwiched between a user-provided Northeast India mountain photo and its matching transparent foreground layer.
 - Reduced-motion support and no autoplaying video.
 
 ## Run locally
