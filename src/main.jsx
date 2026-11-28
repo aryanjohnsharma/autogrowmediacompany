@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Asterisk, Check, ChevronDown, Menu, Moon, Play, Sun, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Asterisk, Check, ChevronDown, Moon, Play, Sun } from 'lucide-react';
 import Magnet from './components/Magnet';
+import CardNav from './components/CardNav';
+import DarkVeil from './components/DarkVeil';
+import ProfileCard from './components/ProfileCard';
 import './styles.css';
 
 const work = [
@@ -13,7 +16,6 @@ const work = [
 
 function App() {
   const [light, setLight] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
   const [sent, setSent] = useState(false);
   useEffect(() => {
@@ -24,21 +26,22 @@ function App() {
     return () => observer.disconnect();
   }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => item.type.includes(filter));
-  const closeMenu = () => setMenuOpen(false);
+  const navigationItems = [
+    { label: 'Work', description: 'A first look at the work in progress.', links: [{ label: 'Selected work', href: '#work' }, { label: 'How we work', href: '#approach' }] },
+    { label: 'Services', description: 'The idea, the edit, the next step.', links: [{ label: 'Video editing', href: '#services' }, { label: 'Landing pages', href: '#services' }, { label: 'Content partnership', href: '#services' }] },
+    { label: 'Studio', description: 'Meet the people behind the work.', links: [{ label: 'Our approach', href: '#approach' }, { label: 'The crew', href: '#team' }, { label: 'About Autogrow', href: '#about' }] }
+  ];
 
   return <div className={light ? 'site light' : 'site'}>
     <div className="grain" aria-hidden="true" />
-    <header className="nav">
-      <a className="brand" href="#top" aria-label="Autogrow Media Company home"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>AUTOGROW<span className="brand-sub">MEDIA COMPANY</span></span></a>
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-        <a href="#work" onClick={closeMenu}>Work</a><a href="#services" onClick={closeMenu}>What we do</a><a href="#approach" onClick={closeMenu}>Approach</a><a href="#about" onClick={closeMenu}>About</a>
-        <Magnet padding={80} magnetStrength={5} maxOffset={7} wrapperClassName="magnet-cta"><a href="#contact" className="nav-cta" onClick={closeMenu}>Let’s talk <ArrowUpRight size={15}/></a></Magnet>
-      </nav>
-      <div className="nav-actions"><button className="theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X/> : <Menu/>}</button></div>
+    <header className="nav nav-shell">
+      <CardNav className="site-card-nav" logo={<span className="brand cardnav-brand"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>AUTOGROW<span className="brand-sub">MEDIA COMPANY</span></span></span>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} cta={{ label: 'Let’s talk', href: '#contact' }} theme={light ? 'light' : 'dark'} surface="glass" cardEffect="unfold" openOn="hover" accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '38px', '--cn-radius': '2px', '--cn-panel': light ? 'rgba(240,240,233,.94)' : 'rgba(20,22,17,.92)', '--cn-solid': light ? '#f0f0e9' : '#151710', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.12)', '--cn-highlight': light ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.05)', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
+      <button className="theme-toggle nav-theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
     </header>
 
     <main id="top">
       <section className="hero">
+        <div className="hero-veil" aria-hidden="true"><DarkVeil color="#007815" speed={1.15} quality={0.45} opacity={0.76} lightMode={light} mouseInteraction={false} /></div>
         <div className="hero-topline"><span className="eyebrow"><i className="live-dot"/> INDEPENDENT CREATIVE PARTNER <span className="topline-year">— EST. <span className="replace">[YEAR]</span></span></span><span className="hero-index">INDEPENDENT BY DESIGN · BUILT FOR WHAT’S NEXT</span></div>
         <div className="hero-grid">
           <div className="hero-copy">
@@ -76,7 +79,7 @@ function App() {
 
       <section className="proof section-pad"><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">05</span> / THE PEOPLE</p><p className="proof-note">GOOD WORK IS A TEAM SPORT.</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[A real client quote goes here—specific, human, and in their own words.]</blockquote><div className="quote-by"><span className="avatar-placeholder">[PHOTO]</span><span><b>[CLIENT NAME]</b><small>[ROLE] · [COMPANY]</small></span></div><span className="proof-placeholder">TESTIMONIAL PLACEHOLDER / REPLACE BEFORE LAUNCH</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">[XX]</span><span className="data-label">[VERIFIED OUTCOME / METRIC]</span></div><div className="proof-data"><span className="data-value">[XX%]</span><span className="data-label">[VERIFIED OUTCOME / METRIC]</span></div><p>We only publish numbers we can stand behind. Real work and real context coming soon.</p></div></div><div className="client-strip reveal"><span>IN GOOD COMPANY</span><div>{['[CLIENT LOGO]','[CLIENT LOGO]','[CLIENT LOGO]','[CLIENT LOGO]'].map((x,i)=><b key={i}>{x}</b>)}</div><span>LOGO PLACEHOLDERS</span></div></section>
 
-      <section className="team section-pad"><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">06</span> / THE CREW</p><h2>Small team.<br/><em>Close collaboration.</em></h2><p>Senior attention from first conversation to final export. No mystery handoffs, no layers between the idea and the work.</p></div><div className="team-grid">{[['[NAME]','FOUNDER / CREATIVE PARTNER'],['[NAME]','EDITOR / MOTION'],['[NAME]','STRATEGY / CONTENT']].map(([n,r],i)=><div className="team-card reveal" key={r}><div className={`team-photo photo-${i}`}><span>PORTRAIT<br/>COMING SOON</span><span className="photo-index">0{i+1}</span></div><div className="team-meta"><b>{n}</b><span>{r}</span></div></div>)}</div><p className="team-foot">NAMES, BIOS & PORTRAITS TO COME</p></section>
+      <section className="team section-pad" id="team"><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">06</span> / THE CREW</p><h2>Small team.<br/><em>Close collaboration.</em></h2><p>Senior attention from first conversation to final export. No mystery handoffs, no layers between the idea and the work.</p></div><div className="team-grid">{[['[NAME]','FOUNDER / CREATIVE PARTNER'],['[NAME]','EDITOR / MOTION'],['[NAME]','STRATEGY / CONTENT']].map(([n,r],i)=><article className={`team-card reveal team-card-${i}`} key={r}><ProfileCard name={n} title={r} theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0.35} glare={0.25} tiltStrength={7} parallax={4} radius={2} intro={false} className="team-profile"/><div className="team-meta"><b>PROFILE / 0{i+1}</b><span>BIO & PORTRAIT TO COME</span></div></article>)}</div><p className="team-foot">NAMES, BIOS & PORTRAITS TO COME</p></section>
 
       <section className="contact section-pad" id="contact"><div className="contact-left reveal"><p className="eyebrow"><span className="section-no">07</span> / START A CONVERSATION</p><h2>What are you<br/>trying to <em>grow?</em></h2><p>Tell us where you’re headed. We’ll come back with thoughtful questions and a useful next step.</p><div className="contact-extra"><span>NO DECK REQUIRED.</span><span>JUST A GOOD PLACE TO START.</span></div></div><form className="contact-form reveal" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Your name<input required name="name" placeholder="What should we call you?"/></label><label>Work email<input required name="email" type="email" placeholder="you@yourcompany.com"/></label><label>What do you need?<select defaultValue=""><option value="" disabled>Choose a starting point</option><option>Video editing</option><option>Landing page</option><option>End-to-end content partner</option><option>Something else</option></select></label><label>A little context <span className="optional">OPTIONAL</span><textarea rows="3" placeholder="The idea, the challenge, the thing you’re excited about…"/></label><button className="button button-lime submit" type="submit">{sent ? <>Message noted <Check size={17}/></> : <>Send the first note <ArrowUpRight size={17}/></>}</button><span className="form-note">[CONNECT FORM TO YOUR EMAIL / CRM BEFORE LAUNCH]</span></form></section>
     </main>

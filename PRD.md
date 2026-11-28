@@ -102,7 +102,7 @@ Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current 
 - Dark first: near-black olive charcoal surfaces, warm off-white text, muted neutral labels, one acid-green accent sampled loosely from the draft mark.
 - Two type families only: Geist for display/body; DM Mono for metadata and production annotations.
 - Uneven editorial composition and varied media aspect ratios; avoid uniform three-card feature rows, generic blobs, stock imagery, fake client logos, and unearned claims.
-- React Bits free components may be used selectively for a scroll reveal, hover treatment, or navigation detail only where they support the production-notebook direction. The current draft uses its Magnet interaction on the contact navigation link. Keep copied component source in the repo, respect each component’s license, and avoid heavy background effects that compete with portfolio media.
+- React Bits free components support selected interactions: DarkVeil adds a restrained green shader behind the hero, CardNav provides the expandable navigation, Magnet gives the contact CTA a small cursor pull, and ProfileCard frames team placeholders. Keep the shader confined to the hero and tune it for mobile and reduced-motion settings; portfolio media remains the visual priority. Keep copied source in the repo and respect each component’s license.
 - Motion should clarify hierarchy and feedback. Respect `prefers-reduced-motion`; do not use cursor hijacking or scroll-jacking.
 
 ## 10. Technical requirements

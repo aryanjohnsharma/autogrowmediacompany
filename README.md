@@ -29,8 +29,9 @@ An independent creative partner for brands that want their ideas to move people.
 - A dark-first, warm charcoal interface with a restrained green accent drawn from the draft identity.
 - Geist for clear, modern display and body copy; DM Mono for production notes and metadata.
 - A production-notebook language: timecodes, frame marks, aspect ratios, tactile grain and generous editorial spacing.
-- A light-mode switch, responsive navigation, subtle scroll reveals, and a filterable work index.
-- React Bits’ free Magnet component on the contact navigation link, with a small movement range and reduced-motion fallback.
+- A light-mode switch, responsive CardNav, subtle scroll reveals, and a filterable work index.
+- React Bits’ free DarkVeil on the hero, CardNav for navigation, Magnet for a restrained CTA interaction, and ProfileCard for the team placeholders.
+- Team photos, portfolio videos, client proof, and outcomes remain labelled placeholders until approved assets are provided.
 - Reduced-motion support and no autoplaying video.
 
 ## Run locally
@@ -57,7 +58,7 @@ Other launch content and acceptance criteria live in [PRD.md](PRD.md). The draft
 
 ## Stack
 
-React · Vite · CSS · Lucide icons · React Bits (free Magnet component). Fonts load from Google Fonts in this draft. The scroll reveal uses the browser Intersection Observer API. React Bits components are copied into `src/components` and kept light so they can be reviewed and adapted to the site. If adding other React Bits components, retain their license and source attribution as applicable.
+React · Vite · CSS · Lucide and Hugeicons · React Bits (free DarkVeil, CardNav, Magnet and ProfileCard components). Fonts load from Google Fonts in this draft. The scroll reveal uses the browser Intersection Observer API. React Bits components are copied into `src/components` and kept reviewable. The project registry is configured in `components.json`. If adding other React Bits components, retain their license and source attribution as applicable.
 
 ## Before launch
 
