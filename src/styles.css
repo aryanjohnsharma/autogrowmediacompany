@@ -278,4 +278,5 @@ button:disabled{cursor:default}
 .nav-theme-toggle{position:static;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted)}
 .nav-theme-toggle:hover{border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .hero{padding-top:94px}
-@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}}
+.hero-topline{justify-content:flex-end}
+@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}

@@ -77,7 +77,7 @@ function App() {
 
     <main id="top">
       <section className="hero">
-        <div className="hero-topline"><span className="eyebrow">For social media</span><span className="hero-index">Video · Web · Content</span></div>
+        <div className="hero-topline"><span className="hero-index">Video · Web · Content</span></div>
         <div className="hero-grid">
           <div className="hero-copy">
             <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
