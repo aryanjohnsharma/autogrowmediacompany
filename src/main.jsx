@@ -69,7 +69,31 @@ function App() {
 
       <section className="contact section-pad" id="contact"><div className="contact-left reveal"><p className="eyebrow"><span className="section-no">07</span> / Contact</p><h2>What are you<br/>working <em>on?</em></h2><p>Tell us what you’re making and where you need help. A rough brief is enough to start.</p><div className="contact-extra"><span>Video editing</span><span>Landing pages</span><span>Content guidance</span></div></div><form className="contact-form reveal" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Your name<input required name="name" placeholder="Name"/></label><label>Work email<input required name="email" type="email" placeholder="you@company.com"/></label><label>What do you need?<select defaultValue=""><option value="" disabled>Select a service</option><option>Video editing</option><option>Landing page</option><option>Ongoing content support</option><option>Something else</option></select></label><label>Project details <span className="optional">Optional</span><textarea rows="3" placeholder="What are you making? What would you like help with?"/></label><button className="button button-lime submit" type="submit">{sent ? <>Demo submitted <Check size={16}/></> : <>Send enquiry <ArrowUpRight size={16}/></>}</button><span className="form-note">Form preview · Connect to email or CRM before launch</span></form></section>
     </main>
-    <footer className="footer"><div className="footer-top"><a className="brand" href="#top"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>Autogrow<span className="brand-sub">Media Company</span></span></a><p>Video editing<br/>Landing pages<br/>Content guidance</p><a className="back-top" href="#top">Back to top <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Autogrow Media Company</span><div><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="mailto:[EMAIL]">[Email]</a></div><span>Video · Pages · Content guidance</span></div><a className="footer-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span><small>Media Company · Video · Web · Content</small></a></footer>
+    <footer className="footer">
+      <div className="footer-directory">
+        <div className="footer-directory-inner">
+          <div className="footer-about">
+            <a className="brand" href="#top"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>Autogrow<span className="brand-sub">Media Company</span></span></a>
+            <p>Video editing, landing pages, and a content partner for the work ahead.</p>
+            <a className="footer-start" href="#contact">Start a project <ArrowUpRight size={16}/></a>
+          </div>
+          <nav className="footer-link-groups" aria-label="Footer">
+            <section><h2>Services</h2><a href="#services">Video editing</a><a href="#services">Landing pages</a><a href="#services">Content partner</a></section>
+            <section><h2>Studio</h2><a href="#about">The brief</a><a href="#approach">Our process</a><a href="#team">The team</a></section>
+            <section><h2>Work</h2><a href="#work">Selected work</a><a href="#work">Video samples</a><a href="#work">Landing pages</a></section>
+            <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><span>Email and social links to come</span><a href="#top">Back to top ↑</a></section>
+          </nav>
+        </div>
+        <div className="footer-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
+      </div>
+      <div className="footer-landmark">
+        <img className="footer-landmark-image" src="/nongriat-root-bridge.jpg" alt="The double-decker living root bridge at Nongriat, Meghalaya, surrounded by forest" loading="lazy" />
+        <div className="footer-landmark-shade" aria-hidden="true" />
+        <a className="footer-landmark-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span className="wordmark-depth" aria-hidden="true">Autogrow</span><span className="wordmark-face">Autogrow</span><small>Media Company · Video · Web · Content</small></a>
+        <p className="footer-landmark-caption">Nongriat · Meghalaya · Northeast India</p>
+        <p className="footer-image-credit">Photo: <a href="https://commons.wikimedia.org/wiki/User:PJeganathan" target="_blank" rel="noreferrer">PJeganathan</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
+      </div>
+    </footer>
   </div>
 }
 
