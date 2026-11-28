@@ -1,9 +1,26 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Instagram, Linkedin, Moon, Play, Sun, Youtube } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, CheckIcon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import CardNav from './components/CardNav';
 import ProfileCard from './components/ProfileCard';
 import './styles.css';
+
+const makeIcon = icon => function SiteIcon({ size = 16, strokeWidth = 1.7, fill, ...props }) {
+  return <HugeiconsIcon icon={icon} size={size} strokeWidth={strokeWidth} {...props} />;
+};
+const ArrowDownRight = makeIcon(ArrowDownRight01Icon);
+const ArrowRight = makeIcon(ArrowRight01Icon);
+const ArrowUp = makeIcon(ArrowUp01Icon);
+const ArrowUpRight = makeIcon(ArrowUpRight01Icon);
+const Check = makeIcon(CheckIcon);
+const ChevronDown = makeIcon(ArrowDown01Icon);
+const Instagram = makeIcon(InstagramIcon);
+const Linkedin = makeIcon(LinkedinIcon);
+const Moon = makeIcon(Moon01Icon);
+const Play = makeIcon(PlayIcon);
+const Sun = makeIcon(Sun03Icon);
+const Youtube = makeIcon(YoutubeIcon);
 
 const work = [
   { n: '01', type: 'Short-form video', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
@@ -85,7 +102,7 @@ function App() {
             <section><h2>Services</h2><a href="#services">Video editing</a><a href="#services">Landing pages</a><a href="#services">Content partner</a></section>
             <section><h2>Studio</h2><a href="#about">The brief</a><a href="#approach">Our process</a><a href="#team">The team</a></section>
             <section><h2>Work</h2><a href="#work">Selected work</a><a href="#work">Video samples</a><a href="#work">Landing pages</a></section>
-            <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><span>Email and social links to come</span><a href="#top">Back to top ↑</a></section>
+            <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><span>Email and social links to come</span><a href="#top">Back to top <ArrowUp size={14}/></a></section>
           </nav>
         </div>
         <div className="footer-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>

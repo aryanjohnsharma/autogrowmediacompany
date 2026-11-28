@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import './CardNav.css';
 
 const THEMES = {
@@ -496,8 +497,8 @@ const CardNav = ({
                         },
                         <>
                           <span className={ARROW} aria-hidden="true">
-                            <ArrowUpRight className={ARROW_OUT} size={16} strokeWidth={1.5} aria-hidden="true" />
-                            <ArrowUpRight className={ARROW_IN} size={16} strokeWidth={1.5} aria-hidden="true" />
+                            <HugeiconsIcon icon={ArrowUpRight01Icon} className={ARROW_OUT} size={16} strokeWidth={1.7} aria-hidden="true" />
+                            <HugeiconsIcon icon={ArrowUpRight01Icon} className={ARROW_IN} size={16} strokeWidth={1.7} aria-hidden="true" />
                           </span>
                           {link.label}
                         </>

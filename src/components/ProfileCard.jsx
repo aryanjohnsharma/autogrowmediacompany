@@ -1,7 +1,8 @@
 'use client';
 
 import { memo, useEffect, useRef } from 'react';
-import { Mail } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Mail01Icon } from '@hugeicons/core-free-icons';
 
 import './ProfileCard.css';
 
@@ -351,7 +352,7 @@ const ProfileCard = ({
                 onClick={onContactClick}
                 aria-label={name ? `${contactText} ${name}` : contactText}
               >
-                <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.7} aria-hidden="true" />
                 {contactText}
               </button>
             )}
