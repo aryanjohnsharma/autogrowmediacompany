@@ -32,7 +32,7 @@ Autogrow edits social video, builds landing pages, and helps teams plan content.
 - A light-mode switch, responsive CardNav, and a filterable work index.
 - React Bits’ CardNav and static ProfileCard placeholders for the team.
 - Team photos, portfolio videos, client proof, and outcomes remain labelled placeholders until approved assets are provided.
-- A split directory footer closes with a bold, dimensional wordmark over the Double-Decker Living Root Bridge at Nongriat, Meghalaya.
+- A split directory footer closes with a large wordmark over a user-provided Northeast India mountain image.
 - Reduced-motion support and no autoplaying video.
 
 ## Run locally
@@ -73,8 +73,6 @@ React · Vite · CSS · Lucide · React Bits (free CardNav and ProfileCard compo
 ## Credit
 
 The design review follows guidance from [unslop by Damir Sokolovsky](https://github.com/heydamir/unslop), licensed under CC BY 4.0.
-
-The footer landscape is the Double-Decker Living Root Bridge at Nongriat, Meghalaya, photographed by [PJeganathan](https://commons.wikimedia.org/wiki/User:PJeganathan) and used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original image is in `public/nongriat-root-bridge.jpg`; the on-page presentation uses a CSS crop. See `public/nongriat-root-bridge.CC-BY-SA-4.0.txt` for the image credit.
 
 <div align="center">
 

@@ -86,12 +86,13 @@ function App() {
         </div>
         <div className="footer-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
       </div>
-      <div className="footer-landmark">
-        <img className="footer-landmark-image" src="/nongriat-root-bridge.jpg" alt="The double-decker living root bridge at Nongriat, Meghalaya, surrounded by forest" loading="lazy" />
-        <div className="footer-landmark-shade" aria-hidden="true" />
-        <a className="footer-landmark-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span className="wordmark-depth" aria-hidden="true">Autogrow</span><span className="wordmark-face">Autogrow</span><small>Media Company · Video · Web · Content</small></a>
-        <p className="footer-landmark-caption">Nongriat · Meghalaya · Northeast India</p>
-        <p className="footer-image-credit">Photo: <a href="https://commons.wikimedia.org/wiki/User:PJeganathan" target="_blank" rel="noreferrer">PJeganathan</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
+      <div className="footer-mountain">
+        <img className="footer-mountain-image" src="/northeast-mountain.jpg" alt="Mountain landscape at sunset in Northeast India" loading="lazy" />
+        <div className="footer-mountain-shade" aria-hidden="true" />
+        <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span><small>Media Company · Video · Web · Content</small></a>
+        {/* Add the transparent ridge cutout here when the user supplies it. */}
+        <div className="footer-mountain-foreground" aria-hidden="true" />
+        <p className="footer-mountain-caption">Northeast India</p>
       </div>
     </footer>
   </div>

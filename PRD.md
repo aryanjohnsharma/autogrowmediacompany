@@ -66,7 +66,7 @@ This is a polished draft with intentional content slots. The founder will supply
 7. **Proof:** real quote with named/approved attribution; validated metrics with context and time period; client marks used with permission.
 8. **Team:** founder and collaborators with approved names, roles, short bios, and portraits.
 9. **Enquiry:** quick lead form with clear labels and success/error states; route to approved CRM/email endpoint.
-10. **Footer:** split brand-and-link directory, centered copyright, then a full-bleed Northeast India landmark photo with a bold, dimensional wordmark. Keep privacy/terms links for when policy details are supplied.
+10. **Footer:** split brand-and-link directory, centered copyright, then a full-bleed mountain photo with an oversized bold wordmark. Layer a transparent foreground cutout above the wordmark when supplied. Keep privacy/terms links for when policy details are supplied.
 
 ## 7. Content and asset slots
 
@@ -82,7 +82,7 @@ This is a polished draft with intentional content slots. The founder will supply
 | Contact details | Footer and form | Email address, CRM/form endpoint, response-time expectation |
 | Brand system | CSS tokens | Final SVG logo, chosen green value, light-mode approval, any usage rules |
 | Legal | Footer | Privacy notice, terms if needed, cookie/analytics disclosure if applicable |
-| Footer landmark | Bottom image panel | Keep Nongriat image credit and CC BY-SA 4.0 license linked visibly |
+| Footer mountain cutout | Bottom image panel | Transparent PNG of the same mountain image; align it over the base image so the mountain ridge masks the lower portion of the wordmark |
 
 Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current content map. The attached PNG is a draft mark only and must not be mistaken for the final vector identity.
 
