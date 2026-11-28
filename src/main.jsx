@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Moon, Play, Sun } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Instagram, Linkedin, Moon, Play, Sun, Youtube } from 'lucide-react';
 import CardNav from './components/CardNav';
 import ProfileCard from './components/ProfileCard';
 import './styles.css';
@@ -75,7 +75,11 @@ function App() {
           <div className="footer-about">
             <a className="brand" href="#top"><img className="brand-logo" src="/autogrow-draft-logo.png" alt=""/><span>Autogrow<span className="brand-sub">Media Company</span></span></a>
             <p>Video editing, landing pages, and a content partner for the work ahead.</p>
-            <a className="footer-start" href="#contact">Start a project <ArrowUpRight size={16}/></a>
+            <div className="footer-socials" aria-label="Social links">
+              <button type="button" disabled aria-label="Instagram link pending" title="Instagram link pending"><Instagram size={16}/></button>
+              <button type="button" disabled aria-label="LinkedIn link pending" title="LinkedIn link pending"><Linkedin size={16}/></button>
+              <button type="button" disabled aria-label="YouTube link pending" title="YouTube link pending"><Youtube size={16}/></button>
+            </div>
           </div>
           <nav className="footer-link-groups" aria-label="Footer">
             <section><h2>Services</h2><a href="#services">Video editing</a><a href="#services">Landing pages</a><a href="#services">Content partner</a></section>
