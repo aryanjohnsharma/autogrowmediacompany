@@ -30,7 +30,7 @@ Autogrow edits social video, builds landing pages, and helps teams plan content.
 - Geist for headings and body copy; DM Mono for production notes and metadata.
 - Frame marks and aspect ratios around the showreel and portfolio slots.
 - A light-mode switch, responsive CardNav, and a filterable work index.
-- React Bits’ CardNav and static ProfileCard placeholders for the team.
+- React Bits’ CardNav navigation, PixelCard service cards, and static ProfileCard placeholders for the team.
 - Team photos, portfolio videos, client proof, and outcomes remain labelled placeholders until approved assets are provided.
 - A split directory footer closes with a large wordmark sandwiched between a user-provided Northeast India mountain photo and its matching transparent foreground layer.
 - Reduced-motion support and no autoplaying video.
@@ -59,7 +59,7 @@ Other launch content and acceptance criteria live in [PRD.md](PRD.md). The draft
 
 ## Stack
 
-React · Vite · CSS · Lucide · React Bits (free CardNav and ProfileCard components). Fonts load from Google Fonts in this draft. React Bits components are copied into `src/components` and kept reviewable. The project registry is configured in `components.json`. If adding other React Bits components, retain their license and source attribution as applicable.
+React · Vite · CSS · Hugeicons · React Bits (free CardNav, PixelCard, and ProfileCard components). Fonts load from Google Fonts in this draft. React Bits components are copied into `src/components` and kept reviewable. The project registry is configured in `components.json`. If adding other React Bits components, retain their license and source attribution as applicable.
 
 ## Before launch
 
