@@ -80,9 +80,20 @@ function App() {
           const center = bounds.left + bounds.width / 2;
           const active = card.classList.contains('hero-reel-card--in-phone');
           const approach = bounds.width * (active ? 0.58 : 0.42);
+          const fitX = screenRect.width / card.offsetWidth;
+          const fitY = screenRect.height / card.offsetHeight;
+          const textScale = 1 / fitY;
+          const fitValues = [fitX, fitY, textScale].map(value => value.toFixed(4));
+          if (card.dataset.phoneFit !== fitValues.join(':')) {
+            card.style.setProperty('--phone-fit-x', fitValues[0]);
+            card.style.setProperty('--phone-fit-y', fitValues[1]);
+            card.style.setProperty('--phone-text-scale-y', fitValues[2]);
+            card.dataset.phoneFit = fitValues.join(':');
+          }
           return { card, inPhone: center >= screenRect.left - approach && center <= screenRect.right + approach };
         });
         cardStates.forEach(({ card, inPhone }) => card.classList.toggle('hero-reel-card--in-phone', inPhone));
+        stage.classList.toggle('hero-reel-stage--card-in-phone', cardStates.some(({ inPhone }) => inPhone));
       }
       frame = window.requestAnimationFrame(followCardsIntoScreen);
     };
