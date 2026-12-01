@@ -407,7 +407,7 @@ const CardNav = ({
     anchor(
       target,
       {
-        className: `${wide ? CTA_WIDE : CTA} ${target.className || ''}`.trim(),
+        className: wide ? CTA_WIDE : CTA,
         tabIndex: wide && !open ? -1 : undefined,
         onClick: event => {
           target.onClick?.(event);

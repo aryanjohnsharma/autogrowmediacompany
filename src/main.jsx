@@ -4,7 +4,7 @@ import { getCalApi } from '@calcom/embed-react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, Calendar03Icon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import CardNav from './components/CardNav';
-import DitherButton from './components/DitherButton';
+import { DitherButton } from './components/dither-button';
 import PixelCard from './components/PixelCard';
 import ProfileCard from './components/ProfileCard';
 import CircularGallery from './components/CircularGallery/CircularGallery';
@@ -28,8 +28,8 @@ const Calendar = makeIcon(Calendar03Icon);
 const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
 const CAL_NAMESPACE = '15min';
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
-function CallCta({ label, className = '' }) {
-  return <DitherButton className={className} aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{label}</DitherButton>;
+function CallCta({ label }) {
+  return <DitherButton aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{label}</DitherButton>;
 }
 
 const work = [
@@ -93,7 +93,7 @@ function App() {
 
   return <div className={light ? 'site light' : 'site'} onClickCapture={playButtonSound}>
     <header className="nav nav-shell">
-      <CardNav className="site-card-nav" logo={<img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} cta={{ label: 'Let’s talk', href: '#contact', className: 'dh-dbutton nav-dither-cta' }} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '30px', '--cn-radius': '8px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
+      <CardNav className="site-card-nav" logo={<img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} cta={{ label: 'Let’s talk', href: '#contact' }} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '30px', '--cn-radius': '8px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
       <button className="theme-toggle nav-theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
     </header>
 
@@ -103,9 +103,9 @@ function App() {
           <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
           <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
           <div className="hero-actions reveal delay-2">
-            <CallCta className="call-cta-hero" label="Book a Google Meet"/>
-            <DitherButton as="a" quiet className="hero-action-link" href="#work">Portfolio</DitherButton>
-            <DitherButton as="a" quiet className="hero-action-link" href="#services">How it works</DitherButton>
+            <CallCta label="Book a Google Meet"/>
+            <DitherButton quiet onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}>Portfolio</DitherButton>
+            <DitherButton quiet onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>How it works</DitherButton>
           </div>
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
@@ -173,7 +173,7 @@ function App() {
           <div className="contact-booking-kicker"><Calendar size={17}/><span>CAL.COM / GOOGLE MEET</span></div>
           <h3>Book a time.</h3>
           <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
-          <CallCta className="call-cta-booking" label="Book a Google Meet"/>
+          <CallCta label="Book a Google Meet"/>
         </div>
       </section>
     </main>
