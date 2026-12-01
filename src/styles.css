@@ -293,7 +293,7 @@ button:disabled{cursor:default}
 .hero-intro h1{font-size:clamp(56px,7.2vw,104px);line-height:.94;letter-spacing:-.055em;font-weight:600;margin:0}
 .hero-intro h1 em{font-style:normal;color:var(--muted)}
 .hero-description{max-width:660px;margin:24px auto 22px;font-size:15px;line-height:1.65;color:var(--muted)}
-.hero-intro .hero-actions{justify-content:center;gap:22px}
+.hero-intro .hero-actions{justify-content:center;gap:12px}
 .hero-showcase{max-width:1260px;margin:-24px auto 0}
 .hero-showcase-meta,.hero-showcase-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted)}
 .hero-showcase-meta span:first-child{color:var(--ink)}
@@ -335,6 +335,10 @@ button:disabled{cursor:default}
 .call-cta:disabled{opacity:.72;box-shadow:0 2px 0 rgba(0,0,0,.28),0 6px 16px rgba(0,0,0,.1)}
 .call-cta-hero{min-width:222px}
 .call-cta-booking{min-width:222px}
+.hero-action-link{min-height:52px;padding:0 17px;gap:11px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 30%,transparent);color:var(--ink);font-size:12px;white-space:nowrap;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.hero-action-link:hover{background:var(--panel);border-color:color-mix(in srgb,var(--acid) 50%,var(--line));transform:translateY(-2px)}
+.hero-action-link svg{color:var(--acid);transition:transform .22s ease}
+.hero-action-link:hover svg{transform:translate(2px,-2px)}
 @media(max-width:600px){.call-cta.button{min-height:50px;font-size:12px;gap:10px}.call-cta-mark,.call-cta-you{width:32px;height:32px}.call-cta-hero,.call-cta-booking{min-width:min(222px,100%)}}
 @media(prefers-reduced-motion:reduce){.call-cta.button,.call-cta-mark,.call-cta-you,.call-cta-plus,.call-cta-label>span,.call-cta>svg{transition:none}.call-cta:hover,.call-cta:focus-visible{transform:none}}
 
