@@ -186,13 +186,13 @@ function App() {
             <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><span>Email and social links to come</span><a href="#top">Back to top <ArrowUp size={14}/></a></section>
           </nav>
         </div>
-        <div className="footer-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
       </div>
       <div className="footer-mountain">
         <img className="footer-mountain-image" src="/northeast-mountain.jpg" alt="Mountain landscape at sunset in Northeast India" loading="lazy" />
         <div className="footer-mountain-shade" aria-hidden="true" />
         <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span></a>
         <img className="footer-mountain-foreground" src="/northeast-mountain-foreground.png" alt="" aria-hidden="true" loading="lazy" />
+        <div className="footer-copyright footer-mountain-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
       </div>
     </footer>
   </div>

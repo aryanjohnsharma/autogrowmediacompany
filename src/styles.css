@@ -263,6 +263,7 @@ button:disabled{cursor:default}
 .footer-mountain-foreground{z-index:1;object-fit:cover;object-position:var(--footer-mountain-position);pointer-events:none}
 @media(max-width:850px){.footer-directory-inner{grid-template-columns:1fr;gap:44px}.footer-link-groups{gap:20px}}
 @media(max-width:600px){.footer-directory{padding:40px var(--pad) 20px}.footer-directory-inner{gap:36px}.footer-about>p{margin-top:18px}.footer-link-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.footer-link-groups section{gap:11px}.footer-link-groups h2{margin-bottom:5px}.footer-copyright{margin-top:36px;padding-top:16px}.footer-mountain{--footer-mountain-position:center 50%;height:clamp(230px,60vw,390px)}.footer-mountain-wordmark{top:22%;font-size:clamp(52px,21vw,104px);letter-spacing:-.075em}}
+.footer-mountain-copyright{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:14px;max-width:none;margin:0;padding:0;border:0;text-align:center;color:rgba(255,255,255,.94);font:11px/1.2 var(--mono);text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.65);pointer-events:none}
 
 /* Floating, unified navigation rail */
 .nav-shell{position:sticky;top:14px;width:min(calc(100% - 32px),1360px);height:62px;margin:14px auto -62px;padding:0 10px;display:flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 34px rgba(0,0,0,.14);z-index:20}
