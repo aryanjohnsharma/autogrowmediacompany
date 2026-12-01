@@ -73,6 +73,7 @@ function App() {
     if (!stage || !screen || !track || !cards.length || reduceMotion.matches) return;
 
     let frame = 0;
+    let fitTimer = 0;
     let holdTimer = 0;
     let heldCard = null;
     let releasedCard = null;
@@ -80,9 +81,8 @@ function App() {
       if (document.visibilityState === 'visible') {
         const screenRect = screen.getBoundingClientRect();
         const screenCenter = screenRect.left + screenRect.width / 2;
-        const cardStates = cards.map(card => {
+        cards.forEach(card => {
           const bounds = card.getBoundingClientRect();
-          const center = bounds.left + bounds.width / 2;
           const fitX = screenRect.width / card.offsetWidth;
           const fitY = screenRect.height / card.offsetHeight;
           const textScale = 1 / fitY;
@@ -93,33 +93,50 @@ function App() {
             card.style.setProperty('--phone-text-scale-y', fitValues[2]);
             card.dataset.phoneFit = fitValues.join(':');
           }
-          return { card, inPhone: Math.abs(center - screenCenter) <= 10 };
         });
 
-        const entering = cardStates.find(({ card, inPhone }) => inPhone && card !== heldCard && card !== releasedCard);
+        const entering = !heldCard && !releasedCard && cards.find(card => {
+          const bounds = card.getBoundingClientRect();
+          return bounds.right >= screenRect.left - 10 && bounds.left < screenCenter;
+        });
         if (entering) {
-          heldCard = entering.card;
-          const bounds = heldCard.getBoundingClientRect();
+          heldCard = entering;
+          const bounds = entering.getBoundingClientRect();
           heldCard.style.setProperty('--phone-fit-offset-x', `${screenCenter - (bounds.left + bounds.width / 2)}px`);
           heldCard.classList.add('hero-reel-card--in-phone');
-          track.classList.add('hero-reel-track--holding');
+          stage.classList.add('hero-reel-stage--card-in-phone');
+          window.clearTimeout(fitTimer);
           window.clearTimeout(holdTimer);
-          holdTimer = window.setTimeout(() => {
-            track.classList.remove('hero-reel-track--holding');
-            releasedCard = heldCard;
-            heldCard = null;
-          }, 2400);
+          fitTimer = window.setTimeout(() => {
+            if (!heldCard) return;
+            track.classList.add('hero-reel-track--holding');
+            const fittedBounds = heldCard.getBoundingClientRect();
+            heldCard.style.setProperty('--phone-fit-offset-x', `${screenCenter - (fittedBounds.left + fittedBounds.width / 2)}px`);
+            holdTimer = window.setTimeout(() => {
+              const card = heldCard;
+              if (!card) return;
+              const offset = Number.parseFloat(card.style.getPropertyValue('--phone-fit-offset-x')) || 0;
+              const animation = track.getAnimations().find(item => item.animationName === 'hero-reel-marquee');
+              const timing = animation?.effect?.getTiming();
+              const duration = typeof timing?.duration === 'number' ? timing.duration : 24000;
+              const travelDistance = track.scrollWidth / 2;
+              if (animation && travelDistance > 0 && offset > 0 && typeof animation.currentTime === 'number') {
+                animation.currentTime += (offset / travelDistance) * duration;
+              }
+              releasedCard = card;
+              card.classList.remove('hero-reel-card--in-phone');
+              card.style.removeProperty('--phone-fit-offset-x');
+              heldCard = null;
+              track.classList.remove('hero-reel-track--holding');
+            }, 2000);
+          }, 440);
         }
 
-        cardStates.forEach(({ card, inPhone }) => {
-          const isHeld = card === heldCard || (card === releasedCard && inPhone);
-          if (!isHeld) {
-            card.classList.remove('hero-reel-card--in-phone');
-            card.style.removeProperty('--phone-fit-offset-x');
-            if (card === releasedCard) releasedCard = null;
-          }
-        });
-        stage.classList.toggle('hero-reel-stage--card-in-phone', cardStates.some(({ inPhone }) => inPhone));
+        if (releasedCard) {
+          const bounds = releasedCard.getBoundingClientRect();
+          if (bounds.left > screenRect.right + 12) releasedCard = null;
+        }
+        stage.classList.toggle('hero-reel-stage--card-in-phone', Boolean(heldCard || releasedCard));
       }
       frame = window.requestAnimationFrame(followCardsIntoScreen);
     };
@@ -127,6 +144,7 @@ function App() {
     frame = window.requestAnimationFrame(followCardsIntoScreen);
     return () => {
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(fitTimer);
       window.clearTimeout(holdTimer);
     };
   }, []);
