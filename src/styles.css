@@ -371,3 +371,11 @@ button:disabled{cursor:default}
 @media(max-width:850px){.hero-reel-stage{height:clamp(285px,42vw,360px)}}
 @media(max-width:600px){.hero-reel-stage{height:clamp(260px,72vw,310px)}.hero-showcase-meta,.hero-showcase-foot{font-size:9px}.hero-showcase-foot{padding-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.hero-reel-stage .circular-gallery{scroll-behavior:auto}}
+
+/* Four-person team grid */
+.team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.team-profile{width:100%}
+.team-card-3 .profile-card__tile{--pc-backdrop:linear-gradient(135deg,#292b20,#171914 68%)}
+.team-card-3 .profile-card{--profile-index:'04'}
+@media(max-width:850px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.team-card:last-child{grid-column:auto;max-width:none}}

@@ -149,7 +149,20 @@ function App() {
 
       <section className="proof section-pad"><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">03</span> / Client feedback</p><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role] · [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></section>
 
-      <section className="team section-pad" id="team"><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">04</span> / The team</p><h2>People you’ll<br/><em>work with</em></h2><p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p></div><div className="team-grid">{[['[Name]','[Role]'],['[Name]','[Role]'],['[Name]','[Role]']].map(([n,r],i)=><article className={`team-card reveal team-card-${i}`} key={i}><ProfileCard name={n} title={r} theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/><div className="team-meta"><b>Person slot / 0{i+1}</b><span>Portrait and bio pending</span></div></article>)}</div></section>
+      <section className="team section-pad" id="team">
+        <div className="team-intro reveal">
+          <p className="eyebrow"><span className="section-no">04</span> / The team</p>
+          <h2>People you’ll<br/><em>work with</em></h2>
+          <p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p>
+        </div>
+        <div className="team-grid">
+          {['Person 1', 'Person 2', 'Person 3', 'Person 4'].map((name, i) => (
+            <article className={`team-card reveal team-card-${i}`} key={name}>
+              <ProfileCard name={name} title="Role to come" theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="contact section-pad" id="contact">
         <div className="contact-left reveal">
