@@ -67,19 +67,22 @@ function App() {
   useEffect(() => {
     const stage = reelStageRef.current;
     const screen = stage?.querySelector('.iphone-mockup-screen');
+    const track = stage?.querySelector('.hero-reel-track');
     const cards = [...(stage?.querySelectorAll('.hero-reel-card') ?? [])];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!stage || !screen || !cards.length || reduceMotion.matches) return;
+    if (!stage || !screen || !track || !cards.length || reduceMotion.matches) return;
 
     let frame = 0;
+    let holdTimer = 0;
+    let heldCard = null;
+    let releasedCard = null;
     const followCardsIntoScreen = () => {
       if (document.visibilityState === 'visible') {
         const screenRect = screen.getBoundingClientRect();
+        const screenCenter = screenRect.left + screenRect.width / 2;
         const cardStates = cards.map(card => {
           const bounds = card.getBoundingClientRect();
           const center = bounds.left + bounds.width / 2;
-          const active = card.classList.contains('hero-reel-card--in-phone');
-          const approach = bounds.width * (active ? 0.58 : 0.42);
           const fitX = screenRect.width / card.offsetWidth;
           const fitY = screenRect.height / card.offsetHeight;
           const textScale = 1 / fitY;
@@ -90,16 +93,42 @@ function App() {
             card.style.setProperty('--phone-text-scale-y', fitValues[2]);
             card.dataset.phoneFit = fitValues.join(':');
           }
-          return { card, inPhone: center >= screenRect.left - approach && center <= screenRect.right + approach };
+          return { card, inPhone: Math.abs(center - screenCenter) <= 10 };
         });
-        cardStates.forEach(({ card, inPhone }) => card.classList.toggle('hero-reel-card--in-phone', inPhone));
+
+        const entering = cardStates.find(({ card, inPhone }) => inPhone && card !== heldCard && card !== releasedCard);
+        if (entering) {
+          heldCard = entering.card;
+          const bounds = heldCard.getBoundingClientRect();
+          heldCard.style.setProperty('--phone-fit-offset-x', `${screenCenter - (bounds.left + bounds.width / 2)}px`);
+          heldCard.classList.add('hero-reel-card--in-phone');
+          track.classList.add('hero-reel-track--holding');
+          window.clearTimeout(holdTimer);
+          holdTimer = window.setTimeout(() => {
+            track.classList.remove('hero-reel-track--holding');
+            releasedCard = heldCard;
+            heldCard = null;
+          }, 2400);
+        }
+
+        cardStates.forEach(({ card, inPhone }) => {
+          const isHeld = card === heldCard || (card === releasedCard && inPhone);
+          if (!isHeld) {
+            card.classList.remove('hero-reel-card--in-phone');
+            card.style.removeProperty('--phone-fit-offset-x');
+            if (card === releasedCard) releasedCard = null;
+          }
+        });
         stage.classList.toggle('hero-reel-stage--card-in-phone', cardStates.some(({ inPhone }) => inPhone));
       }
       frame = window.requestAnimationFrame(followCardsIntoScreen);
     };
 
     frame = window.requestAnimationFrame(followCardsIntoScreen);
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(holdTimer);
+    };
   }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
