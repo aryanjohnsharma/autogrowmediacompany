@@ -6,6 +6,7 @@ import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon,
 import CardNav from './components/CardNav';
 import PixelCard from './components/PixelCard';
 import ProfileCard from './components/ProfileCard';
+import CircularGallery from './components/CircularGallery/CircularGallery';
 import './styles.css';
 
 const makeIcon = icon => function SiteIcon({ size = 16, strokeWidth = 1.7, fill, ...props }) {
@@ -43,54 +44,22 @@ const work = [
   { n: '04', type: 'Landing page', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
 ];
 
-const reelSamples = [
-  { id: 'one', index: '01 / VIDEO', title: 'Short\nform', label: '9:16 · Short-form edit' },
-  { id: 'two', index: '02 / EDIT', title: 'Hook\nto hold', label: 'Campaign cut' },
-  { id: 'three', index: '03 / STORY', title: 'Campaign\nstory', label: 'Content series' },
-  { id: 'four', index: '04 / WEB', title: 'One page\none action', label: 'Landing page' },
+const galleryItems = [
+  { image: '/northeast-mountain.jpg', text: 'Short-form video', alt: 'Placeholder frame for a short-form video edit' },
+  { image: '/preview-campaign.png', text: 'Campaign cut', alt: 'Illustrated placeholder frame for a campaign edit' },
+  { image: '/preview-series.png', text: 'Content series', alt: 'Illustrated placeholder frame for a content series' },
+  { image: '/preview-landing.png', text: 'Landing page', alt: 'Illustrated placeholder for a landing page project' },
 ];
 
 function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
   const audioContext = useRef(null);
-  const reelStageRef = useRef(null);
   useEffect(() => {
     (async function initializeCalEmbed() {
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
       cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
     })();
-  }, []);
-  useEffect(() => {
-    const stage = reelStageRef.current;
-    const cards = [...(stage?.querySelectorAll('.hero-reel-card') ?? [])];
-    if (!stage || !cards.length) return;
-
-    let frame = 0;
-    let focusedCard = -1;
-    const focusCenterCard = () => {
-      if (document.visibilityState === 'visible') {
-        const center = stage.getBoundingClientRect().left + stage.clientWidth / 2;
-        let nearestCard = -1;
-        let nearestDistance = Infinity;
-        cards.forEach((card, index) => {
-          const bounds = card.getBoundingClientRect();
-          const distance = Math.abs(center - (bounds.left + bounds.width / 2));
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            nearestCard = index;
-          }
-        });
-        if (nearestCard !== focusedCard) {
-          cards.forEach((card, index) => card.classList.toggle('hero-reel-card--focused', index === nearestCard));
-          focusedCard = nearestCard;
-        }
-      }
-      frame = window.requestAnimationFrame(focusCenterCard);
-    };
-
-    frame = window.requestAnimationFrame(focusCenterCard);
-    return () => window.cancelAnimationFrame(frame);
   }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
@@ -142,8 +111,25 @@ function App() {
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
-          <div className="hero-reel-stage" ref={reelStageRef}>
-            <div className="hero-reel-viewport" aria-hidden="true"><div className="hero-reel-track">{[0, 1].flatMap(copy => reelSamples.map(sample => <article className={`hero-reel-card hero-reel-card--${sample.id}`} key={`${copy}-${sample.id}`}><div className={`hero-reel-image hero-reel-image--${sample.id}`}><span className="hero-reel-index">{sample.index}</span><span className="hero-reel-play"><Play size={17}/></span><span className="hero-reel-title">{sample.title}</span><span className="hero-reel-label">{sample.label}</span></div></article>))}</div></div>
+          <div className="hero-reel-stage">
+            <CircularGallery
+              className="hero-circular-gallery"
+              items={galleryItems}
+              bend={0.5}
+              textColor="#ffffff"
+              font="700 22px Geist"
+              borderRadius={0.05}
+              scrollEase={0.05}
+              gap={0.16}
+              wave={0}
+              fadeEdges={0.2}
+              itemSize={1.2}
+              itemAspect={9 / 16}
+              autoScroll={2.25}
+              openOnClick={false}
+              intro
+              aria-label="Autogrow video and landing page previews"
+            />
           </div>
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
