@@ -27,6 +27,7 @@ const Calendar = makeIcon(Calendar03Icon);
 const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
 const CAL_NAMESPACE = '15min';
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
+const HERO_PHONE_VIDEO = 'https://videos.pexels.com/video-files/8946986/8946986-uhd_1440_2732_25fps.mp4';
 
 function CallCta({ label, hoverLabel = 'Let’s talk!', className = '' }) {
   const content = <>
@@ -56,11 +57,38 @@ function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
   const audioContext = useRef(null);
+  const reelStageRef = useRef(null);
   useEffect(() => {
     (async function initializeCalEmbed() {
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
       cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
     })();
+  }, []);
+  useEffect(() => {
+    const stage = reelStageRef.current;
+    const screen = stage?.querySelector('.iphone-mockup-screen');
+    const cards = [...(stage?.querySelectorAll('.hero-reel-card') ?? [])];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!stage || !screen || !cards.length || reduceMotion.matches) return;
+
+    let frame = 0;
+    const followCardsIntoScreen = () => {
+      if (document.visibilityState === 'visible') {
+        const screenRect = screen.getBoundingClientRect();
+        const cardStates = cards.map(card => {
+          const bounds = card.getBoundingClientRect();
+          const center = bounds.left + bounds.width / 2;
+          const active = card.classList.contains('hero-reel-card--in-phone');
+          const approach = bounds.width * (active ? 0.58 : 0.42);
+          return { card, inPhone: center >= screenRect.left - approach && center <= screenRect.right + approach };
+        });
+        cardStates.forEach(({ card, inPhone }) => card.classList.toggle('hero-reel-card--in-phone', inPhone));
+      }
+      frame = window.requestAnimationFrame(followCardsIntoScreen);
+    };
+
+    frame = window.requestAnimationFrame(followCardsIntoScreen);
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
@@ -112,9 +140,9 @@ function App() {
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
-          <div className="hero-reel-stage">
+          <div className="hero-reel-stage" ref={reelStageRef}>
             <div className="hero-reel-viewport" aria-hidden="true"><div className="hero-reel-track">{[0, 1].flatMap(copy => reelSamples.map(sample => <article className={`hero-reel-card hero-reel-card--${sample.id}`} key={`${copy}-${sample.id}`}><div className={`hero-reel-image hero-reel-image--${sample.id}`}><span className="hero-reel-index">{sample.index}</span><span className="hero-reel-play"><Play size={17}/></span><span className="hero-reel-title">{sample.title}</span><span className="hero-reel-label">{sample.label}</span></div></article>))}</div></div>
-            <div className="hero-phone-wrap" aria-hidden="true"><Iphone className="hero-phone"><div className="hero-phone-screen-content"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div></Iphone></div>
+            <div className="hero-phone-wrap" aria-hidden="true"><Iphone className="hero-phone" videoSrc={HERO_PHONE_VIDEO}><div className="hero-phone-screen-content"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div></Iphone></div>
           </div>
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>

@@ -5,7 +5,7 @@ const PHONE_HEIGHT = 882;
 const SCREEN = { x: 21.25, y: 19.25, width: 389.5, height: 843.5, radius: 55.75 };
 
 /** A responsive iPhone frame with a transparent, composable screen area. */
-export function Iphone({ children, className = '', style, ...props }) {
+export function Iphone({ children, className = '', style, videoSrc, ...props }) {
   const maskId = `iphone-screen-${useId().replaceAll(':', '')}`;
 
   return (
@@ -14,7 +14,10 @@ export function Iphone({ children, className = '', style, ...props }) {
       style={{ aspectRatio: `${PHONE_WIDTH}/${PHONE_HEIGHT}`, ...style }}
       {...props}
     >
-      <div className="iphone-mockup-screen" aria-hidden="true">{children}</div>
+      <div className="iphone-mockup-screen" aria-hidden="true">
+        {videoSrc && <video className="iphone-mockup-video" src={videoSrc} autoPlay loop muted playsInline preload="metadata" />}
+        <div className="iphone-mockup-content">{children}</div>
+      </div>
       <svg
         className="iphone-mockup-frame"
         viewBox={`0 0 ${PHONE_WIDTH} ${PHONE_HEIGHT}`}

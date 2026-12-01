@@ -391,7 +391,8 @@ button:disabled{cursor:default}
 .hero-reel-viewport{position:absolute;inset:0;z-index:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
 .hero-reel-track{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:clamp(44px,7vw,108px);width:max-content;animation:hero-reel-marquee 42s linear infinite;will-change:transform}
 .hero-reel-stage:hover .hero-reel-track{animation-play-state:paused}
-.hero-reel-track .hero-reel-card{position:relative;display:block;flex:0 0 auto;width:clamp(150px,16vw,218px);height:clamp(255px,30vw,368px);min-width:0;transform:none;opacity:.82;filter:saturate(.78);transition:opacity 2s ease-in-out,filter 2s ease-in-out}
+.hero-reel-track .hero-reel-card{position:relative;display:block;flex:0 0 auto;width:clamp(150px,16vw,218px);height:clamp(255px,30vw,368px);min-width:0;transform:none;opacity:.82;filter:saturate(.78);transition:transform 2s cubic-bezier(.22,1.35,.36,1),opacity 2s ease-in-out,filter 2s ease-in-out;transform-origin:center}
+.hero-reel-track .hero-reel-card--in-phone{z-index:2;transform:translateY(-7px) scale(.84);opacity:1;filter:saturate(1)}
 .hero-reel-stage:hover .hero-reel-card{opacity:.96;filter:saturate(1)}
 .hero-reel-track .hero-reel-image{position:absolute;inset:0;display:block;aspect-ratio:auto;overflow:hidden;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background-color:#1a1c17;box-shadow:0 18px 46px rgba(0,0,0,.28)}
 .hero-reel-track .hero-reel-image::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,9,.15) 0%,transparent 35%,rgba(8,10,7,.82) 100%)}
@@ -407,6 +408,8 @@ button:disabled{cursor:default}
 .hero-phone-wrap{position:absolute;left:50%;top:50%;z-index:3;display:block;transform:translate(-50%,-50%);pointer-events:none}
 .hero-phone{position:relative;display:block;width:clamp(176px,18.5vw,238px);aspect-ratio:433/882;padding:0;border:0;border-radius:0;background:transparent;box-shadow:0 28px 65px rgba(0,0,0,.38);animation:iphone-frame-arrive 2s cubic-bezier(.16,1,.3,1) both;line-height:0}
 .iphone-mockup-screen{position:absolute;left:4.9%;top:2.18%;z-index:1;width:89.95%;height:95.63%;overflow:hidden;border-radius:14.3% / 6.61%;background:transparent}
+.iphone-mockup-video{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.72) brightness(.7);pointer-events:none}
+.iphone-mockup-content{position:absolute;inset:0;z-index:1}
 .iphone-mockup-frame{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translateZ(0)}
 .hero-phone-screen-content{position:relative;width:100%;height:100%;background:transparent}
 .hero-phone-screen-label{position:absolute;left:50%;top:5.8%;z-index:2;transform:translateX(-50%);color:rgba(255,255,255,.72);font:7px var(--mono);letter-spacing:.07em;white-space:nowrap;text-shadow:0 1px 4px #000}
@@ -415,4 +418,4 @@ button:disabled{cursor:default}
 @keyframes iphone-frame-arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:850px){.hero-reel-stage{height:360px;min-height:0;padding:0}.hero-reel-track{gap:44px}.hero-reel-track .hero-reel-card{display:block;width:clamp(145px,22vw,184px);height:clamp(245px,34vw,310px);transform:none}.hero-phone-wrap{grid-column:auto;grid-row:auto}.hero-phone{width:clamp(155px,22vw,192px);padding:0;border:0;border-radius:0}}
 @media(max-width:600px){.hero-reel-stage{height:clamp(285px,78vw,350px);min-height:0;padding:0}.hero-reel-viewport{mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%)}.hero-reel-track{gap:34px;animation-duration:36s}.hero-reel-track .hero-reel-card{display:block;width:clamp(128px,36vw,155px);height:clamp(220px,61vw,275px);transform:none}.hero-reel-track .hero-reel-image{padding:12px;border-radius:11px}.hero-reel-track .hero-reel-image .hero-reel-index{top:11px;left:11px;font-size:8px}.hero-reel-track .hero-reel-image .hero-reel-title{left:11px;bottom:37px;font-size:clamp(20px,6vw,25px)}.hero-reel-track .hero-reel-image .hero-reel-label{left:11px;bottom:11px;font-size:8px}.hero-phone{width:clamp(128px,39vw,164px);padding:0;border:0;border-radius:0}.hero-phone-screen-label{font-size:6px}.hero-phone-screen-placeholder{bottom:7%;font-size:6px;padding:6px 3px}}
-@media(prefers-reduced-motion:reduce){.hero-reel-track{animation:none;transform:translate3d(-42%,-50%,0)}.hero-reel-track .hero-reel-card{transition:none}.hero-phone{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-reel-track{animation:none;transform:translate3d(-42%,-50%,0)}.hero-reel-track .hero-reel-card{transition:none}.hero-phone{animation:none}.iphone-mockup-video{display:none}}
