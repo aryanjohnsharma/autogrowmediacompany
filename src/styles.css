@@ -292,9 +292,12 @@ button:disabled{cursor:default}
 .footer-brand-logo .brand-logo-horizontal{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;border:0;border-radius:0;background:transparent}
 .footer-brand-logo .brand-logo-horizontal{filter:brightness(0)}
 .light .site-card-nav .card-nav__logo .brand-logo-horizontal{filter:brightness(0)}
+.site-card-nav .card-nav__cta.dh-dbutton{--dh-dbutton-colour:var(--cn-cta);--dh-on-accent:var(--cn-cta-ink);min-height:0;background:var(--dh-dbutton-colour);color:var(--dh-on-accent)}
+.hero-actions .call-cta-hero,.contact-booking .call-cta-booking{min-width:222px}
+.hero-actions .hero-action-link{min-height:48px}
 .footer-mountain-wordmark{display:block;width:min(92vw,1276px);height:auto;top:22%;line-height:0}
 .footer-mountain-logo{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 2px 12px rgba(0,0,0,.22))}
-@media(max-width:600px){.site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px;max-width:132px}.footer-brand-logo .brand-logo-horizontal{width:170px}.light .site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px}.light .footer-brand-logo .brand-logo-horizontal{width:170px}.footer-mountain-wordmark{width:92vw;top:22%}}
+@media(max-width:600px){.site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px;max-width:132px}.footer-brand-logo .brand-logo-horizontal{width:170px}.light .site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px}.light .footer-brand-logo .brand-logo-horizontal{width:170px}.footer-mountain-wordmark{width:92vw;top:22%}.hero-actions .call-cta-hero,.contact-booking .call-cta-booking{min-width:min(222px,100%)}}
 
 /* Centered reel gallery, adapted from the video reference */
 .hero{padding-top:112px;padding-bottom:24px}
@@ -319,7 +322,7 @@ button:disabled{cursor:default}
 .contact-booking-kicker svg{color:var(--acid)}
 .contact-booking h3{margin:8px 0 0;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.045em;font-weight:500}
 .contact-booking>p{max-width:390px;margin:0;color:var(--muted);font-size:15px;line-height:1.65}
-.contact-booking .button{margin-top:4px;min-height:50px}
+.contact-booking .dh-dbutton{margin-top:4px;min-height:50px}
 .contact-booking-note{color:var(--faint);font-size:12px;line-height:1.5}
 @media(max-width:600px){.contact-booking{gap:15px}.contact-booking-kicker{font-size:10px}.contact-booking h3{font-size:36px}.contact-booking>p{font-size:14px}}
 
