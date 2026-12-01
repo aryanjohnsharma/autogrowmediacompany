@@ -6,7 +6,6 @@ import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon,
 import CardNav from './components/CardNav';
 import PixelCard from './components/PixelCard';
 import ProfileCard from './components/ProfileCard';
-import { Iphone } from '@/components/ui/iphone';
 import './styles.css';
 
 const makeIcon = icon => function SiteIcon({ size = 16, strokeWidth = 1.7, fill, ...props }) {
@@ -27,8 +26,6 @@ const Calendar = makeIcon(Calendar03Icon);
 const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
 const CAL_NAMESPACE = '15min';
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
-const HERO_PHONE_VIDEO = 'https://videos.pexels.com/video-files/8946986/8946986-uhd_1440_2732_25fps.mp4';
-
 function CallCta({ label, hoverLabel = 'Let’s talk!', className = '' }) {
   const content = <>
     <span className="call-cta-people" aria-hidden="true"><span className="call-cta-mark">A</span><span className="call-cta-plus">+</span><span className="call-cta-you">YOU</span></span>
@@ -66,87 +63,34 @@ function App() {
   }, []);
   useEffect(() => {
     const stage = reelStageRef.current;
-    const screen = stage?.querySelector('.iphone-mockup-screen');
-    const track = stage?.querySelector('.hero-reel-track');
     const cards = [...(stage?.querySelectorAll('.hero-reel-card') ?? [])];
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!stage || !screen || !track || !cards.length || reduceMotion.matches) return;
+    if (!stage || !cards.length) return;
 
     let frame = 0;
-    let fitTimer = 0;
-    let holdTimer = 0;
-    let heldCard = null;
-    let releasedCard = null;
-    const followCardsIntoScreen = () => {
+    let focusedCard = -1;
+    const focusCenterCard = () => {
       if (document.visibilityState === 'visible') {
-        const screenRect = screen.getBoundingClientRect();
-        const screenCenter = screenRect.left + screenRect.width / 2;
-        cards.forEach(card => {
+        const center = stage.getBoundingClientRect().left + stage.clientWidth / 2;
+        let nearestCard = -1;
+        let nearestDistance = Infinity;
+        cards.forEach((card, index) => {
           const bounds = card.getBoundingClientRect();
-          const fitX = screenRect.width / card.offsetWidth;
-          const fitY = screenRect.height / card.offsetHeight;
-          const textScale = 1 / fitY;
-          const fitValues = [fitX, fitY, textScale].map(value => value.toFixed(4));
-          if (card.dataset.phoneFit !== fitValues.join(':')) {
-            card.style.setProperty('--phone-fit-x', fitValues[0]);
-            card.style.setProperty('--phone-fit-y', fitValues[1]);
-            card.style.setProperty('--phone-text-scale-y', fitValues[2]);
-            card.dataset.phoneFit = fitValues.join(':');
+          const distance = Math.abs(center - (bounds.left + bounds.width / 2));
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestCard = index;
           }
         });
-
-        const entering = !heldCard && !releasedCard && cards.find(card => {
-          const bounds = card.getBoundingClientRect();
-          return bounds.right >= screenRect.left - 10 && bounds.left < screenCenter;
-        });
-        if (entering) {
-          heldCard = entering;
-          const bounds = entering.getBoundingClientRect();
-          heldCard.style.setProperty('--phone-fit-offset-x', `${screenCenter - (bounds.left + bounds.width / 2)}px`);
-          heldCard.classList.add('hero-reel-card--in-phone');
-          stage.classList.add('hero-reel-stage--card-in-phone');
-          window.clearTimeout(fitTimer);
-          window.clearTimeout(holdTimer);
-          fitTimer = window.setTimeout(() => {
-            if (!heldCard) return;
-            track.classList.add('hero-reel-track--holding');
-            const fittedBounds = heldCard.getBoundingClientRect();
-            heldCard.style.setProperty('--phone-fit-offset-x', `${screenCenter - (fittedBounds.left + fittedBounds.width / 2)}px`);
-            holdTimer = window.setTimeout(() => {
-              const card = heldCard;
-              if (!card) return;
-              const offset = Number.parseFloat(card.style.getPropertyValue('--phone-fit-offset-x')) || 0;
-              const animation = track.getAnimations().find(item => item.animationName === 'hero-reel-marquee');
-              const timing = animation?.effect?.getTiming();
-              const duration = typeof timing?.duration === 'number' ? timing.duration : 24000;
-              const travelDistance = track.scrollWidth / 2;
-              if (animation && travelDistance > 0 && offset > 0 && typeof animation.currentTime === 'number') {
-                animation.currentTime += (offset / travelDistance) * duration;
-              }
-              releasedCard = card;
-              card.classList.remove('hero-reel-card--in-phone');
-              card.style.removeProperty('--phone-fit-offset-x');
-              heldCard = null;
-              track.classList.remove('hero-reel-track--holding');
-            }, 2000);
-          }, 440);
+        if (nearestCard !== focusedCard) {
+          cards.forEach((card, index) => card.classList.toggle('hero-reel-card--focused', index === nearestCard));
+          focusedCard = nearestCard;
         }
-
-        if (releasedCard) {
-          const bounds = releasedCard.getBoundingClientRect();
-          if (bounds.left > screenRect.right + 12) releasedCard = null;
-        }
-        stage.classList.toggle('hero-reel-stage--card-in-phone', Boolean(heldCard || releasedCard));
       }
-      frame = window.requestAnimationFrame(followCardsIntoScreen);
+      frame = window.requestAnimationFrame(focusCenterCard);
     };
 
-    frame = window.requestAnimationFrame(followCardsIntoScreen);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(fitTimer);
-      window.clearTimeout(holdTimer);
-    };
+    frame = window.requestAnimationFrame(focusCenterCard);
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
@@ -200,7 +144,6 @@ function App() {
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
           <div className="hero-reel-stage" ref={reelStageRef}>
             <div className="hero-reel-viewport" aria-hidden="true"><div className="hero-reel-track">{[0, 1].flatMap(copy => reelSamples.map(sample => <article className={`hero-reel-card hero-reel-card--${sample.id}`} key={`${copy}-${sample.id}`}><div className={`hero-reel-image hero-reel-image--${sample.id}`}><span className="hero-reel-index">{sample.index}</span><span className="hero-reel-play"><Play size={17}/></span><span className="hero-reel-title">{sample.title}</span><span className="hero-reel-label">{sample.label}</span></div></article>))}</div></div>
-            <div className="hero-phone-wrap" aria-hidden="true"><Iphone className="hero-phone" videoSrc={HERO_PHONE_VIDEO}><div className="hero-phone-screen-content"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div></Iphone></div>
           </div>
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
