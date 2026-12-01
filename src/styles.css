@@ -276,11 +276,15 @@ button:disabled{cursor:default}
 .site-card-nav .card-nav__menu:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .site-card-nav .card-nav__cta{height:42px;padding-inline:18px;border-radius:999px;box-shadow:none}
 .site-card-nav[data-open] .card-nav__panel{overflow:hidden;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 24px 70px rgba(0,0,0,.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.nav-theme-toggle{position:static;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted)}
+.site-card-nav[data-open] .card-nav__panel{right:-44px}
+.site-card-nav[data-open] .card-nav__bar{width:calc(100% - 44px)}
+.site-card-nav[data-open] .card-nav__content{right:44px}
+.nav-shell:has(.site-card-nav[data-open]){border-color:transparent;background:transparent;box-shadow:none}
+.nav-theme-toggle{position:relative;right:auto;z-index:12;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted)}
 .nav-theme-toggle:hover{border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .hero{padding-top:94px}
 .hero-topline{justify-content:flex-end}
-@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}
+@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.site-card-nav[data-open] .card-nav__panel{right:-38px}.site-card-nav[data-open] .card-nav__bar{width:calc(100% - 38px)}.site-card-nav[data-open] .card-nav__content{right:38px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}
 
 /* Centered reel gallery, adapted from the video reference */
 .hero{padding-top:112px;padding-bottom:24px}
