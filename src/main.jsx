@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { getCalApi } from '@calcom/embed-react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, Calendar03Icon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
-import AnimatedContent from './components/AnimatedContent';
 import CardNav from './components/CardNav';
 import PixelCard from './components/PixelCard';
 import ProfileCard from './components/ProfileCard';
@@ -36,10 +35,6 @@ function CallCta({ label, hoverLabel = 'Let’s talk!', className = '' }) {
   </>;
 
   return <button className={`button call-cta ${className}`} type="button" aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{content}</button>;
-}
-
-function MotionGroup({ children, className = '', trigger = 'scroll', delay = 0 }) {
-  return <AnimatedContent className={`motion-group ${className}`.trim()} distance={26} direction="vertical" duration={0.78} ease="power3.out" blur={4} stagger={0.09} threshold={0.14} delay={delay} trigger={trigger} once />;
 }
 
 const work = [
@@ -102,7 +97,6 @@ function App() {
 
     <main id="top">
       <section className="hero">
-        <MotionGroup className="hero-motion" trigger="mount">
         <div className="hero-intro">
           <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
           <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
@@ -120,34 +114,30 @@ function App() {
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
         <div className="hero-foot"><span className="scroll-note">Scroll to see how we work <ChevronDown size={16}/></span></div>
-        </MotionGroup>
       </section>
 
       <section className="work-section section-pad" id="work">
-        <MotionGroup>
         <div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">01</span> / Work samples</p><h2>Video and<br/><em>web work</em></h2></div><p className="section-intro">Project names and previews are placeholders. We’ll add project details and unlisted video or page links here.</p></div>
         <div className="work-toolbar reveal"><span>Project slots <span className="muted">(01—04)</span></span><div className="filters" role="group" aria-label="Filter portfolio">{['All work','Video','Pages'].map(f=><button key={f} className={filter===f.toUpperCase()?'active':''} onClick={()=>setFilter(f.toUpperCase())}>{f}</button>)}</div></div>
         <div className="work-grid">{shown.map((item,i)=><article className={`work-card ${item.kind} reveal`} key={item.n} style={{'--delay':`${i*.1}s`}}><div className={`work-visual ${item.color}`}><span className="work-num">{item.n} / 04</span><span className="work-format">{item.kind==='portrait'?'9:16':'16:9'}</span><button className="work-play" aria-label={`${item.note}`} disabled><Play fill="currentColor" size={16}/></button><span className="work-placeholder">{item.note}<br/><b>Link pending</b></span></div><div className="work-info"><div><p className="eyebrow">{item.type}</p><h3>{item.title}</h3></div><ArrowUpRight size={16}/></div></article>)}</div>
         <div className="work-caption reveal"><span>Project titles / placeholders</span><span>Video & page links to come <ArrowRight size={16}/></span></div>
-        </MotionGroup>
       </section>
 
-      <section className="manifesto section-pad" id="about"><MotionGroup><div className="manifesto-mark reveal"><span className="eyebrow"><span className="section-no">02</span> / The brief</span><span className="vertical-note">Start with the goal</span></div><div className="manifesto-copy reveal"><h2>Give every cut<br/><em>a reason to be there</em></h2><p>Before an edit or a landing page, we agree on who it is for and what you want them to do.</p><p>Then we make the work, review how people respond, and use that to plan the next piece.</p><a href="#approach" className="under-link">How the work moves <ArrowDownRight size={16}/></a></div><div className="manifesto-aside reveal"><span>One working loop</span><p>Set the goal<br/>Make the content<br/>Review the response</p><span className="aside-rule"/><span>Views · Watch time · Clicks</span></div></MotionGroup></section>
+      <section className="manifesto section-pad" id="about"><div className="manifesto-mark reveal"><span className="eyebrow"><span className="section-no">02</span> / The brief</span><span className="vertical-note">Start with the goal</span></div><div className="manifesto-copy reveal"><h2>Give every cut<br/><em>a reason to be there</em></h2><p>Before an edit or a landing page, we agree on who it is for and what you want them to do.</p><p>Then we make the work, review how people respond, and use that to plan the next piece.</p><a href="#approach" className="under-link">How the work moves <ArrowDownRight size={16}/></a></div><div className="manifesto-aside reveal"><span>One working loop</span><p>Set the goal<br/>Make the content<br/>Review the response</p><span className="aside-rule"/><span>Views · Watch time · Clicks</span></div></section>
 
-      <section className="services section-pad" id="services"><MotionGroup><div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">03</span> / Services</p><h2>Three ways<br/><em>to work together</em></h2></div></div><div className="service-list service-bento">
+      <section className="services section-pad" id="services"><div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">03</span> / Services</p><h2>Three ways<br/><em>to work together</em></h2></div></div><div className="service-list service-bento">
         <article className="service-row service-card-video reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={0} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">01</span><div className="service-title"><h3>Video editing</h3><p>Short-form · Long-form · Campaigns</p></div><div className="service-copy"><p>We edit short and long videos for social channels and campaigns. Share the footage, the audience, and what you want the video to do.</p><span className="service-note">Send footage · Set the goal · Plan the cut</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
         <article className="service-row service-card-partner reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={140} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">02</span><div className="service-title"><h3>Content partner</h3><p>Planning · Creative guidance · Review</p></div><div className="service-copy"><p>We help choose topics, shape the videos, then review views, watch time, and clicks with you. Use what you learn to choose the next topic.</p><span className="service-note">Plan · Make · Review · Repeat</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
         <article className="service-row service-card-pages reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={280} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">03</span><div className="service-title"><h3>Landing pages</h3><p>Launches · Offers · Campaigns</p></div><div className="service-copy"><p>We build a landing page around one offer and one action. Tell us what the visitor needs to know and where the page should take them.</p><span className="service-note">One page · One offer · One action</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
-      </div><aside className="service-note-bottom reveal"><span>Not sure where to start?</span><p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p></aside></MotionGroup></section>
+      </div><aside className="service-note-bottom reveal"><span>Not sure where to start?</span><p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p></aside></section>
 
-      <section className="approach section-pad" id="approach"><MotionGroup><div className="approach-top reveal"><p className="eyebrow"><span className="section-no">04</span> / Process</p><p className="approach-stamp">A working loop<br/>from brief to next brief</p></div><h2 className="approach-heading reveal">Brief to work<br/><em>Work to learning</em></h2><div className="process-grid">{[['01','Agree on the brief','Who is it for? Where will it run? What should someone do next?'],['02','Make the content','Edit the video, build the page, or plan the next batch together.'],['03','Review and adjust','Look at views, watch time, and clicks. Use what you learn to shape the next brief.']].map(([n,t,d])=><article className="process-step reveal" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></MotionGroup></section>
+      <section className="approach section-pad" id="approach"><div className="approach-top reveal"><p className="eyebrow"><span className="section-no">04</span> / Process</p><p className="approach-stamp">A working loop<br/>from brief to next brief</p></div><h2 className="approach-heading reveal">Brief to work<br/><em>Work to learning</em></h2><div className="process-grid">{[['01','Agree on the brief','Who is it for? Where will it run? What should someone do next?'],['02','Make the content','Edit the video, build the page, or plan the next batch together.'],['03','Review and adjust','Look at views, watch time, and clicks. Use what you learn to shape the next brief.']].map(([n,t,d])=><article className="process-step reveal" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
 
-      <section className="proof section-pad"><MotionGroup><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">05</span> / Client feedback</p><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role] · [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></MotionGroup></section>
+      <section className="proof section-pad"><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">05</span> / Client feedback</p><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role] · [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></section>
 
-      <section className="team section-pad" id="team"><MotionGroup><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">06</span> / The team</p><h2>People you’ll<br/><em>work with</em></h2><p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p></div><div className="team-grid">{[['[Name]','[Role]'],['[Name]','[Role]'],['[Name]','[Role]']].map(([n,r],i)=><article className={`team-card reveal team-card-${i}`} key={i}><ProfileCard name={n} title={r} theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/><div className="team-meta"><b>Person slot / 0{i+1}</b><span>Portrait and bio pending</span></div></article>)}</div><p className="team-foot">Names, roles, and portraits to come</p></MotionGroup></section>
+      <section className="team section-pad" id="team"><div className="team-intro reveal"><p className="eyebrow"><span className="section-no">06</span> / The team</p><h2>People you’ll<br/><em>work with</em></h2><p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p></div><div className="team-grid">{[['[Name]','[Role]'],['[Name]','[Role]'],['[Name]','[Role]']].map(([n,r],i)=><article className={`team-card reveal team-card-${i}`} key={i}><ProfileCard name={n} title={r} theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/><div className="team-meta"><b>Person slot / 0{i+1}</b><span>Portrait and bio pending</span></div></article>)}</div><p className="team-foot">Names, roles, and portraits to come</p></section>
 
       <section className="contact section-pad" id="contact">
-        <MotionGroup>
         <div className="contact-left reveal">
           <p className="eyebrow"><span className="section-no">07</span> / Contact</p>
           <h2>Let’s talk<br/><em>about the work.</em></h2>
@@ -159,11 +149,9 @@ function App() {
           <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
           <CallCta className="call-cta-booking" label="Book a Google Meet" hoverLabel="Let’s talk!"/>
         </div>
-        </MotionGroup>
       </section>
     </main>
     <footer className="footer">
-      <MotionGroup>
       <div className="footer-directory">
         <div className="footer-directory-inner">
           <div className="footer-about">
@@ -190,7 +178,6 @@ function App() {
         <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><span>Autogrow</span></a>
         <img className="footer-mountain-foreground" src="/northeast-mountain-foreground.png" alt="" aria-hidden="true" loading="lazy" />
       </div>
-      </MotionGroup>
     </footer>
   </div>
 }
