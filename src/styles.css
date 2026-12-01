@@ -362,3 +362,21 @@ button:disabled{cursor:default}
 .call-cta-booking{min-width:222px}
 @media(max-width:600px){.call-cta.button{min-height:50px;font-size:12px;gap:10px}.call-cta-mark,.call-cta-you{width:32px;height:32px}.call-cta-hero,.call-cta-booking{min-width:min(222px,100%)}}
 @media(prefers-reduced-motion:reduce){.call-cta.button,.call-cta-mark,.call-cta-you,.call-cta-plus,.call-cta-label>span,.call-cta>svg{transition:none}.call-cta:hover,.call-cta:focus-visible{transform:none}}
+
+/* Three service offers arranged as a single horizontal bento row. */
+.services .service-list.service-bento{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.12fr) minmax(0,.96fr);gap:14px;margin-top:42px;border:0}
+.services .service-bento>.service-row{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:352px;padding:25px 24px 23px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.services .service-bento>.service-card-partner{background:color-mix(in srgb,var(--panel) 86%,var(--acid) 14%)}
+.services .service-bento>.service-row:hover{padding:25px 24px 23px;transform:translateY(-4px);border-color:color-mix(in srgb,var(--acid) 56%,var(--line));background:var(--panel2)}
+.services .service-bento .service-index{align-self:flex-start;color:var(--muted);font:11px var(--mono);letter-spacing:.02em}
+.services .service-bento .service-title{margin-top:42px}
+.services .service-bento .service-title h3{margin:0;font-size:clamp(22px,2.2vw,29px);line-height:1.08;letter-spacing:-.045em;font-weight:550}
+.services .service-bento .service-title p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.services .service-bento .service-copy{margin-top:19px;padding-bottom:31px}
+.services .service-bento .service-copy>p{max-width:37ch;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.services .service-bento .service-note{display:block;margin-top:14px;color:var(--ink);font-size:11px;line-height:1.45}
+.services .service-bento .service-arrow{position:absolute;right:21px;bottom:20px;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;color:var(--acid);transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.services .service-bento>.service-row:hover .service-arrow{transform:translate(2px,-2px);border-color:var(--acid);background:transparent;color:var(--acid)}
+@media(max-width:850px){.services .service-list.service-bento{gap:10px}.services .service-bento>.service-row{min-height:385px;padding:21px 18px 20px}.services .service-bento>.service-row:hover{padding:21px 18px 20px}.services .service-bento .service-title h3{font-size:22px}.services .service-bento .service-copy>p{font-size:12px}}
+@media(max-width:640px){.services .service-list.service-bento{grid-template-columns:1fr;gap:12px;margin-top:30px}.services .service-bento>.service-row,.services .service-bento>.service-card-partner{min-height:0;padding:22px 21px 22px;background:var(--panel)}.services .service-bento>.service-row:hover{padding:22px 21px 22px}.services .service-bento .service-title{margin-top:27px}.services .service-bento .service-title h3{font-size:25px}.services .service-bento .service-copy{margin-top:15px;padding-bottom:24px}.services .service-bento .service-copy>p{max-width:52ch;font-size:13px}.services .service-bento .service-note{max-width:calc(100% - 36px);font-size:10px}.services .service-bento .service-arrow{right:16px;bottom:16px;width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.services .service-bento>.service-row,.services .service-bento .service-arrow{transition:none}.services .service-bento>.service-row:hover{transform:none}}
