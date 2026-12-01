@@ -22,7 +22,7 @@ Video editing · Landing pages · End-to-end content partnership
 
 Autogrow edits social video, builds landing pages, and helps teams plan content. This repository contains the first website draft, with clear slots for approved work, client feedback, results, and team details.
 
-> The logo, portfolio entries, client proof, team details, and Cal.com booking URL currently include draft or placeholder material. Replace these with approved assets before launch.
+> The logo, portfolio entries, client proof, and team details still use draft or placeholder material. Replace these with approved assets before launch.
 
 ## The feel
 
@@ -66,7 +66,7 @@ React · Vite · CSS · Lucide · React Bits (free CardNav and ProfileCard compo
 - [ ] Replace draft logo with final SVG and confirm light/dark treatments.
 - [ ] Add real showreel and at least three approved work samples.
 - [ ] Replace/remove client, metric, testimonial and team placeholders.
-- [ ] Add the approved Cal.com event URL to `CAL_BOOKING_URL` in `src/main.jsx` and confirm it opens the intended Google Meet booking flow.
+- [ ] Confirm both embedded Cal.com buttons open the intended Google Meet booking flow on desktop and mobile.
 - [ ] Add privacy/terms links and confirm any analytics/consent requirements.
 - [ ] Confirm copy, mobile layout, keyboard states, reduced motion and social preview.
 

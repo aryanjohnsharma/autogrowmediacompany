@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { getCalApi } from '@calcom/embed-react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpRight01Icon, Calendar03Icon, InstagramIcon, LinkedinIcon, Moon01Icon, PlayIcon, Sun03Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import CardNav from './components/CardNav';
@@ -21,17 +22,18 @@ const Play = makeIcon(PlayIcon);
 const Sun = makeIcon(Sun03Icon);
 const Youtube = makeIcon(YoutubeIcon);
 const Calendar = makeIcon(Calendar03Icon);
-const CAL_BOOKING_URL = ''; // Add the live Cal.com event URL here when it is ready.
+const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
+const CAL_NAMESPACE = '15min';
+const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
 
-function CallCta({ href, label, hoverLabel = 'Let’s talk!', disabled = false, className = '' }) {
+function CallCta({ label, hoverLabel = 'Let’s talk!', className = '' }) {
   const content = <>
     <span className="call-cta-people" aria-hidden="true"><span className="call-cta-mark">A</span><span className="call-cta-plus">+</span><span className="call-cta-you">YOU</span></span>
     <span className="call-cta-label"><span>{label}</span><span>{hoverLabel}</span></span>
     <ArrowUpRight size={16} aria-hidden="true" />
   </>;
 
-  if (disabled) return <button className={`button call-cta ${className}`} type="button" disabled aria-label={`${label}. Booking link coming soon`}>{content}</button>;
-  return <a className={`button call-cta ${className}`} href={href} aria-label={label}>{content}</a>;
+  return <button className={`button call-cta ${className}`} type="button" aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{content}</button>;
 }
 
 const work = [
@@ -45,6 +47,12 @@ function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
   const audioContext = useRef(null);
+  useEffect(() => {
+    (async function initializeCalEmbed() {
+      const cal = await getCalApi({ namespace: CAL_NAMESPACE });
+      cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+    })();
+  }, []);
   const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
   const playButtonSound = event => {
     const button = event.target.closest('button');
@@ -91,7 +99,7 @@ function App() {
         <div className="hero-intro">
           <h1 className="reveal delay-1">Edit the video.<br/><em>Build the page.</em></h1>
           <p className="hero-description reveal delay-2">We edit short- and long-form video, build landing pages, and help plan what to make next. Together, we review views, watch time, and clicks to guide the next round.</p>
-          <div className="hero-actions reveal delay-2"><CallCta className="call-cta-hero" href={CAL_BOOKING_URL || undefined} label="Talk about a project" hoverLabel="Let’s talk!" disabled={!CAL_BOOKING_URL}/><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
+          <div className="hero-actions reveal delay-2"><CallCta className="call-cta-hero" label="Talk about a project" hoverLabel="Let’s talk!"/><a className="text-link" href="#work">See work samples <ArrowDownRight size={16}/></a></div>
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
@@ -138,8 +146,7 @@ function App() {
           <div className="contact-booking-kicker"><Calendar size={17}/><span>CAL.COM / GOOGLE MEET</span></div>
           <h3>Book a time.</h3>
           <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
-          <CallCta className="call-cta-booking" href={CAL_BOOKING_URL || undefined} label="Book a Google Meet" hoverLabel="Let’s talk!" disabled={!CAL_BOOKING_URL}/>
-          {!CAL_BOOKING_URL && <span className="contact-booking-note">Cal.com booking link to come.</span>}
+          <CallCta className="call-cta-booking" label="Book a Google Meet" hoverLabel="Let’s talk!"/>
         </div>
       </section>
     </main>

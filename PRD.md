@@ -44,7 +44,7 @@ This is a polished draft with intentional content slots. The founder will supply
 - Filterable selected-work grid with video/page types and labelled media placeholders.
 - Point-of-view narrative, three service descriptions, and a three-step working loop.
 - Testimonial, verified metric, client logo, and team placeholders.
-- Cal.com booking callout with a direct event link for scheduling a Google Meet. No on-site lead form.
+- Cal.com pop-up embed triggered independently by both the hero CTA and contact CTA, using the same event link. No on-site lead form.
 - Dark theme on first visit, user-controlled light/dark toggle.
 - Minimal footer and essential navigation.
 - Master PRD and project README.
@@ -65,7 +65,7 @@ This is a polished draft with intentional content slots. The founder will supply
 6. **Approach:** find the signal → make the thing → read the room. Avoid implying guaranteed reach or sales.
 7. **Proof:** real quote with named/approved attribution; validated metrics with context and time period; client marks used with permission.
 8. **Team:** founder and collaborators with approved names, roles, short bios, and portraits.
-9. **Booking:** a concise Cal.com callout links directly to the approved event page, where visitors can select a time for a Google Meet. Do not collect lead details in an on-site form.
+9. **Booking:** the hero CTA and contact CTA each open the same Cal.com booking pop-up, where visitors can select a time for a Google Meet. Do not scroll the hero CTA to the contact section or collect lead details in an on-site form.
 10. **Footer:** split brand-and-link directory, centered copyright, then a full-bleed mountain photo with an oversized bold wordmark between the base photo and its matching transparent foreground cutout. Keep privacy/terms links for when policy details are supplied.
 
 ## 7. Content and asset slots
@@ -93,7 +93,7 @@ Use `src/main.jsx` data arrays and labelled `[PLACEHOLDER]` copy as the current 
 - Mobile menu opens/closes by button and navigation selection, with correct accessible labels and focus behavior.
 - Work filters show the matching entries and expose selected state to assistive technology.
 - Video cards must open/play only after a valid unlisted URL and poster are added. Use privacy-appropriate embed settings and do not autoplay with sound.
-- Booking CTA uses the approved Cal.com event URL and opens the scheduling flow accessibly. While no URL is configured, show a disabled placeholder CTA with a clear note; never invent a booking URL.
+- Both booking CTAs use the approved Cal.com embed link and namespace, and each opens the scheduling flow independently and accessibly.
 - Navigation anchors use smooth scrolling where motion is allowed.
 - Scroll reveals are subtle, one-time, and fall back to visible content for reduced motion or unsupported observers.
 
