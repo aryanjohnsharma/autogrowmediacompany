@@ -72,7 +72,7 @@ This is a polished draft with intentional content slots. The founder will supply
 
 | Asset | Draft location | Required before launch |
 |---|---|---|
-| Draft logo | `public/autogrow-draft-logo.png` | Replace with approved SVG/vector when available; confirm clear space and dark/light treatment |
+| Current logo | `public/autogrow-main-logo.png` | Current approved raster mark; replace with SVG/vector if supplied later and confirm clear space and dark/light treatment |
 | Showreel | Hero reel frame | Vimeo or YouTube unlisted URL, poster image, runtime, caption/transcript, permission to show |
 | Work samples 01–04 | Portfolio cards in `src/main.jsx` | URLs, approved thumbnails, title, service/category, client credit permission, outcome if substantiated |
 | Company description | Hero and About | Founder-approved one-liner and longer description |

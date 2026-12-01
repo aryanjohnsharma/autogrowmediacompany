@@ -286,6 +286,16 @@ button:disabled{cursor:default}
 .hero-topline{justify-content:flex-end}
 @media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.site-card-nav[data-open] .card-nav__panel{right:-38px}.site-card-nav[data-open] .card-nav__bar{width:calc(100% - 38px)}.site-card-nav[data-open] .card-nav__content{right:38px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}
 
+/* Primary brand mark */
+.site-card-nav .card-nav__logo .brand-logo-horizontal{display:block;width:auto;height:26px;max-width:210px;object-fit:contain;border:0;border-radius:0;background:transparent}
+.footer-brand-logo{display:inline-flex;width:max-content;max-width:100%;padding:0}
+.footer-brand-logo .brand-logo-horizontal{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;border:0;border-radius:0;background:transparent}
+.light .site-card-nav .card-nav__logo .brand-logo-horizontal,.light .footer-brand-logo .brand-logo-horizontal{height:26px;width:auto;padding:4px 7px;border-radius:5px;background:#151612}
+.light .footer-brand-logo .brand-logo-horizontal{height:auto;width:190px}
+.footer-mountain-wordmark{display:block;width:min(92vw,1276px);height:auto;top:22%;line-height:0}
+.footer-mountain-logo{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 2px 12px rgba(0,0,0,.22))}
+@media(max-width:600px){.site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px;max-width:132px}.footer-brand-logo .brand-logo-horizontal{width:170px}.light .site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px}.light .footer-brand-logo .brand-logo-horizontal{width:170px}.footer-mountain-wordmark{width:92vw;top:22%}}
+
 /* Centered reel gallery, adapted from the video reference */
 .hero{padding-top:112px;padding-bottom:24px}
 .hero-topline{display:none}

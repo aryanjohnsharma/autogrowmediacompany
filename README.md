@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/autogrow-draft-logo.png" width="112" alt="Autogrow draft logo" />
+<img src="public/autogrow-main-logo.png" width="320" alt="Autogrow Media Company logo" />
 
 # Autogrow Media Company
 
@@ -22,11 +22,11 @@ Video editing · Landing pages · End-to-end content partnership
 
 Autogrow edits social video, builds landing pages, and helps teams plan content. This repository contains the first website draft, with clear slots for approved work, client feedback, results, and team details.
 
-> The logo, portfolio entries, client proof, and team details still use draft or placeholder material. Replace these with approved assets before launch.
+> Portfolio entries, client proof, and team details still use draft or placeholder material. Replace these with approved assets before launch.
 
 ## The feel
 
-- A dark-first charcoal interface with the green from the draft logo reserved for key actions.
+- A dark-first charcoal interface with the green from the current Autogrow logo reserved for key actions.
 - Geist for headings and body copy; DM Mono for production notes and metadata.
 - Frame marks and aspect ratios around the showreel and portfolio slots.
 - A light-mode switch, responsive CardNav, and a filterable work index.
@@ -55,7 +55,7 @@ npm run preview
 
 Portfolio entries are defined near the top of `src/main.jsx`. For each approved sample, provide a title, category, media URL, poster image, aspect ratio and client-credit permission. Vimeo and unlisted YouTube links can be added later. Keep the visible placeholder state until a valid link is ready. Prefer click-to-load embeds so third-party players do not load before a visitor asks to see them.
 
-Other launch content and acceptance criteria live in [PRD.md](PRD.md). The draft mark is stored at [`public/autogrow-draft-logo.png`](public/autogrow-draft-logo.png); replace it with the final vector identity when available.
+Other launch content and acceptance criteria live in [PRD.md](PRD.md). The current Autogrow logo is stored at [`public/autogrow-main-logo.png`](public/autogrow-main-logo.png).
 
 ## Stack
 
