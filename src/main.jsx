@@ -6,6 +6,7 @@ import { ArrowDownRight01Icon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon,
 import CardNav from './components/CardNav';
 import PixelCard from './components/PixelCard';
 import ProfileCard from './components/ProfileCard';
+import { Iphone } from '@/components/ui/iphone';
 import './styles.css';
 
 const makeIcon = icon => function SiteIcon({ size = 16, strokeWidth = 1.7, fill, ...props }) {
@@ -113,7 +114,7 @@ function App() {
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
           <div className="hero-reel-stage">
             <div className="hero-reel-viewport" aria-hidden="true"><div className="hero-reel-track">{[0, 1].flatMap(copy => reelSamples.map(sample => <article className={`hero-reel-card hero-reel-card--${sample.id}`} key={`${copy}-${sample.id}`}><div className={`hero-reel-image hero-reel-image--${sample.id}`}><span className="hero-reel-index">{sample.index}</span><span className="hero-reel-play"><Play size={17}/></span><span className="hero-reel-title">{sample.title}</span><span className="hero-reel-label">{sample.label}</span></div></article>))}</div></div>
-            <div className="hero-phone-wrap" aria-hidden="true"><div className="hero-phone"><div className="hero-phone-screen"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div><img className="hero-phone-frame" src="/iphone-15-mockup.png" alt="" /></div></div>
+            <div className="hero-phone-wrap" aria-hidden="true"><Iphone className="hero-phone"><div className="hero-phone-screen-content"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div></Iphone></div>
           </div>
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
