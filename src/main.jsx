@@ -44,6 +44,13 @@ const work = [
   { n: '04', type: 'Landing page', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
 ];
 
+const reelSamples = [
+  { id: 'one', index: '01 / VIDEO', title: 'Short\nform', label: '9:16 · Short-form edit' },
+  { id: 'two', index: '02 / EDIT', title: 'Hook\nto hold', label: 'Campaign cut' },
+  { id: 'three', index: '03 / STORY', title: 'Campaign\nstory', label: 'Content series' },
+  { id: 'four', index: '04 / WEB', title: 'One page\none action', label: 'Landing page' },
+];
+
 function App() {
   const [light, setLight] = useState(false);
   const [filter, setFilter] = useState('ALL WORK');
@@ -105,11 +112,8 @@ function App() {
         <div className="hero-showcase reveal delay-2" aria-label="Preview of upcoming video and landing page work">
           <div className="hero-showcase-meta"><span>Selected formats</span><span>Work previews · Coming soon</span></div>
           <div className="hero-reel-stage">
-            <article className="hero-reel-card hero-reel-card--one"><span className="hero-reel-index">01 / VIDEO</span><div className="hero-reel-image hero-reel-image--one"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Short<br/>form</span></div><span className="hero-reel-label">9:16 · Short-form edit</span></article>
-            <article className="hero-reel-card hero-reel-card--two"><span className="hero-reel-index">02 / EDIT</span><div className="hero-reel-image hero-reel-image--two"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Hook<br/>to hold</span></div><span className="hero-reel-label">Campaign cut</span></article>
-            <div className="hero-phone-wrap"><span className="hero-phone-topline">Showreel · Video slot</span><div className="hero-phone"><span className="hero-phone-camera"/><div className="hero-phone-screen"><img src="/northeast-mountain.jpg" alt=""/><span className="hero-screen-shade"/><span className="hero-screen-label">Autogrow · sample frame</span><button className="hero-screen-play" type="button" disabled aria-label="Showreel link coming soon"><Play size={18}/></button><span className="hero-screen-bottom">Add unlisted video link</span></div></div><span className="hero-phone-caption">Vimeo / YouTube link to come</span></div>
-            <article className="hero-reel-card hero-reel-card--three"><span className="hero-reel-index">03 / STORY</span><div className="hero-reel-image hero-reel-image--three"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>Campaign<br/>story</span></div><span className="hero-reel-label">Content series</span></article>
-            <article className="hero-reel-card hero-reel-card--four"><span className="hero-reel-index">04 / WEB</span><div className="hero-reel-image hero-reel-image--four"><span className="hero-reel-play" aria-hidden="true"><Play size={17}/></span><span>One page<br/>one action</span></div><span className="hero-reel-label">Landing page</span></article>
+            <div className="hero-reel-viewport" aria-hidden="true"><div className="hero-reel-track">{[0, 1].flatMap(copy => reelSamples.map(sample => <article className={`hero-reel-card hero-reel-card--${sample.id}`} key={`${copy}-${sample.id}`}><div className={`hero-reel-image hero-reel-image--${sample.id}`}><span className="hero-reel-index">{sample.index}</span><span className="hero-reel-play"><Play size={17}/></span><span className="hero-reel-title">{sample.title}</span><span className="hero-reel-label">{sample.label}</span></div></article>))}</div></div>
+            <div className="hero-phone-wrap" aria-hidden="true"><div className="hero-phone"><div className="hero-phone-screen"><span className="hero-phone-screen-label">SHOWREEL · VIDEO SLOT</span><span className="hero-phone-screen-placeholder">Add unlisted video link<br/>Vimeo / YouTube to come</span></div><img className="hero-phone-frame" src="/iphone-15-mockup.png" alt="" /></div></div>
           </div>
           <div className="hero-showcase-foot"><span>Plan · Make · Review</span><a href="#work">Browse work slots <ArrowRight size={15}/></a></div>
         </div>
