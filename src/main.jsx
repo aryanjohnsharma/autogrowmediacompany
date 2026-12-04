@@ -46,9 +46,17 @@ const galleryItems = [
   { image: '/preview-landing.png', text: 'Landing page', alt: 'Illustrated placeholder for a landing page project' },
 ];
 
+const vslQuestions = [
+  { label: 'We need more people to watch.', answer: 'We’ll look at the audience, the opening, and the pacing, then shape edits that earn attention and give it somewhere to go.' },
+  { label: 'Our videos lose people early.', answer: 'We’ll find where the story slows down and rebuild the first seconds, structure, and cut around the point that matters.' },
+  { label: 'We need a page for our offer.', answer: 'We’ll turn the offer into one clear page with the context, proof, and next step a visitor needs.' },
+  { label: 'We’re unsure what to make next.', answer: 'We’ll plan the next batch with you, review views, watch time, and clicks, then use what happened to choose the next move.' }
+];
+
 function App() {
   const [light, setLight] = useState(true);
   const [filter, setFilter] = useState('ALL WORK');
+  const [vslSelection, setVslSelection] = useState(0);
   const audioContext = useRef(null);
   useEffect(() => {
     (async function initializeCalEmbed() {
@@ -135,22 +143,45 @@ function App() {
       </section>
 
       <section className="work-section section-pad" id="work">
-        <div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">01</span> / Work samples</p><h2>Video and<br/><em>web work</em></h2></div></div>
+        <div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">01</span> / Portfolio</p><h2>Video and<br/><em>web work</em></h2></div></div>
         <div className="work-toolbar reveal"><span>Project slots <span className="muted">(01—04)</span></span><div className="filters" role="group" aria-label="Filter portfolio">{['All work','Video','Pages'].map(f=><button key={f} className={filter===f.toUpperCase()?'active':''} onClick={()=>setFilter(f.toUpperCase())}>{f}</button>)}</div></div>
         <div className="work-grid">{shown.map((item,i)=><article className={`work-card ${item.kind} reveal`} key={item.n} style={{'--delay':`${i*.1}s`}}><div className={`work-visual ${item.color}`}><span className="work-num">{item.n} / 04</span><span className="work-format">{item.kind==='portrait'?'9:16':'16:9'}</span><button className="work-play" aria-label={`${item.note}`} disabled><Play fill="currentColor" size={16}/></button><span className="work-placeholder">{item.note}<br/><b>Link pending</b></span></div><div className="work-info"><div><p className="eyebrow">{item.type}</p><h3>{item.title}</h3></div><ArrowUpRight size={16}/></div></article>)}</div>
       </section>
 
-      <section className="services section-pad" id="services"><div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">02</span> / Services</p><h2>Three ways<br/><em>to work together</em></h2></div></div><div className="service-list service-bento">
+      <section className="vsl section-pad" id="contact">
+        <div className="vsl-heading reveal">
+          <p className="eyebrow"><span className="section-no">02</span> / Start with the real question</p>
+          <h2>What are you<br/><em>trying to change?</em></h2>
+          <p>Pick the closest fit. We’ll start with the problem, then work out the right mix of support together.</p>
+        </div>
+        <div className="vsl-grid">
+          <div className="vsl-video reveal" aria-label="Introduction video placeholder">
+            <div className="vsl-video-screen"><span className="vsl-video-index">AUTOGROW / INTRODUCTION</span><div><span className="vsl-play-mark"><Play fill="currentColor" size={18}/></span><p>Your introduction video<br/><small>Unlisted video link to come</small></p></div><span className="vsl-video-caption">A short note from the people doing the work</span></div>
+          </div>
+          <div className="vsl-chooser reveal">
+            <p className="eyebrow">What feels closest?</p>
+            <div className="vsl-question-list" role="group" aria-label="Choose the challenge you want help with">
+              {vslQuestions.map((question, index) => <button type="button" key={question.label} className={vslSelection === index ? "vsl-question is-selected" : "vsl-question"} aria-pressed={vslSelection === index} onClick={() => setVslSelection(index)}><span>0{index + 1}</span>{question.label}<ArrowUpRight size={15}/></button>)}
+            </div>
+            <div className="vsl-response" aria-live="polite"><span>How we can help</span><p>{vslQuestions[vslSelection].answer}</p></div>
+            <div className="vsl-booking"><span>Have a specific project in mind?</span><CallCta label="Book a Google Meet"/></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="proof section-pad"><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">03</span> / Client feedback</p><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role] · [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></section>
+
+      <section className="services section-pad" id="services"><div className="section-head reveal"><div><p className="eyebrow"><span className="section-no">04</span> / Services</p><h2>Three ways<br/><em>to work together</em></h2></div></div><div className="service-list service-bento">
         <article className="service-row service-card-video reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={0} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">01</span><div className="service-title"><h3>Video editing</h3><p>Short-form · Long-form · Campaigns</p></div><div className="service-copy"><p>We edit short and long videos for social channels and campaigns. Share the footage, the audience, and what you want the video to do.</p><span className="service-note">Send footage · Set the goal · Plan the cut</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
         <article className="service-row service-card-partner reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={140} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">02</span><div className="service-title"><h3>Content partner</h3><p>Planning · Creative guidance · Review</p></div><div className="service-copy"><p>We help choose topics, shape the videos, then review views, watch time, and clicks with you. Use what you learn to choose the next topic.</p><span className="service-note">Plan · Make · Review · Repeat</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
         <article className="service-row service-card-pages reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={280} theme={light ? 'light' : 'dark'}><div className="service-card-content"><span className="service-index">03</span><div className="service-title"><h3>Landing pages</h3><p>Launches · Offers · Campaigns</p></div><div className="service-copy"><p>We build a landing page around one offer and one action. Tell us what the visitor needs to know and where the page should take them.</p><span className="service-note">One page · One offer · One action</span></div><span className="service-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div></PixelCard></article>
       </div><aside className="service-note-bottom reveal"><span>Not sure where to start?</span><p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p></aside></section>
 
-      <section className="proof section-pad"><div className="proof-head reveal"><p className="eyebrow"><span className="section-no">03</span> / Client feedback</p><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role] · [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></section>
+
 
       <section className="team section-pad" id="team">
         <div className="team-intro reveal">
-          <p className="eyebrow"><span className="section-no">04</span> / The team</p>
+          <p className="eyebrow"><span className="section-no">05</span> / The team</p>
           <h2>People you’ll<br/><em>work with</em></h2>
           <p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p>
         </div>
@@ -163,19 +194,6 @@ function App() {
         </div>
       </section>
 
-      <section className="contact section-pad" id="contact">
-        <div className="contact-left reveal">
-          <p className="eyebrow"><span className="section-no">05</span> / Contact</p>
-          <h2>Let’s talk<br/><em>about the work.</em></h2>
-          <p>Choose a time to talk through the project, the page, or what to make next.</p>
-        </div>
-        <div className="contact-booking reveal">
-          <div className="contact-booking-kicker"><Calendar size={17}/><span>CAL.COM / GOOGLE MEET</span></div>
-          <h3>Book a time.</h3>
-          <p>Pick a slot that works for you. Cal.com will handle the booking and meeting details.</p>
-          <CallCta label="Book a Google Meet"/>
-        </div>
-      </section>
     </main>
     <footer className="footer">
       <div className="footer-directory">
