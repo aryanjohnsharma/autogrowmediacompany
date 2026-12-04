@@ -317,9 +317,9 @@ button:disabled{cursor:default}
 .site{--dh-accent:var(--acid);--dh-on-accent:var(--acid-ink);--dh-fg:var(--ink);--dh-bg:var(--bg);--dh-muted:var(--muted);--dh-faint:var(--faint);--dh-well:var(--panel);--dh-raised:var(--panel);--dh-edge:var(--line)}
 
 /* User-supplied texture is confined to the hero. Theme wash keeps copy legible. */
-.hero{--hero-texture-wash:rgba(240,240,233,.56);position:relative;isolation:isolate;background-color:var(--bg)}
-.hero::before{content:'';position:absolute;z-index:-1;top:-14px;right:0;bottom:0;left:0;background-image:linear-gradient(to bottom,var(--hero-texture-wash) 0%,var(--hero-texture-wash) 78%,var(--bg) 100%),url('/hero-texture.png');background-position:center top,center top;background-repeat:no-repeat;background-size:100% 100%,cover;pointer-events:none}
-.site:not(.light) .hero{--hero-texture-wash:rgba(17,18,15,.40)}
+.hero{--hero-texture-wash:rgba(240,240,233,.38);position:relative;isolation:isolate;background-color:var(--bg)}
+.hero::before{content:'';position:absolute;z-index:-1;top:-14px;right:calc((100vw - 100%)/-2);bottom:0;left:calc((100vw - 100%)/-2);background-image:linear-gradient(to bottom,var(--hero-texture-wash) 0%,var(--hero-texture-wash) 78%,var(--bg) 100%),url('/hero-texture.png');background-position:center top,center top;background-repeat:no-repeat;background-size:100% 100%,cover;pointer-events:none}
+.site:not(.light) .hero{--hero-texture-wash:rgba(17,18,15,.28)}
 @media(max-width:600px){.hero::before{top:-10px}}
 
 .contact{align-items:center}
