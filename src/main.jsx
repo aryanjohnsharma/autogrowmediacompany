@@ -47,7 +47,7 @@ const galleryItems = [
 ];
 
 function App() {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const [filter, setFilter] = useState('ALL WORK');
   const audioContext = useRef(null);
   useEffect(() => {
