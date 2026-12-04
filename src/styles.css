@@ -291,7 +291,7 @@ button:disabled{cursor:default}
 .footer-brand-logo{display:inline-flex;width:max-content;max-width:100%;padding:0}
 .footer-brand-logo .brand-logo-horizontal{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;border:0;border-radius:0;background:transparent}
 .footer-brand-logo .brand-logo-horizontal{filter:brightness(0)}
-.light .site-card-nav .card-nav__logo .brand-logo-horizontal{filter:brightness(0)}
+.light .site-card-nav .card-nav__logo .brand-logo-horizontal{filter:invert(1) hue-rotate(180deg)}
 .footer-mountain-wordmark{display:block;width:min(92vw,1276px);height:auto;top:22%;line-height:0}
 .footer-mountain-logo{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 2px 12px rgba(0,0,0,.22))}
 @media(max-width:600px){.site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px;max-width:132px}.footer-brand-logo .brand-logo-horizontal{width:170px}.light .site-card-nav .card-nav__logo .brand-logo-horizontal{height:18px}.light .footer-brand-logo .brand-logo-horizontal{width:170px}.footer-mountain-wordmark{width:92vw;top:22%}}
