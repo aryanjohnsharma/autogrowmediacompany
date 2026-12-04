@@ -315,6 +315,8 @@ button:disabled{cursor:default}
 
 /* DitherButton theme bridge: the component CSS stays unmodified. */
 .site{--dh-accent:var(--acid);--dh-on-accent:var(--acid-ink);--dh-fg:var(--ink);--dh-bg:var(--bg);--dh-muted:var(--muted);--dh-faint:var(--faint);--dh-well:var(--panel);--dh-raised:var(--panel);--dh-edge:var(--line)}
+.light{--muted:#3e4239;--faint:#5b5f54}
+.light .hero-description,.light .hero-intro h1 em{color:#353a31}
 
 /* User-supplied texture is confined to the hero. Theme wash keeps copy legible. */
 .hero{--hero-texture-wash:rgba(240,240,233,.38);position:relative;isolation:isolate;background-color:var(--bg)}
