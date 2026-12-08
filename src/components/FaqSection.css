@@ -6,6 +6,7 @@
   --dh-well: var(--panel2, #22231f);
   --dh-raised: var(--panel, #191a17);
   --dh-accent: var(--acid, #b6f24a);
+  --dh-on-accent: var(--acid-ink, #11140d);
   container: dh-faq / inline-size;
   padding: clamp(56px, 8vw, 96px) var(--pad, 24px);
   background: var(--dh-bg);
@@ -81,17 +82,50 @@
   font-weight: 500;
 }
 
-.dh-faq-help a {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: color-mix(in srgb, var(--accent) 82%, var(--dh-fg));
-  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 11px;
-  text-decoration: none;
-  transition: background-color 0.15s var(--ease);
+.dh-faq-help .dh-faq-email-link {
+  color: var(--dh-fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.15s var(--ease), text-decoration-color 0.15s var(--ease);
+}
+
+.dh-faq-help .dh-dbutton {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin-top: 16px;
+  padding: 0 20px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  --dh-dbutton-from: 40%;
+}
+
+.dh-faq-help .dh-dbutton svg {
+  position: absolute;
+  right: 18px;
+}
+
+.dh-faq-help .dh-dbutton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .dh-faq-help .dh-dbutton:hover::after {
+    transform: translateX(110%);
+  }
 }
 
 /* Questions panel */
@@ -218,8 +252,9 @@
     stroke: var(--dh-fg);
   }
 
-  .dh-faq-help a:hover {
-    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  .dh-faq-help .dh-faq-email-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 }
 

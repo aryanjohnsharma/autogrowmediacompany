@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { DitherButton } from "./dither-button";
 import "./FaqSection.css";
 
 const defaultQuestions = [
@@ -109,9 +110,20 @@ export function FaqSection({
         </header>
         <aside className="dh-faq-help">
           <p>
-            <b>Not here?</b> Write to us and we’ll reply within one working day.
+            <b>Have something specific in mind?</b> Send us a brief at{" "}
+            <a className="dh-faq-email-link" href={"mailto:" + email}>
+              {email}
+            </a>{" "}
+            and we’ll reply within one working day.
           </p>
-          <a href={"mailto:" + email}>{email}</a>
+          <DitherButton
+            aria-label={`Email us at ${email}`}
+            onClick={() => {
+              window.location.href = `mailto:${email}`;
+            }}
+          >
+            Email us
+          </DitherButton>
         </aside>
         <div className="dh-faq-panel">
           {questions.map((item, index) => (
