@@ -1,0 +1,332 @@
+.dh-faq {
+  --dh-bg: var(--bg, #11120f);
+  --dh-fg: var(--ink, #f1f0e9);
+  --dh-muted: var(--muted, #92938a);
+  --dh-faint: var(--faint, #62645c);
+  --dh-well: var(--panel2, #22231f);
+  --dh-raised: var(--panel, #191a17);
+  --dh-accent: var(--acid, #b6f24a);
+  container: dh-faq / inline-size;
+  padding: clamp(56px, 8vw, 96px) var(--pad, 24px);
+  background: var(--dh-bg);
+  color: var(--dh-fg);
+  font-family: inherit;
+}
+
+.light .dh-faq {
+  --dh-raised: #f8f8f3;
+}
+
+.dh-faq *,
+.dh-faq *::before,
+.dh-faq *::after {
+  box-sizing: border-box;
+}
+
+.dh-faq-inner {
+  --accent: var(--dh-accent);
+  --line: color-mix(in srgb, var(--dh-fg) 10%, transparent);
+  --ring: 0 0 0 1px var(--line),
+    0 1px 2px color-mix(in srgb, var(--dh-fg) 8%, transparent);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 56px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dh-faq :is(h2, h3, p) {
+  margin: 0;
+}
+
+.dh-faq-head h2 {
+  font-family: 'Geist', sans-serif;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.dh-faq-head p {
+  margin-top: 10px;
+  color: var(--dh-muted);
+  font-family: 'DM Sans', 'Geist', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Topic switcher */
+.dh-faq-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  align-self: start;
+  margin-top: 22px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--dh-well);
+}
+
+.dh-faq-tabs::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+  border-radius: 6px;
+  background: var(--dh-raised);
+  box-shadow: var(--ring);
+  translate: calc(var(--at) * 100%) 0;
+  transition: translate 0.4s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.dh-faq-tabs button {
+  position: relative;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--dh-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s var(--ease);
+}
+
+.dh-faq-tabs button[aria-selected="true"] {
+  color: var(--dh-fg);
+}
+
+.dh-faq :is(button, a):focus-visible {
+  outline: 2px solid var(--dh-accent);
+  outline-offset: 2px;
+}
+
+/* Quiet note under topics */
+.dh-faq-help {
+  align-self: end;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--dh-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dh-faq-help b {
+  color: var(--dh-fg);
+  font-weight: 500;
+}
+
+.dh-faq-help a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: color-mix(in srgb, var(--accent) 82%, var(--dh-fg));
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  text-decoration: none;
+  transition: background-color 0.15s var(--ease);
+}
+
+/* Questions panel */
+.dh-faq-panel {
+  grid-area: 1 / 2 / -1;
+  align-self: start;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--dh-raised);
+  box-shadow: var(--ring);
+  animation: dh-faq-in 0.3s var(--ease) both;
+}
+
+.dh-faq-panel[hidden] {
+  display: none;
+}
+
+.dh-faq-item + .dh-faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.dh-faq-item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px 14px 18px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dh-faq-item button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.dh-faq-item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  border-radius: 6px;
+  background: var(--dh-raised);
+  box-shadow: var(--ring);
+  fill: none;
+  stroke: var(--dh-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition:
+    rotate 0.3s var(--ease),
+    background-color 0.2s var(--ease),
+    stroke 0.2s var(--ease);
+}
+
+.dh-faq-item svg path:first-child {
+  transform-origin: center;
+  transition: scale 0.3s var(--ease);
+}
+
+.dh-faq-item button[aria-expanded="true"] svg {
+  background: color-mix(in srgb, var(--accent) 16%, var(--dh-raised));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 85%, var(--dh-fg));
+  rotate: 180deg;
+}
+
+.dh-faq-item button[aria-expanded="true"] svg path:first-child {
+  scale: 1 0;
+}
+
+/* Smooth grid row expansion */
+.dh-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.dh-faq-item:has(button[aria-expanded="true"]) .dh-faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.dh-faq-answer-body {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 18px;
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 0.3s var(--ease),
+    filter 0.3s var(--ease),
+    padding 0.3s var(--ease);
+}
+
+.dh-faq-item:has(button[aria-expanded="true"]) .dh-faq-answer-body {
+  padding-bottom: 18px;
+  opacity: 1;
+  filter: none;
+}
+
+.dh-faq-answer-body p {
+  max-width: 540px;
+  color: var(--dh-muted);
+  font-family: 'DM Sans', 'Geist', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.dh-faq-answer-body p + p {
+  margin-top: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dh-faq-tabs button:hover {
+    color: var(--dh-fg);
+  }
+
+  .dh-faq-item button:hover svg {
+    stroke: var(--dh-fg);
+  }
+
+  .dh-faq-help a:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+@container dh-faq (max-width: 680px) {
+  .dh-faq {
+    padding: 48px var(--pad, 16px);
+  }
+
+  .dh-faq-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 8px 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .dh-faq-tabs button {
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .dh-faq-panel {
+    grid-area: auto;
+    margin-top: 16px;
+  }
+
+  .dh-faq-help {
+    order: 1;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .dh-faq-item button {
+    min-height: 52px;
+    font-size: 15px;
+  }
+}
+
+@keyframes dh-faq-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-faq-tabs::before,
+  .dh-faq-item svg,
+  .dh-faq-item svg path:first-child,
+  .dh-faq-answer,
+  .dh-faq-answer-body {
+    transition: none;
+  }
+
+  .dh-faq-panel {
+    animation: none;
+  }
+}
