@@ -285,9 +285,9 @@ function App() {
     else play();
   };
   const navigationItems = [
-    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video', href: '#work' }, { label: 'Pages & web design', href: '#work' }] },
-    { label: 'How we can help', description: 'Find the right mix of support.', links: [{ label: 'Start with the question', href: '#contact' }, { label: 'Services', href: '#services' }] },
-    { label: 'Studio', description: 'The people behind Autogrow Media.', links: [{ label: 'The team', href: '#team' }] }
+    { label: 'How we can help', description: 'Answers to common questions.', links: [{ label: 'Questions & answers', href: '#contact' }, { label: 'Book a discovery call', href: '#contact' }] },
+    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Client pages', href: '#work' }] },
+    { label: 'What we do', description: 'Strategy, editing, design, and management.', links: [{ label: 'Services', href: '#services' }, { label: 'The team', href: '#team' }] }
   ];
 
   const siteClass = [
@@ -307,6 +307,16 @@ function App() {
 
     <main id="top">
       <section className="hero">
+        <div className="hero-bg-video" aria-hidden="true">
+          <iframe
+            src="https://player.vimeo.com/video/1251955809?background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1&title=0&byline=0&portrait=0&quality=540p&dnt=1&app_id=58479"
+            title="Hero background showreel"
+            tabIndex={-1}
+            loading="eager"
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
         <div className="hero-intro">
           <h1 className="reveal delay-1">Your Content Partner<em>We do everything you would ever need to grow your brand online.</em></h1>
           <p className="hero-description reveal delay-2">We help founders &amp; growing brands plan, create, and manage content that moves their business forward</p>
@@ -323,6 +333,54 @@ function App() {
         <div className="hero-showcase reveal delay-2" aria-label="Selected video edits">
           <div className="hero-reel-stage">
             <HeroVideoMarquee videos={heroVideos} onInitialReady={handleInitialVideosReady} />
+          </div>
+        </div>
+      </section>
+
+      <section className="vsl section-pad" id="contact">
+        <div className="vsl-heading reveal">
+          <h2>How we can help</h2>
+          <p>Select a question on the left to read the response on the right.</p>
+        </div>
+        <div className="vsl-grid help-qa-grid">
+          <div className="vsl-chooser reveal">
+            <div className="vsl-question-list" role="group" aria-label="Questions about how we can help">
+              {vslQuestions.map((question, index) => (
+                <button
+                  type="button"
+                  key={question.label}
+                  className={vslSelection === index ? 'vsl-question is-selected' : 'vsl-question'}
+                  aria-pressed={vslSelection === index}
+                  onClick={() => setVslSelection(index)}
+                >
+                  {question.label}
+                </button>
+              ))}
+            </div>
+            <div className="vsl-booking">
+              <span>Still have questions?</span>
+              <CallCta label="Book a Discovery Call"/>
+            </div>
+          </div>
+          <div className="help-answer-column reveal">
+            <div className="vsl-response help-answer-box" aria-live="polite">
+              <span>Response</span>
+              <h3>{vslQuestions[vslSelection].label}</h3>
+              <div className="help-answer-paragraphs">
+                {vslQuestions[vslSelection].answer.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+            </div>
+            <div className="vsl-video" aria-label="Introduction video placeholder">
+              <div className="vsl-video-screen">
+                <div>
+                  <span className="vsl-play-mark"><Play fill="currentColor" size={18}/></span>
+                  <p>Your introduction video<br/><small>Unlisted video link to come</small></p>
+                </div>
+                <span className="vsl-video-caption">A short note from the people doing the work</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -395,63 +453,84 @@ function App() {
         </div>
       </section>
 
-      <section className="vsl section-pad" id="contact">
+      <section className="services section-pad" id="services">
         <div className="vsl-heading reveal">
-          <h2>How we can help</h2>
-          <p>Select a question on the left to read the response on the right.</p>
+          <h2>What we do</h2>
+          <p>We bring strategy, creativity, and execution together to help founders, businesses, and brands build a stronger digital presence.</p>
         </div>
-        <div className="vsl-grid help-qa-grid">
-          <div className="vsl-chooser reveal">
-            <div className="vsl-question-list" role="group" aria-label="Questions about how we can help">
-              {vslQuestions.map((question, index) => (
-                <button
-                  type="button"
-                  key={question.label}
-                  className={vslSelection === index ? 'vsl-question is-selected' : 'vsl-question'}
-                  aria-pressed={vslSelection === index}
-                  onClick={() => setVslSelection(index)}
-                >
-                  {question.label}
-                </button>
-              ))}
-            </div>
-            <div className="vsl-booking">
-              <span>Still have questions?</span>
-              <CallCta label="Book a Discovery Call"/>
-            </div>
-          </div>
-          <div className="help-answer-column reveal">
-            <div className="vsl-response help-answer-box" aria-live="polite">
-              <span>Response</span>
-              <h3>{vslQuestions[vslSelection].label}</h3>
-              <div className="help-answer-paragraphs">
-                {vslQuestions[vslSelection].answer.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-            </div>
-            <div className="vsl-video" aria-label="Introduction video placeholder">
-              <div className="vsl-video-screen">
-                <div>
-                  <span className="vsl-play-mark"><Play fill="currentColor" size={18}/></span>
-                  <p>Your introduction video<br/><small>Unlisted video link to come</small></p>
+        <div className="service-list service-bento">
+          {[
+            {
+              num: '01',
+              title: 'Content Strategy & Creative Partnership',
+              desc: 'We help you figure out what to say, how to say it, and where to take your content. From research and content planning to scripting, creative direction, and ongoing reviews, we work alongside you to build a content presence that moves your brand forward.',
+              delay: 0,
+            },
+            {
+              num: '02',
+              title: 'Video Production & Editing',
+              desc: 'We turn ideas and raw footage into compelling, high-quality video content. From short-form videos and long-form content to brand campaigns and advertisements, we handle the creative direction and execution that bring your vision to life.',
+              delay: 90,
+            },
+            {
+              num: '03',
+              title: 'Branding & Graphic Design',
+              desc: 'We help shape how your brand looks, feels, and communicates. From visual identities and brand assets to social media creatives and campaign designs, we create visuals that make your brand recognizable and consistent.',
+              delay: 180,
+            },
+            {
+              num: '04',
+              title: 'Social Media Management',
+              desc: 'We help you maintain a consistent and purposeful presence across your social platforms. From content planning and scheduling to publishing and performance tracking, we take care of the ongoing work that keeps your brand active and connected with its audience.',
+              delay: 270,
+            },
+            {
+              num: '05',
+              title: 'Web Design & Digital Experiences',
+              desc: 'We design websites and digital experiences that bring your brand to life online. From landing pages to complete websites, we focus on creating thoughtful, visually engaging experiences that communicate your value and turn visitors into potential customers.',
+              delay: 360,
+            },
+          ].map(srv => (
+            <article className="service-row reveal" key={srv.num}>
+              <PixelCard
+                className="service-pixel-card"
+                colors={['#f8fafc', '#f1f5f9', '#38ff00']}
+                glowColor="#cbd5e1"
+                shape="square"
+                origin="center"
+                gap={5}
+                pixelSize={2}
+                speed={35}
+                revealDuration={600}
+                spotlight={0.5}
+                glow={0.5}
+                opacity={0.35}
+                fade={0.7}
+                trigger="hover"
+                radius={24}
+                clickPulse
+                intro
+                introDelay={srv.delay}
+                theme={light ? 'light' : 'dark'}
+              >
+                <div className="service-card-content">
+                  <div className="service-title">
+                    <span className="service-num">{srv.num}</span>
+                    <h3>{srv.title}</h3>
+                  </div>
+                  <div className="service-copy">
+                    <p>{srv.desc}</p>
+                  </div>
                 </div>
-                <span className="vsl-video-caption">A short note from the people doing the work</span>
-              </div>
-            </div>
-          </div>
+              </PixelCard>
+            </article>
+          ))}
         </div>
+        <aside className="service-note-bottom reveal">
+          <span>Not sure where to start?</span>
+          <p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p>
+        </aside>
       </section>
-
-      <section className="proof section-pad"><div className="proof-head reveal"><p className="proof-note">Add approved quotes and results</p></div><div className="proof-grid"><div className="proof-quote reveal"><span className="quote-mark">“</span><blockquote>[Approved client quote]</blockquote><div className="quote-by"><span className="avatar-placeholder">Photo</span><span><b>[Client name]</b><small>[Role], [Company]</small></span></div><span className="proof-placeholder">Client approval pending</span></div><div className="proof-numbers reveal"><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><div className="proof-data"><span className="data-value">—</span><span className="data-label">Result and period pending</span></div><p>Include the source and context with each result.</p></div></div><div className="client-strip reveal"><span>Client marks</span><div>{['Logo slot 01','Logo slot 02','Logo slot 03','Logo slot 04'].map((x,i)=><b key={i}>{x}</b>)}</div><span>Permission pending</span></div></section>
-
-      <section className="services section-pad" id="services"><div className="section-head reveal"><div><h2>Three ways<br/><em>to work together</em></h2></div></div><div className="service-list service-bento">
-        <article className="service-row service-card-video reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={0} theme={light ? 'light' : 'dark'}><div className="service-card-content"><div className="service-title"><h3>Video editing</h3><p>Short-form, long-form, and campaigns</p></div><div className="service-copy"><p>We edit short and long videos for social channels and campaigns. Share the footage, the audience, and what you want the video to do.</p></div></div></PixelCard></article>
-        <article className="service-row service-card-partner reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={140} theme={light ? 'light' : 'dark'}><div className="service-card-content"><div className="service-title"><h3>Content partner</h3><p>Planning, creative guidance, and review</p></div><div className="service-copy"><p>We help choose topics, shape the videos, then review views, watch time, and clicks with you. Use what you learn to choose the next topic.</p></div></div></PixelCard></article>
-        <article className="service-row service-card-pages reveal"><PixelCard className="service-pixel-card" colors={["#f8fafc", "#f1f5f9", "#38ff00"]} glowColor="#cbd5e1" shape="square" origin="center" gap={5} pixelSize={2} speed={35} revealDuration={600} spotlight={0.5} glow={0.5} opacity={0.35} fade={0.7} trigger="hover" radius={24} clickPulse intro introDelay={280} theme={light ? 'light' : 'dark'}><div className="service-card-content"><div className="service-title"><h3>Landing pages</h3><p>Launches, offers, and campaigns</p></div><div className="service-copy"><p>We build a landing page around one offer and one action. Tell us what the visitor needs to know and where the page should take them.</p></div></div></PixelCard></article>
-      </div><aside className="service-note-bottom reveal"><span>Not sure where to start?</span><p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p></aside></section>
-
-
 
       <section className="team section-pad" id="team">
         <div className="team-intro reveal">
@@ -481,19 +560,13 @@ function App() {
             </div>
           </div>
           <nav className="footer-link-groups" aria-label="Footer">
-            <section><h2>Services</h2><a href="#services">Video editing</a><a href="#services">Landing pages</a><a href="#services">Content partner</a></section>
+            <section><h2>Services</h2><a href="#services">Content strategy</a><a href="#services">Video production</a><a href="#services">Branding &amp; design</a><a href="#services">Social management</a><a href="#services">Web design</a></section>
             <section><h2>Studio</h2><a href="#team">The team</a></section>
             <section><h2>Work</h2><a href="#work">Selected work</a><a href="#work">Video samples</a><a href="#work">Landing pages</a></section>
             <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><a href="mailto:autogrowmediacompany@gmail.com">autogrowmediacompany@gmail.com</a><a href="https://www.instagram.com/autogrowmediacompany?avpt=MTdtbWxoc3Y2NHB2cQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#top">Back to top</a></section>
           </nav>
         </div>
-      </div>
-      <div className="footer-mountain">
-        <img className="footer-mountain-image" src="/northeast-mountain.jpg" alt="Mountain landscape at sunset in Northeast India" loading="lazy" />
-        <div className="footer-mountain-shade" aria-hidden="true" />
-        <a className="footer-mountain-wordmark" href="#top" aria-label="Autogrow Media Company, back to top"><img className="footer-mountain-logo" src="/autogrow-main-logo.png" alt="Autogrow Media Company" /></a>
-        <img className="footer-mountain-foreground" src="/northeast-mountain-foreground.png" alt="" aria-hidden="true" loading="lazy" />
-        <div className="footer-copyright footer-mountain-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
+        <div className="footer-copyright">© {new Date().getFullYear()} Autogrow Media Company</div>
       </div>
     </footer>
   </div>

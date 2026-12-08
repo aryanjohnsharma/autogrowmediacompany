@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import './HeroVideoMarquee.css';
 
 const MARQUEE_SPEED_PX = 48;
+const FAST_HOLD_SPEED_PX = 340;
+const STEP_JUMP_PX = 360;
 const CARD_GAP_PX = 16;
 const INITIAL_EAGER_COUNT = 6;
 
@@ -258,6 +260,8 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
 
   const stateRef = useRef({
     scrollX: 0,
+    boost: 0,
+    holdDir: 0,
     totalWidth: 0,
     offsets: [],
     widths: [],
@@ -437,8 +441,19 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
         !state.modalOpen &&
         !state.drag;
 
-      if (shouldAdvance && dt > 0) {
-        state.scrollX += MARQUEE_SPEED_PX * dt;
+      if (dt > 0) {
+        if (state.holdDir !== 0 && !state.modalOpen && !state.drag) {
+          state.scrollX += state.holdDir * FAST_HOLD_SPEED_PX * dt;
+        } else if (shouldAdvance) {
+          state.scrollX += MARQUEE_SPEED_PX * dt;
+        }
+        if (Math.abs(state.boost) > 0.25) {
+          const step = state.boost * (1 - Math.exp(-dt * 12));
+          state.scrollX += step;
+          state.boost -= step;
+        } else {
+          state.boost = 0;
+        }
       }
 
       positionCards();
@@ -603,6 +618,58 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
           })}
         </div>
       </div>
+
+      <button
+        type="button"
+        className="hero-marquee__nav is-prev"
+        aria-label="Scroll slideshow backward"
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          stateRef.current.holdDir = -1;
+        }}
+        onPointerUp={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onPointerLeave={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onPointerCancel={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onClick={() => {
+          stateRef.current.boost -= STEP_JUMP_PX;
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10.5 3.5L6 8l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        className="hero-marquee__nav is-next"
+        aria-label="Scroll slideshow forward"
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          stateRef.current.holdDir = 1;
+        }}
+        onPointerUp={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onPointerLeave={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onPointerCancel={() => {
+          stateRef.current.holdDir = 0;
+        }}
+        onClick={() => {
+          stateRef.current.boost += STEP_JUMP_PX;
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 3.5L10 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
 
       <div className="hero-marquee__controls">
         <button
