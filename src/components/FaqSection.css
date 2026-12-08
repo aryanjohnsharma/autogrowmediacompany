@@ -7,11 +7,42 @@
   --dh-raised: var(--panel, #191a17);
   --dh-accent: var(--acid, #b6f24a);
   --dh-on-accent: var(--acid-ink, #11140d);
+  position: relative;
+  isolation: isolate;
   container: dh-faq / inline-size;
-  padding: clamp(56px, 8vw, 96px) var(--pad, 24px);
-  background: var(--dh-bg);
+  padding: clamp(88px, 11vw, 136px) var(--pad, 24px);
+  background: transparent;
   color: var(--dh-fg);
   font-family: inherit;
+}
+
+.dh-faq::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--dh-bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 10%,
+    #000 24%,
+    #000 76%,
+    rgba(0, 0, 0, 0.45) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 10%,
+    #000 24%,
+    #000 76%,
+    rgba(0, 0, 0, 0.45) 90%,
+    transparent 100%
+  );
 }
 
 .light .dh-faq {
