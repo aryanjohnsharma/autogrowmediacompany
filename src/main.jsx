@@ -422,7 +422,7 @@ function App() {
             <a className="brand footer-brand-logo" href="#top" aria-label="Autogrow Media Company home"><img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/></a>
             <p>Video editing, landing pages, and a content partner for the work ahead.</p>
             <div className="footer-socials" aria-label="Social links">
-              <button type="button" disabled aria-label="Instagram link pending" title="Instagram link pending"><Instagram size={16}/></button>
+              <a href="https://www.instagram.com/autogrowmediacompany?avpt=MTdtbWxoc3Y2NHB2cQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Autogrow Media Company on Instagram" title="Instagram"><Instagram size={16}/></a>
               <button type="button" disabled aria-label="LinkedIn link pending" title="LinkedIn link pending"><Linkedin size={16}/></button>
               <button type="button" disabled aria-label="YouTube link pending" title="YouTube link pending"><Youtube size={16}/></button>
             </div>
@@ -431,7 +431,7 @@ function App() {
             <section><h2>Services</h2><a href="#services">Video editing</a><a href="#services">Landing pages</a><a href="#services">Content partner</a></section>
             <section><h2>Studio</h2><a href="#team">The team</a></section>
             <section><h2>Work</h2><a href="#work">Selected work</a><a href="#work">Video samples</a><a href="#work">Landing pages</a></section>
-            <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><span>Email and social links to come</span><a href="#top">Back to top</a></section>
+            <section><h2>Contact</h2><a href="#contact">Tell us what you’re making</a><a href="mailto:autogrowmediacompany@gmail.com">autogrowmediacompany@gmail.com</a><a href="https://www.instagram.com/autogrowmediacompany?avpt=MTdtbWxoc3Y2NHB2cQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#top">Back to top</a></section>
           </nav>
         </div>
       </div>
