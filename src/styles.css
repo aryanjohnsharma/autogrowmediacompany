@@ -585,3 +585,17 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 @media(max-width:850px){.team-intro{grid-template-columns:1fr}}
 .team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:720px){.team-grid{grid-template-columns:1fr}}
+
+/* Compact 4-column Services bento (identical sizing in light & dark themes) */
+.services .service-list.service-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin-top:28px;border:0}
+.services .service-bento>.service-row{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;padding:0;border:0}
+.services .service-bento>.service-row:nth-child(5){grid-column:1 / -1}
+.services .service-pixel-card,.services .service-pixel-card[data-theme='light'],.services .service-pixel-card[data-theme='dark']{width:100%;height:100%;min-height:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:none}
+.services .service-card-content{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;width:100%;height:100%;min-height:0;padding:18px}
+.services .service-bento .service-title{margin-top:0}
+.services .service-bento .service-title h3{margin:0;font-size:17px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.services .service-bento .service-copy{margin-top:0;padding-bottom:0}
+.services .service-bento .service-copy>p{max-width:none;margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.services .service-bento>.service-row:nth-child(5) .service-card-content{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.6fr);align-items:center;gap:24px;padding:18px 22px}
+@media(max-width:1080px){.services .service-list.service-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.services .service-list.service-bento{grid-template-columns:1fr}.services .service-bento>.service-row:nth-child(5) .service-card-content{grid-template-columns:1fr;gap:10px;padding:18px}}
