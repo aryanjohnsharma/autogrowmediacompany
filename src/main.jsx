@@ -528,13 +528,13 @@ function App() {
 
       <section className="team section-pad" id="team">
         <div className="team-intro reveal">
-          <h2>People you’ll<br/><em>work with</em></h2>
-          <p>The people behind the edits, pages, and content plans. Names, roles, and portraits will be added here.</p>
+          <h2>People you’ll work with</h2>
+          <p>The people behind the edits, pages, and content plans. Names and portraits will be added here.</p>
         </div>
         <div className="team-grid">
-          {['Person 1', 'Person 2', 'Person 3', 'Person 4'].map((name, i) => (
+          {['Person 1', 'Person 2', 'Person 3'].map((name, i) => (
             <article className={`team-card reveal team-card-${i}`} key={name}>
-              <ProfileCard name={name} title="Role to come" theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/>
+              <ProfileCard name={name} title="" theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/>
             </article>
           ))}
         </div>
