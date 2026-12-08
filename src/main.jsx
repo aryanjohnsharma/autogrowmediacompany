@@ -121,6 +121,45 @@ const workCategories = [
   },
 ];
 
+const clientPages = [
+  {
+    id: 'client-1',
+    name: '[Client / Brand name]',
+    pageNote: 'Add client page link',
+    videos: [
+      { label: '[Video 01]', note: 'Link pending' },
+      { label: '[Video 02]', note: 'Link pending' },
+    ],
+  },
+  {
+    id: 'client-2',
+    name: '[Client / Brand name]',
+    pageNote: 'Add client page link',
+    videos: [
+      { label: '[Video 01]', note: 'Link pending' },
+      { label: '[Video 02]', note: 'Link pending' },
+    ],
+  },
+  {
+    id: 'client-3',
+    name: '[Client / Brand name]',
+    pageNote: 'Add client page link',
+    videos: [
+      { label: '[Video 01]', note: 'Link pending' },
+      { label: '[Video 02]', note: 'Link pending' },
+    ],
+  },
+  {
+    id: 'client-4',
+    name: '[Client / Brand name]',
+    pageNote: 'Add client page link',
+    videos: [
+      { label: '[Video 01]', note: 'Link pending' },
+      { label: '[Video 02]', note: 'Link pending' },
+    ],
+  },
+];
+
 const heroVideos = [
   { id: '1251955810', title: 'PODCAST CLIPPING 1', format: 'portrait' },
   { id: '1251955809', title: 'Fast Cut Teaser', format: 'landscape' },
@@ -139,10 +178,22 @@ const heroVideos = [
 ];
 
 const vslQuestions = [
-  { label: 'We need more people to watch.', answer: 'We’ll look at the audience, the opening, and the pacing, then shape edits that earn attention and give it somewhere to go.' },
-  { label: 'Our videos lose people early.', answer: 'We’ll find where the story slows down and rebuild the first seconds, structure, and cut around the point that matters.' },
-  { label: 'We need a page for our offer.', answer: 'We’ll turn the offer into one clear page with the context, proof, and next step a visitor needs.' },
-  { label: 'We’re unsure what to make next.', answer: 'We’ll plan the next batch with you, review views, watch time, and clicks, then use what happened to choose the next move.' }
+  {
+    label: '[Question 01 — placeholder]',
+    answer: '[Dummy answer 01: Replace with your real answer explaining how Autogrow handles this question and what clients can expect.]',
+  },
+  {
+    label: '[Question 02 — placeholder]',
+    answer: '[Dummy answer 02: Replace with your real answer covering timelines, process, or deliverables for this question.]',
+  },
+  {
+    label: '[Question 03 — placeholder]',
+    answer: '[Dummy answer 03: Replace with your real answer detailing strategy, editing, or landing page support.]',
+  },
+  {
+    label: '[Question 04 — placeholder]',
+    answer: '[Dummy answer 04: Replace with your real answer explaining how results, feedback, and ongoing iteration work.]',
+  },
 ];
 
 function App() {
@@ -268,23 +319,73 @@ function App() {
             </div>
           ))}
         </div>
+
+        <div className="work-clients">
+          <div className="work-clients-head">
+            <h3>Client pages &amp; linked videos</h3>
+            <p>Each client page paired with the videos produced for them.</p>
+          </div>
+          <div className="work-clients-grid">
+            {clientPages.map(client => (
+              <article className="work-client-card" key={client.id}>
+                <div className="work-client-top">
+                  <h4>{client.name}</h4>
+                  <span className="work-client-link">{client.pageNote}</span>
+                </div>
+                <ul className="work-client-videos">
+                  {client.videos.map((vid, idx) => (
+                    <li key={idx}>
+                      <span>{vid.label}</span>
+                      <small>{vid.note}</small>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="vsl section-pad" id="contact">
         <div className="vsl-heading reveal">
-          <h2>What are you<br/><em>trying to change?</em></h2>
-          <p>Pick the closest fit. We’ll start with the problem, then work out the right mix of support together.</p>
+          <h2>How we can help</h2>
+          <p>Select a question on the left to read the response on the right.</p>
         </div>
-        <div className="vsl-grid">
-          <div className="vsl-video reveal" aria-label="Introduction video placeholder">
-            <div className="vsl-video-screen"><div><span className="vsl-play-mark"><Play fill="currentColor" size={18}/></span><p>Your introduction video<br/><small>Unlisted video link to come</small></p></div><span className="vsl-video-caption">A short note from the people doing the work</span></div>
-          </div>
+        <div className="vsl-grid help-qa-grid">
           <div className="vsl-chooser reveal">
-            <div className="vsl-question-list" role="group" aria-label="Choose the challenge you want help with">
-              {vslQuestions.map((question, index) => <button type="button" key={question.label} className={vslSelection === index ? "vsl-question is-selected" : "vsl-question"} aria-pressed={vslSelection === index} onClick={() => setVslSelection(index)}>{question.label}</button>)}
+            <div className="vsl-question-list" role="group" aria-label="Questions about how we can help">
+              {vslQuestions.map((question, index) => (
+                <button
+                  type="button"
+                  key={question.label}
+                  className={vslSelection === index ? 'vsl-question is-selected' : 'vsl-question'}
+                  aria-pressed={vslSelection === index}
+                  onClick={() => setVslSelection(index)}
+                >
+                  {question.label}
+                </button>
+              ))}
             </div>
-            <div className="vsl-response" aria-live="polite"><span>How we can help</span><p>{vslQuestions[vslSelection].answer}</p></div>
-            <div className="vsl-booking"><span>Have a specific project in mind?</span><CallCta label="Let’s Talk"/></div>
+            <div className="vsl-booking">
+              <span>Have a specific project in mind?</span>
+              <CallCta label="Let’s Talk"/>
+            </div>
+          </div>
+          <div className="help-answer-column reveal">
+            <div className="vsl-response help-answer-box" aria-live="polite">
+              <span>Response</span>
+              <h3>{vslQuestions[vslSelection].label}</h3>
+              <p>{vslQuestions[vslSelection].answer}</p>
+            </div>
+            <div className="vsl-video" aria-label="Introduction video placeholder">
+              <div className="vsl-video-screen">
+                <div>
+                  <span className="vsl-play-mark"><Play fill="currentColor" size={18}/></span>
+                  <p>Your introduction video<br/><small>Unlisted video link to come</small></p>
+                </div>
+                <span className="vsl-video-caption">A short note from the people doing the work</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
