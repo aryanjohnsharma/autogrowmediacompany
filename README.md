@@ -24,22 +24,6 @@ Autogrow Media Company helps founders and growing brands plan, create, and manag
 - **Typography & Themes**: `Geist` paired with `Libre Baskerville` italic in the hero (`Your Content Partner` + subtitle), light-mode default over `/hero-texture.png` with tight contrast shadows, and a dark-mode toggle in the floating `CardNav` header.
 - **Editorial Sections & Booking**: Filterable portfolio slot grid (`01 to 04`), interactive challenge-led VSL chooser, full-width horizontal `PixelCard` service rows (`Video editing`, `Content partner`, `Landing pages`), Cal.com 15-minute Google Meet pop-up embed, `ProfileCard` team grid, and a layered Northeast India mountain footer.
 
-## Run Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Vite prints a local URL, usually `http://localhost:5173`.
-
-## Build & Preview
-
-```bash
-npm run build
-npm run preview
-```
-
 ## Remaining Content Slots
 
 - Hero Vimeo showcase entries live in `heroVideos` inside `src/main.jsx`.
