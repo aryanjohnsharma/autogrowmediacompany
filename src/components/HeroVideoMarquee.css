@@ -1,4 +1,9 @@
 .hero-marquee {
+  --hm-surface: #11120f;
+  --hm-modal-bg: rgba(11, 12, 10, 0.9);
+  --hm-modal-ink: #f1f0e9;
+  --hm-modal-edge: rgba(241, 240, 233, 0.16);
+  --hm-modal-bar: rgba(17, 18, 15, 0.8);
   position: relative;
   width: 100%;
   height: 100%;
@@ -39,7 +44,7 @@
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #11120f;
+  background: var(--hm-surface);
   overflow: hidden;
   cursor: pointer;
   contain: layout paint;
@@ -87,7 +92,7 @@
   border: 0;
   display: block;
   pointer-events: none;
-  background: #11120f;
+  background: var(--hm-surface);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   opacity: 0;
@@ -187,7 +192,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(11, 12, 10, 0.9);
+  background: var(--hm-modal-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   animation: modal-fade-in 0.22s ease both;
@@ -222,10 +227,10 @@
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid rgba(241, 240, 233, 0.2);
+  border: 1px solid var(--hm-modal-edge);
   border-radius: 999px;
-  background: rgba(17, 18, 15, 0.72);
-  color: #f1f0e9;
+  background: var(--hm-modal-bar);
+  color: var(--hm-modal-ink);
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
@@ -244,15 +249,15 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(241, 240, 233, 0.16);
-  background: #0d0e0b;
+  border: 1px solid var(--hm-modal-edge);
+  background: var(--hm-surface);
   cursor: pointer;
 }
 
 .hero-video-modal__stage[data-format='portrait'] {
   aspect-ratio: 9 / 16;
   height: min(80dvh, 760px);
-  max-width: calc(100vw - 48px);
+  max-width: calc(100% - 16px);
 }
 
 .hero-video-modal__stage[data-format='landscape'] {
@@ -297,9 +302,9 @@
   align-items: center;
   gap: 8px;
   padding: 6px;
-  border: 1px solid rgba(241, 240, 233, 0.16);
+  border: 1px solid var(--hm-modal-edge);
   border-radius: 999px;
-  background: rgba(17, 18, 15, 0.8);
+  background: var(--hm-modal-bar);
 }
 
 .hero-video-modal__btn {
@@ -311,7 +316,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #f1f0e9;
+  color: var(--hm-modal-ink);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;

@@ -457,12 +457,12 @@ html,body{overflow-x:clip}
 
 /* Hero font pairing (Geist + Libre Baskerville italic) & light-theme readability */
 .hero-intro{position:relative}
-.hero-intro h1{font-family:'Geist',sans-serif;line-height:.84;color:var(--ink)}
-.hero-intro h1 br{display:none}
-.hero-intro h1 em{display:block;margin-top:-.09em;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:.54em;line-height:.94;letter-spacing:-.02em}
-.light .hero-intro h1{color:#fbfcf8;text-shadow:0 1px 2px rgba(14,24,10,.42),0 2px 7px rgba(14,24,10,.22)}
-.light .hero-intro h1 em{color:#eef5e0;text-shadow:0 1px 2px rgba(14,24,10,.46),0 2px 7px rgba(14,24,10,.24)}
-.light .hero-description{color:#f4f7ee;text-shadow:0 1px 2px rgba(12,22,8,.55),0 2px 6px rgba(12,22,8,.28)}
+.hero-intro h1{font-family:'Geist',sans-serif;line-height:.92;color:var(--ink)}
+.hero-intro h1 em{display:block;margin:.28em auto 0;max-width:34ch;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,2.4vw,33px);line-height:1.25;letter-spacing:-.015em}
+.hero-description{max-width:560px;text-wrap:pretty}
+.light .hero-intro h1{color:var(--hero-ink-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}
+.light .hero-intro h1 em{color:var(--hero-em-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}
+.light .hero-description{color:var(--hero-body-light);text-shadow:0 1px 2px var(--hero-shadow-light-body),0 2px 6px var(--hero-shadow-light-lg)}
 
 /* Clean spacing after removing section eyebrows */
 .section-head h2{margin-top:0}
@@ -479,9 +479,14 @@ h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .vsl-video-screen small,.vsl-response>span,.vsl-booking>span,.hero-showcase-foot,.work-toolbar,.filters button,.work-placeholder,.proof-note,.proof-placeholder,.data-label,.client-strip,.team-profile .profile-card__name,.team-profile .profile-card__title,.footer-mountain-copyright{font-family:'Geist',sans-serif;font-size:13px;letter-spacing:0}
 .services .service-list.service-bento{grid-template-columns:1fr;gap:12px;margin-top:36px}
 .services .service-bento>.service-row,.services .service-pixel-card{min-height:0}
-.services .service-card-content{min-height:0;padding:28px 26px;display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.4fr) 30px;align-items:center;gap:28px}
+.services .service-card-content{min-height:0;padding:28px 26px;display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.4fr);align-items:center;gap:28px}
 .services .service-bento .service-title{margin-top:0}
 .services .service-bento .service-copy{margin-top:0;padding-bottom:0}
 .services .service-bento .service-copy>p{max-width:52ch;font-size:14px}
-.services .service-bento .service-arrow{position:static;justify-self:end}
-@media(max-width:850px){.services .service-bento>.service-row,.services .service-pixel-card{min-height:0}.services .service-card-content{min-height:0;grid-template-columns:1fr 30px;gap:14px 20px;padding:22px}.services .service-bento .service-copy{grid-column:1}.services .service-bento .service-arrow{grid-column:2;grid-row:1}}
+@media(max-width:850px){.services .service-bento>.service-row,.services .service-pixel-card{min-height:0}.services .service-card-content{min-height:0;grid-template-columns:1fr;gap:14px;padding:22px}.services .service-bento .service-copy{grid-column:1}}
+
+/* Remaining Hallmark polish: token-backed light hero ink, focus rings, caret/scrollbar, overflow-x:clip */
+:root{caret-color:var(--acid);scrollbar-color:var(--line) var(--bg);--hero-ink-light:#fbfcf8;--hero-em-light:#eef5e0;--hero-body-light:#f4f7ee;--hero-shadow-light-sm:rgba(14,24,10,.42);--hero-shadow-light-lg:rgba(14,24,10,.22);--hero-shadow-light-body:rgba(12,22,8,.55)}
+.site{overflow:visible;overflow-x:clip;container-type:inline-size}
+.hero::before{right:calc((100cqw - 100%)/-2);left:calc((100cqw - 100%)/-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offset:2px;transition:none}
