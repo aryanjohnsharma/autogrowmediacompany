@@ -324,7 +324,6 @@ function App() {
           <div className="hero-reel-stage">
             <HeroVideoMarquee videos={heroVideos} onInitialReady={handleInitialVideosReady} />
           </div>
-          <div className="hero-showcase-foot"><span>Selected client work</span><a href="#work">Browse work slots</a></div>
         </div>
       </section>
 
