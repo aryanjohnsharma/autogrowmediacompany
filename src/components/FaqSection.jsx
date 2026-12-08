@@ -110,11 +110,8 @@ export function FaqSection({
         </header>
         <aside className="dh-faq-help">
           <p>
-            <b>Have something specific in mind?</b> Send us a brief at{" "}
-            <a className="dh-faq-email-link" href={"mailto:" + email}>
-              {email}
-            </a>{" "}
-            and we’ll reply within one working day.
+            <b>Want answer to any other question?</b> Shoot us an Email right
+            away.
           </p>
           <DitherButton
             aria-label={`Email us at ${email}`}
