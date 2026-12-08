@@ -62,61 +62,47 @@
   text-wrap: balance;
 }
 
-.dh-footer form {
-  display: flex;
+.dh-footer-cta {
   flex: none;
-  width: 320px;
-  padding: 4px;
-  border-radius: 10px;
-  background: rgb(182 242 74 / 0.08);
-  border: 1px solid rgb(182 242 74 / 0.14);
-  transition: box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  --dh-accent: #b6f24a;
+  --dh-on-accent: #11140d;
 }
 
-.dh-footer form:focus-within {
-  border-color: rgb(182 242 74 / 0.45);
-  box-shadow: 0 0 0 1px rgb(182 242 74 / 0.35);
+.dh-footer-cta .dh-dbutton {
+  position: relative;
+  min-width: 240px;
+  height: 48px;
+  padding: 0 46px 0 22px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  --dh-dbutton-from: 40%;
 }
 
-.dh-footer input {
-  flex: 1;
-  min-width: 0;
-  height: 30px;
-  padding: 0 8px 0 10px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  outline: none;
+.dh-footer-cta .dh-dbutton svg {
+  position: absolute;
+  right: 18px;
 }
 
-.dh-footer input::placeholder {
-  color: rgb(255 255 255 / 0.45);
+.dh-footer-cta .dh-dbutton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dh-footer button {
-  flex: none;
-  height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 7px;
-  background: #b6f24a;
-  color: #11140d;
-  font: inherit;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.dh-footer button:hover {
-  background: #c6f66b;
-}
-
-.dh-footer button:active {
-  transform: scale(0.96);
+@media (hover: hover) {
+  .dh-footer-cta .dh-dbutton:hover::after {
+    transform: translateX(110%);
+  }
 }
 
 .dh-footer :is(a, button):focus-visible {
@@ -203,8 +189,8 @@
     gap: 20px;
     padding: 36px 0;
   }
-  .dh-footer form {
-    width: auto;
+  .dh-footer-cta .dh-dbutton {
+    width: 100%;
   }
   .dh-footer-grid {
     grid-template-columns: 1fr 1fr 1fr;
@@ -213,12 +199,5 @@
   .dh-footer-brand {
     grid-column: 1 / -1;
     margin-bottom: 8px;
-  }
-  .dh-footer input,
-  .dh-footer button {
-    height: 40px;
-  }
-  .dh-footer input {
-    font-size: 16px;
   }
 }

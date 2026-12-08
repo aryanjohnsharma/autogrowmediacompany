@@ -433,7 +433,7 @@ function App() {
       </section>
 
     </main>
-    <FooterGlow />
+    <FooterGlow cta={<CallCta label="Book a Discovery Call" />} />
   </div>
   </>
 }

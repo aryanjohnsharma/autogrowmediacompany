@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./FooterGlow.css";
 
 const columns = [
@@ -35,41 +34,13 @@ const columns = [
   },
 ];
 
-export function FooterGlow() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed) return;
-    setSubmitted(true);
-    window.location.href = `mailto:autogrowmediacompany@gmail.com?subject=${encodeURIComponent(
-      "Project Inquiry — AutoGrow"
-    )}&body=${encodeURIComponent(`Hi AutoGrow team,\n\nI'd love to chat about a project. Reach me at: ${trimmed}\n`)}`;
-    setEmail("");
-  };
-
+export function FooterGlow({ cta }) {
   return (
     <footer className="dh-footer">
       <div className="dh-footer-panel">
         <div className="dh-footer-pitch">
           <h2>Start your next project with AutoGrow.</h2>
-          <form onSubmit={handleSubmit}>
-            <input
-              type="email"
-              name="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
-              placeholder={submitted ? "Opening mail app…" : "Email address"}
-              aria-label="Email address"
-              required
-            />
-            <button type="submit">Get started</button>
-          </form>
+          {cta && <div className="dh-footer-cta">{cta}</div>}
         </div>
 
         <div className="dh-footer-grid">
