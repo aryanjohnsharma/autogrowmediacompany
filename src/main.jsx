@@ -28,11 +28,97 @@ function CallCta({ label }) {
   return <DitherButton aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{label}</DitherButton>;
 }
 
-const work = [
-  { n: '01', type: 'Short-form video', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
-  { n: '02', type: 'Campaign video', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
-  { n: '03', type: 'Video / content series', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
-  { n: '04', type: 'Landing page', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
+const workCategories = [
+  {
+    id: 'Video',
+    label: 'Video',
+    priority: true,
+    subsections: [
+      {
+        title: 'Short-form & talking head',
+        items: [
+          { id: 'v-sf-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
+          { id: 'v-sf-2', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
+          { id: 'v-sf-3', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
+          { id: 'v-sf-4', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
+        ],
+      },
+      {
+        title: 'VSLs & campaign cuts',
+        items: [
+          { id: 'v-vsl-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
+          { id: 'v-vsl-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
+        ],
+      },
+      {
+        title: 'Podcast & YouTube edits',
+        items: [
+          { id: 'v-pod-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
+          { id: 'v-pod-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'Graphics',
+    label: 'Graphics',
+    subsections: [
+      {
+        title: 'Social carousels & thumbnails',
+        items: [
+          { id: 'g-sc-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
+          { id: 'g-sc-2', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
+        ],
+      },
+      {
+        title: 'Brand & campaign visuals',
+        items: [
+          { id: 'g-bc-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
+          { id: 'g-bc-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'Pages',
+    label: 'Pages',
+    subsections: [
+      {
+        title: 'Offer & launch pages',
+        items: [
+          { id: 'p-ol-1', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
+          { id: 'p-ol-2', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add page link' },
+        ],
+      },
+      {
+        title: 'Lead & booking funnels',
+        items: [
+          { id: 'p-lb-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add page link' },
+          { id: 'p-lb-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add page link' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'Web Design',
+    label: 'Web Design',
+    subsections: [
+      {
+        title: 'Full websites',
+        items: [
+          { id: 'w-fw-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add site link' },
+          { id: 'w-fw-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add site link' },
+        ],
+      },
+      {
+        title: 'Design systems & UI',
+        items: [
+          { id: 'w-ds-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add design link' },
+          { id: 'w-ds-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add design link' },
+        ],
+      },
+    ],
+  },
 ];
 
 const heroVideos = [
@@ -61,7 +147,7 @@ const vslQuestions = [
 
 function App() {
   const [light, setLight] = useState(true);
-  const [filter, setFilter] = useState('ALL WORK');
+  const [filter, setFilter] = useState('All');
   const [vslSelection, setVslSelection] = useState(0);
   const [videosReady, setVideosReady] = useState(false);
   const [revealPhase, setRevealPhase] = useState('loading');
@@ -75,7 +161,7 @@ function App() {
       cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
     })();
   }, []);
-  const shown = filter === 'ALL WORK' ? work : work.filter(item => filter === 'PAGES' ? item.type === 'Landing page' : item.type !== 'Landing page');
+  const visibleCategories = filter === 'All' ? workCategories : workCategories.filter(cat => cat.id === filter);
   const playButtonSound = event => {
     const button = event.target.closest('button');
     if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
@@ -105,8 +191,8 @@ function App() {
     else play();
   };
   const navigationItems = [
-    { label: 'Work', description: 'Video and landing page samples.', links: [{ label: 'Selected work', href: '#work' }, { label: 'Video samples', href: '#work' }] },
-    { label: 'Services', description: 'Editing, landing pages, and content guidance.', links: [{ label: 'Video editing', href: '#services' }, { label: 'Landing pages', href: '#services' }, { label: 'Content partnership', href: '#services' }] },
+    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video', href: '#work' }, { label: 'Pages & web design', href: '#work' }] },
+    { label: 'How we can help', description: 'Find the right mix of support.', links: [{ label: 'Start with the question', href: '#contact' }, { label: 'Services', href: '#services' }] },
     { label: 'Studio', description: 'The people behind Autogrow Media.', links: [{ label: 'The team', href: '#team' }] }
   ];
 
@@ -131,9 +217,13 @@ function App() {
           <h1 className="reveal delay-1">Your Content Partner<em>We do everything you would ever need to grow your brand online.</em></h1>
           <p className="hero-description reveal delay-2">We help founders &amp; growing brands plan, create, and manage content that moves their business forward</p>
           <div className="hero-actions reveal delay-2">
-            <CallCta label="Book a Google Meet"/>
-            <DitherButton quiet arrow={false} onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}>Portfolio</DitherButton>
-            <DitherButton quiet arrow={false} onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>How it works</DitherButton>
+            <div className="hero-actions-primary">
+              <CallCta label="Let’s Talk"/>
+            </div>
+            <div className="hero-actions-secondary">
+              <DitherButton quiet arrow={false} onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>How we can help</DitherButton>
+              <DitherButton quiet arrow={false} onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}>Our Work</DitherButton>
+            </div>
           </div>
         </div>
         <div className="hero-showcase reveal delay-2" aria-label="Selected video edits">
@@ -145,9 +235,39 @@ function App() {
       </section>
 
       <section className="work-section section-pad" id="work">
-        <div className="section-head reveal"><div><h2>Video and<br/><em>web work</em></h2></div></div>
-        <div className="work-toolbar reveal"><span>Project slots <span className="muted">(01 to 04)</span></span><div className="filters" role="group" aria-label="Filter portfolio">{['All work','Video','Pages'].map(f=><button key={f} className={filter===f.toUpperCase()?'active':''} onClick={()=>setFilter(f.toUpperCase())}>{f}</button>)}</div></div>
-        <div className="work-grid">{shown.map((item,i)=><article className={`work-card ${item.kind} reveal`} key={item.n} style={{'--delay':`${i*.1}s`}}><div className={`work-visual ${item.color}`}><button className="work-play" aria-label={`${item.note}`} disabled><Play fill="currentColor" size={16}/></button><span className="work-placeholder">{item.note}<br/><b>Link pending</b></span></div><div className="work-info"><div><h3>{item.title}</h3></div><ArrowUpRight size={16}/></div></article>)}</div>
+        <div className="section-head work-head-centered reveal"><div><h2>Our work</h2></div></div>
+        <div className="work-toolbar work-toolbar-centered reveal">
+          <div className="filters" role="group" aria-label="Filter our work">
+            {['All', 'Video', 'Graphics', 'Pages', 'Web Design'].map(cat => (
+              <button key={cat} type="button" className={filter === cat ? 'active' : ''} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>
+            ))}
+          </div>
+        </div>
+        <div className="work-categories">
+          {visibleCategories.map(category => (
+            <div key={category.id} className={category.priority ? 'work-category is-priority' : 'work-category'}>
+              <div className="work-category-head">
+                <h3>{category.label}</h3>
+              </div>
+              {category.subsections.map(sub => (
+                <div key={sub.title} className="work-subsection">
+                  <h4 className="work-subsection-title">{sub.title}</h4>
+                  <div className="work-grid">
+                    {sub.items.map((item, i) => (
+                      <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
+                        <div className={`work-visual ${item.color}`}>
+                          <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
+                          <span className="work-placeholder">{item.note}<br/><b>Link pending</b></span>
+                        </div>
+                        <div className="work-info"><div><h5>{item.title}</h5></div><ArrowUpRight size={16}/></div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="vsl section-pad" id="contact">
@@ -164,7 +284,7 @@ function App() {
               {vslQuestions.map((question, index) => <button type="button" key={question.label} className={vslSelection === index ? "vsl-question is-selected" : "vsl-question"} aria-pressed={vslSelection === index} onClick={() => setVslSelection(index)}>{question.label}</button>)}
             </div>
             <div className="vsl-response" aria-live="polite"><span>How we can help</span><p>{vslQuestions[vslSelection].answer}</p></div>
-            <div className="vsl-booking"><span>Have a specific project in mind?</span><CallCta label="Book a Google Meet"/></div>
+            <div className="vsl-booking"><span>Have a specific project in mind?</span><CallCta label="Let’s Talk"/></div>
           </div>
         </div>
       </section>

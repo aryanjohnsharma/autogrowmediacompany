@@ -4,6 +4,7 @@ import './HeroVideoMarquee.css';
 
 const MARQUEE_SPEED_PX = 48;
 const CARD_GAP_PX = 16;
+const INITIAL_EAGER_COUNT = 6;
 
 let vimeoApiPromise = null;
 
@@ -14,14 +15,10 @@ function ensureVimeoApi() {
   vimeoApiPromise = new Promise((resolve) => {
     const existing = document.querySelector('script[src*="player.vimeo.com/api/player.js"]');
     if (existing) {
-      const check = () => {
-        if (window.Vimeo?.Player) {
-          resolve(window.Vimeo.Player);
-          return true;
-        }
-        return false;
-      };
-      if (check()) return;
+      if (window.Vimeo?.Player) {
+        resolve(window.Vimeo.Player);
+        return;
+      }
       existing.addEventListener('load', () => resolve(window.Vimeo?.Player || null), { once: true });
       existing.addEventListener('error', () => resolve(null), { once: true });
       window.setTimeout(() => resolve(window.Vimeo?.Player || null), 3000);
@@ -45,6 +42,7 @@ function buildVimeoUrl(video, { preview }) {
   if (preview) {
     params.set('background', '1');
     params.set('muted', '1');
+    params.set('quality', '540p');
   } else {
     params.set('muted', '0');
   }
@@ -59,6 +57,30 @@ function buildVimeoUrl(video, { preview }) {
   params.set('dnt', '1');
   params.set('app_id', '58479');
   return `https://player.vimeo.com/video/${video.id}?${params.toString()}`;
+}
+
+function buildOriginUrl(video) {
+  return video.hash
+    ? `https://vimeo.com/${video.id}/${video.hash}`
+    : `https://vimeo.com/${video.id}`;
+}
+
+function SoundIcon({ unmuted }) {
+  if (unmuted) {
+    return (
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2.5 6.2H5.2L8.6 3.3V12.7L5.2 9.8H2.5V6.2Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M11.2 5.4C12 6.2 12.4 7.1 12.4 8C12.4 8.9 12 9.8 11.2 10.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M13.2 3.8C14.4 5 15 6.4 15 8C15 9.6 14.4 11 13.2 12.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 6.2H5.2L8.6 3.3V12.7L5.2 9.8H2.5V6.2Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M11.2 6L14.6 10M14.6 6L11.2 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 function ExpandedVideoModal({ video, onClose }) {
@@ -199,6 +221,14 @@ function ExpandedVideoModal({ video, onClose }) {
           <button type="button" className="hero-video-modal__btn" onClick={toggleMute}>
             {isMuted ? 'Unmute' : 'Mute'}
           </button>
+          <a
+            className="hero-video-modal__btn"
+            href={buildOriginUrl(video)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open on Vimeo
+          </a>
         </div>
       </div>
     </div>,
@@ -207,8 +237,9 @@ function ExpandedVideoModal({ video, onClose }) {
 }
 
 /**
- * Infinite horizontal marquee of muted, looping Vimeo embeds.
- * Buffers frames behind the page loader and fades each card in once playback starts.
+ * Infinite horizontal marquee of looping Vimeo embeds.
+ * Loads initial visible cards first for speed, includes per-card sound toggle,
+ * and opens a minimal aspect-matched audio modal on click.
  */
 export function HeroVideoMarquee({ videos, onInitialReady }) {
   const viewportRef = useRef(null);
@@ -217,9 +248,13 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const readyIndicesRef = useRef(new Set());
   const reportedReadyRef = useRef(false);
   const triggerRef = useRef(null);
+  const openedByKeyboardRef = useRef(false);
+  const usedKeyboardRef = useRef(false);
   const lastDragMovedRef = useRef(false);
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [manualPaused, setManualPaused] = useState(false);
+  const [unmutedIndex, setUnmutedIndex] = useState(null);
+  const [mountLimit, setMountLimit] = useState(INITIAL_EAGER_COUNT);
 
   const stateRef = useRef({
     scrollX: 0,
@@ -236,13 +271,20 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   stateRef.current.manualPaused = manualPaused;
   stateRef.current.modalOpen = Boolean(selectedVideo);
 
+  // Mount remaining cards shortly after initial visible cards begin loading.
+  useEffect(() => {
+    if (mountLimit >= videos.length) return undefined;
+    const timer = window.setTimeout(() => setMountLimit(videos.length), 1100);
+    return () => window.clearTimeout(timer);
+  }, [mountLimit, videos.length]);
+
   const markCardReady = (index) => {
     const card = cardRefs.current[index];
     if (card && card.getAttribute('data-video-ready') !== 'true') {
       card.setAttribute('data-video-ready', 'true');
     }
     readyIndicesRef.current.add(index);
-    const threshold = Math.min(5, videos.length);
+    const threshold = Math.min(3, videos.length);
     if (!reportedReadyRef.current && readyIndicesRef.current.size >= threshold) {
       reportedReadyRef.current = true;
       onInitialReady?.();
@@ -251,6 +293,10 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
 
   const handlePreviewLoad = async (index, iframeEl) => {
     if (!iframeEl) return;
+    if (index < INITIAL_EAGER_COUNT && mountLimit < videos.length) {
+      setMountLimit(videos.length);
+    }
+
     const VimeoPlayer = await ensureVimeoApi();
     if (!VimeoPlayer) {
       markCardReady(index);
@@ -274,8 +320,37 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
     player.setMuted(true).catch(() => {});
     player.play().catch(() => {});
 
-    // Safety fallback per card so a stalled video never stays hidden forever.
-    window.setTimeout(revealOnFrame, 4200);
+    window.setTimeout(revealOnFrame, 2600);
+  };
+
+  const muteAllPreviews = () => {
+    previewPlayersRef.current.forEach((player) => {
+      player?.setMuted?.(true).catch(() => {});
+    });
+    setUnmutedIndex(null);
+  };
+
+  const handleToggleCardSound = (index, event) => {
+    event.stopPropagation();
+    const player = previewPlayersRef.current[index];
+    if (!player) return;
+
+    if (unmutedIndex === index) {
+      player.setMuted(true).catch(() => {});
+      setUnmutedIndex(null);
+      return;
+    }
+
+    previewPlayersRef.current.forEach((p, idx) => {
+      if (idx !== index) p?.setMuted?.(true).catch(() => {});
+    });
+
+    player
+      .setMuted(false)
+      .then(() => player.setVolume(1))
+      .then(() => player.play())
+      .then(() => setUnmutedIndex(index))
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -380,7 +455,8 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   }, [videos]);
 
   const handlePointerDown = (event) => {
-    if (event.button !== 0 || event.target.closest('[data-marquee-toggle]')) return;
+    usedKeyboardRef.current = false;
+    if (event.button !== 0 || event.target.closest('[data-marquee-toggle], .hero-marquee__sound')) return;
     stateRef.current.drag = {
       id: event.pointerId,
       x0: event.clientX,
@@ -425,15 +501,21 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       lastDragMovedRef.current = false;
       return;
     }
+    openedByKeyboardRef.current = event.detail === 0;
     triggerRef.current = event.currentTarget;
+    muteAllPreviews();
     setSelectedVideo(video);
   };
 
   const handleCloseModal = () => {
+    stateRef.current.focused = false;
+    stateRef.current.hovered = false;
     setSelectedVideo(null);
-    window.requestAnimationFrame(() => {
-      triggerRef.current?.focus({ preventScroll: true });
-    });
+    if (openedByKeyboardRef.current && usedKeyboardRef.current) {
+      window.requestAnimationFrame(() => {
+        triggerRef.current?.focus({ preventScroll: true });
+      });
+    }
   };
 
   return (
@@ -442,6 +524,9 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Client video work"
+      onKeyDownCapture={() => {
+        usedKeyboardRef.current = true;
+      }}
     >
       <div
         ref={viewportRef}
@@ -452,8 +537,10 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
         onMouseLeave={() => {
           stateRef.current.hovered = false;
         }}
-        onFocusCapture={() => {
-          stateRef.current.focused = true;
+        onFocusCapture={(event) => {
+          if (usedKeyboardRef.current && event.target.matches(':focus-visible')) {
+            stateRef.current.focused = true;
+          }
         }}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -472,31 +559,48 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
         }}
       >
         <div className="hero-marquee__track">
-          {videos.map((video, index) => (
-            <button
-              key={video.id}
-              ref={(el) => {
-                cardRefs.current[index] = el;
-              }}
-              type="button"
-              className="hero-marquee__card"
-              data-format={video.format}
-              aria-label={`Play ${video.title} with sound`}
-              onClick={(event) => handleCardClick(video, event)}
-            >
-              <iframe
-                className="hero-marquee__iframe"
-                src={buildVimeoUrl(video, { preview: true })}
-                title={video.title}
-                tabIndex={-1}
-                aria-hidden="true"
-                loading="eager"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                onLoad={(event) => handlePreviewLoad(index, event.currentTarget)}
-              />
-            </button>
-          ))}
+          {videos.map((video, index) => {
+            const isUnmuted = unmutedIndex === index;
+            return (
+              <div
+                key={video.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                className="hero-marquee__card"
+                data-format={video.format}
+              >
+                {index < mountLimit && (
+                  <iframe
+                    className="hero-marquee__iframe"
+                    src={buildVimeoUrl(video, { preview: true })}
+                    title={video.title}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    loading="eager"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    onLoad={(event) => handlePreviewLoad(index, event.currentTarget)}
+                  />
+                )}
+                <button
+                  type="button"
+                  className="hero-marquee__hit"
+                  aria-label={`Expand ${video.title} with sound`}
+                  onClick={(event) => handleCardClick(video, event)}
+                />
+                <button
+                  type="button"
+                  className="hero-marquee__sound"
+                  aria-pressed={isUnmuted}
+                  aria-label={isUnmuted ? `Mute ${video.title}` : `Unmute ${video.title}`}
+                  onClick={(event) => handleToggleCardSound(index, event)}
+                >
+                  <SoundIcon unmuted={isUnmuted} />
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 

@@ -490,3 +490,39 @@ h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .site{overflow:visible;overflow-x:clip;container-type:inline-size}
 .hero::before{right:calc((100cqw - 100%)/-2);left:calc((100cqw - 100%)/-2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offset:2px;transition:none}
+
+/* Stacked Hero CTA bar (Let's Talk primary bar over secondary + third CTAs) */
+.hero-intro .hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:420px;width:100%;margin:0 auto}
+.hero-actions-primary{width:100%}
+.hero-actions-primary .dh-dbutton{width:100%;height:52px;padding:0 22px;justify-content:space-between;font-size:15px;font-weight:600;--dh-dbutton-from:40%}
+.hero-actions-primary .dh-dbutton::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-110%);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.hero-actions-primary .dh-dbutton:hover::after{transform:translateX(110%)}}
+.hero-actions-secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.hero-actions-secondary .dh-dbutton{width:100%;height:46px;padding:0 14px;justify-content:center;font-size:14px}
+@media(prefers-reduced-motion:reduce){.hero-actions-primary .dh-dbutton::after{display:none}}
+
+/* Structured Our Work categories & subsections */
+.work-categories{display:flex;flex-direction:column;gap:52px}
+.work-category{display:flex;flex-direction:column;gap:28px;padding-top:28px;border-top:1px solid var(--line)}
+.work-category:first-child{padding-top:0;border-top:0}
+.work-category-head h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:550;letter-spacing:-.03em}
+.work-category.is-priority .work-category-head h3{font-size:clamp(28px,3.6vw,42px)}
+.work-subsection{display:flex;flex-direction:column;gap:16px}
+.work-subsection-title{margin:0;font-size:15px;font-weight:500;color:var(--muted)}
+.work-info h5{font-size:15px;font-weight:500;letter-spacing:0;margin:0}
+
+/* Green texture everywhere below the Hero section */
+.site{--body-texture-wash:rgba(17,18,15,.68)}
+.site.light{--body-texture-wash:rgba(240,240,233,.72)}
+main#top{background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
+.hero{background-color:transparent}
+.hero::before{background-image:linear-gradient(to bottom,var(--hero-texture-wash) 0%,var(--hero-texture-wash) 78%,transparent 100%),url('/hero-texture.png')}
+
+/* Centered, high-visibility Our Work sorting pills */
+.work-head-centered{justify-content:center;text-align:center;margin-bottom:24px}
+.work-toolbar-centered{justify-content:center;border-top:0;padding:0 0 36px;margin-bottom:12px}
+.work-toolbar-centered .filters{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.work-toolbar-centered .filters button{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);border:1px solid transparent;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.work-toolbar-centered .filters button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);border-color:var(--line);color:var(--ink)}
+.work-toolbar-centered .filters button.active{background:var(--acid);border-color:var(--acid);color:var(--acid-ink);font-weight:600}
+.proof-grid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
