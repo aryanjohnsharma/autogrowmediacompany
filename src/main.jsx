@@ -102,21 +102,11 @@ const workCategories = [
   {
     id: 'Web Design',
     label: 'Web Design',
-    subsections: [
-      {
-        title: 'Full websites',
-        items: [
-          { id: 'w-fw-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add site link' },
-          { id: 'w-fw-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add site link' },
-        ],
-      },
-      {
-        title: 'Design systems & UI',
-        items: [
-          { id: 'w-ds-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add design link' },
-          { id: 'w-ds-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add design link' },
-        ],
-      },
+    items: [
+      { id: 'w-fw-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add site link' },
+      { id: 'w-fw-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add site link' },
+      { id: 'w-ds-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add site link' },
+      { id: 'w-ds-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add site link' },
     ],
   },
 ];
@@ -255,7 +245,9 @@ function App() {
     })();
   }, []);
   const activeCategory = workCategories.find(cat => cat.id === filter) || workCategories[0];
-  const activeSub = activeCategory.subsections[subFilter] || activeCategory.subsections[0];
+  const visibleItems = activeCategory.subsections?.length
+    ? (activeCategory.subsections[subFilter] || activeCategory.subsections[0]).items
+    : (activeCategory.items || []);
   const playButtonSound = event => {
     const button = event.target.closest('button');
     if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
@@ -401,22 +393,24 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="work-subfilters" role="group" aria-label={`${activeCategory.label} sub-sections`}>
-            {activeCategory.subsections.map((sub, idx) => (
-              <button
-                key={sub.title}
-                type="button"
-                className={subFilter === idx ? 'active' : ''}
-                aria-pressed={subFilter === idx}
-                onClick={() => setSubFilter(idx)}
-              >
-                {sub.title}
-              </button>
-            ))}
-          </div>
+          {activeCategory.subsections?.length > 0 && (
+            <div className="work-subfilters" role="group" aria-label={`${activeCategory.label} sub-sections`}>
+              {activeCategory.subsections.map((sub, idx) => (
+                <button
+                  key={sub.title}
+                  type="button"
+                  className={subFilter === idx ? 'active' : ''}
+                  aria-pressed={subFilter === idx}
+                  onClick={() => setSubFilter(idx)}
+                >
+                  {sub.title}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="work-grid">
-          {activeSub.items.map((item, i) => (
+          {visibleItems.map((item, i) => (
             <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
               <div className={`work-visual ${item.color}`}>
                 <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
