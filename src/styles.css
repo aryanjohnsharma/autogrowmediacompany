@@ -513,7 +513,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 
 /* Green texture everywhere below the Hero section */
 .site{--body-texture-wash:rgba(17,18,15,.68)}
-.site.light{--body-texture-wash:rgba(240,240,233,.72)}
+.site.light{--body-texture-wash:rgba(240,240,233,.14)}
 main#top{background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
 .hero{background-color:transparent}
 .hero::before{background-image:linear-gradient(to bottom,var(--hero-texture-wash) 0%,var(--hero-texture-wash) 78%,transparent 100%),url('/hero-texture.png')}
@@ -614,3 +614,5 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .light .hero-rotating-sub-line{color:var(--hero-em-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}
 @media(max-width:600px){.hero-rotating-sub{margin:14px auto 20px}.hero-rotating-sub-line{font-size:clamp(14px,3.8vw,17px)}}
 @media(prefers-reduced-motion:reduce){.hero-rotating-sub-line{transition:none;transform:none}}
+.light :is(.work-section,.services,.team) :is(.section-head h2,.vsl-heading h2,.work-category-head h3,.work-clients-head h3,.team-intro h2,.work-info h5){color:var(--hero-ink-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}
+.light :is(.work-section,.services,.team) :is(.section-intro,.vsl-heading>p:last-child,.work-subsection-title,.work-clients-head p,.team-intro>p:last-child,.team-foot,.work-caption){color:var(--hero-body-light);text-shadow:0 1px 2px var(--hero-shadow-light-body)}
