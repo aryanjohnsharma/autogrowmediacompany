@@ -88,6 +88,8 @@ function ExpandedVideoModal({ video, onClose }) {
   const iframeRef = useRef(null);
   const playerRef = useRef(null);
   const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
 
@@ -99,7 +101,7 @@ function ExpandedVideoModal({ video, onClose }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current?.();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -112,7 +114,7 @@ function ExpandedVideoModal({ video, onClose }) {
         playerRef.current = null;
       }
     };
-  }, [onClose]);
+  }, []);
 
   const handleIframeLoad = async () => {
     const iframe = iframeRef.current;
