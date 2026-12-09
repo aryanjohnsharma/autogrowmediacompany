@@ -339,7 +339,6 @@ function App() {
         <div className="work-clients">
           <div className="work-clients-head">
             <h3>Client pages &amp; linked videos</h3>
-            <p>Each client page paired with the videos produced for them.</p>
           </div>
           <div className="work-clients-grid">
             {clientPages.map(client => (
