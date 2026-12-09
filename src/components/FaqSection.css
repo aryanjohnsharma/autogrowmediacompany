@@ -19,38 +19,20 @@
 .dh-faq::before {
   content: "";
   position: absolute;
-  inset: -72px 0 -48px;
+  inset: -48px 0 -36px;
   z-index: -1;
   pointer-events: none;
-  background: color-mix(in srgb, var(--dh-bg) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(
+  background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.08) 6%,
-    rgba(0, 0, 0, 0.28) 12%,
-    rgba(0, 0, 0, 0.62) 18%,
-    rgba(0, 0, 0, 0.88) 23%,
-    #000 28%,
-    #000 74%,
-    rgba(0, 0, 0, 0.85) 80%,
-    rgba(0, 0, 0, 0.55) 86%,
-    rgba(0, 0, 0, 0.22) 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.08) 6%,
-    rgba(0, 0, 0, 0.28) 12%,
-    rgba(0, 0, 0, 0.62) 18%,
-    rgba(0, 0, 0, 0.88) 23%,
-    #000 28%,
-    #000 74%,
-    rgba(0, 0, 0, 0.85) 80%,
-    rgba(0, 0, 0, 0.55) 86%,
-    rgba(0, 0, 0, 0.22) 93%,
+    color-mix(in srgb, var(--dh-bg) 12%, transparent) 8%,
+    color-mix(in srgb, var(--dh-bg) 42%, transparent) 16%,
+    color-mix(in srgb, var(--dh-bg) 78%, transparent) 24%,
+    color-mix(in srgb, var(--dh-bg) 92%, transparent) 32%,
+    color-mix(in srgb, var(--dh-bg) 92%, transparent) 70%,
+    color-mix(in srgb, var(--dh-bg) 76%, transparent) 78%,
+    color-mix(in srgb, var(--dh-bg) 40%, transparent) 87%,
+    color-mix(in srgb, var(--dh-bg) 10%, transparent) 94%,
     transparent 100%
   );
 }
