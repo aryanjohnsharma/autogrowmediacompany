@@ -42,7 +42,6 @@ function buildVimeoUrl(video, { preview }) {
   const params = new URLSearchParams();
   if (video.hash) params.set('h', video.hash);
   if (preview) {
-    params.set('background', '1');
     params.set('muted', '1');
     params.set('quality', '540p');
   } else {
@@ -214,22 +213,48 @@ function ExpandedVideoModal({ video, onClose }) {
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={handleIframeLoad}
           />
+          {!isPlaying && (
+            <span className="hero-video-modal__paused-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
+              </svg>
+            </span>
+          )}
         </div>
 
         <div className="hero-video-modal__bar">
           <button type="button" className="hero-video-modal__btn" onClick={togglePlayback}>
-            {isPlaying ? 'Pause' : 'Play'}
+            {isPlaying ? (
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="3.5" y="3" width="3" height="10" rx="0.8" />
+                <rect x="9.5" y="3" width="3" height="10" rx="0.8" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
+              </svg>
+            )}
+            <span>{isPlaying ? 'Pause' : 'Play'}</span>
           </button>
-          <button type="button" className="hero-video-modal__btn" onClick={toggleMute}>
-            {isMuted ? 'Unmute' : 'Mute'}
+          <button
+            type="button"
+            className={!isMuted ? 'hero-video-modal__btn is-active' : 'hero-video-modal__btn'}
+            onClick={toggleMute}
+          >
+            <SoundIcon unmuted={!isMuted} />
+            <span>{isMuted ? 'Unmute' : 'Sound on'}</span>
           </button>
+          <span className="hero-video-modal__sep" aria-hidden="true" />
           <a
-            className="hero-video-modal__btn"
+            className="hero-video-modal__btn hero-video-modal__btn--link"
             href={buildOriginUrl(video)}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open on Vimeo
+            <span>Vimeo</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </a>
         </div>
       </div>
@@ -334,14 +359,22 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
     setUnmutedIndex(null);
   };
 
-  const handleToggleCardSound = (index, event) => {
+  const handleToggleCardSound = async (index, event) => {
     event.stopPropagation();
-    const player = previewPlayersRef.current[index];
+    let player = previewPlayersRef.current[index];
+    if (!player) {
+      const iframeEl = cardRefs.current[index]?.querySelector('iframe');
+      const VimeoPlayer = await ensureVimeoApi();
+      if (iframeEl && VimeoPlayer) {
+        player = new VimeoPlayer(iframeEl);
+        previewPlayersRef.current[index] = player;
+      }
+    }
     if (!player) return;
 
     if (unmutedIndex === index) {
-      player.setMuted(true).catch(() => {});
       setUnmutedIndex(null);
+      player.setMuted(true).catch(() => {});
       return;
     }
 
@@ -349,12 +382,15 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       if (idx !== index) p?.setMuted?.(true).catch(() => {});
     });
 
-    player
-      .setMuted(false)
-      .then(() => player.setVolume(1))
-      .then(() => player.play())
-      .then(() => setUnmutedIndex(index))
-      .catch(() => {});
+    setUnmutedIndex(index);
+    try {
+      await player.setMuted(false);
+      await player.setVolume(1).catch(() => {});
+      await player.play().catch(() => {});
+    } catch {
+      setUnmutedIndex(null);
+      player.setMuted(true).catch(() => {});
+    }
   };
 
   useEffect(() => {

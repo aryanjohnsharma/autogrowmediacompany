@@ -282,10 +282,12 @@
   z-index: 10000;
   display: grid;
   place-items: center;
-  padding: 24px;
-  background: var(--hm-modal-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: 28px;
+  background:
+    radial-gradient(60% 50% at 50% 48%, rgba(115, 189, 25, 0.14), transparent 75%),
+    rgba(8, 10, 8, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   animation: modal-fade-in 0.22s ease both;
 }
 
@@ -350,11 +352,33 @@
 
 .hero-video-modal__stage {
   position: relative;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid var(--hm-modal-edge);
+  border: 1px solid rgba(241, 240, 233, 0.16);
   background: var(--hm-surface);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(182, 242, 74, 0.08);
   cursor: pointer;
+}
+
+.hero-video-modal__paused-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 240, 233, 0.24);
+  background: rgba(14, 16, 13, 0.72);
+  color: #f1f0e9;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .hero-video-modal__stage[data-format='portrait'] {
@@ -403,11 +427,21 @@
 .hero-video-modal__bar {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px;
-  border: 1px solid var(--hm-modal-edge);
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(241, 240, 233, 0.14);
   border-radius: 999px;
-  background: var(--hm-modal-bar);
+  background: rgba(17, 19, 15, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-video-modal__sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: rgba(241, 240, 233, 0.14);
 }
 
 .hero-video-modal__btn {
@@ -419,15 +453,33 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--hm-modal-ink);
+  color: rgba(241, 240, 233, 0.86);
+  font-family: 'Geist', sans-serif;
   font-size: 13px;
   font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
+.hero-video-modal__btn.is-active {
+  background: rgba(182, 242, 74, 0.14);
+  color: #b6f24a;
+}
+
+.hero-video-modal__btn--link {
+  color: rgba(241, 240, 233, 0.68);
+}
+
 .hero-video-modal__btn:hover {
   background: rgba(241, 240, 233, 0.1);
+  color: #f1f0e9;
+}
+
+.hero-video-modal__btn.is-active:hover {
+  background: rgba(182, 242, 74, 0.22);
+  color: #b6f24a;
 }
 
 .hero-video-modal__btn:focus-visible {
