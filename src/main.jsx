@@ -166,8 +166,14 @@ const heroVideos = [
   { id: '1251954742', hash: '89aafe0cbc', title: 'IMG_0173', format: 'portrait' },
 ];
 
+const heroSublines = [
+  'We do everything you would ever need to grow your brand online.',
+  'We help founders & growing brands plan, create, and manage content that moves their business forward.',
+];
+
 function App() {
   const [light, setLight] = useState(true);
+  const [heroSubIdx, setHeroSubIdx] = useState(0);
   const [filter, setFilter] = useState('Video');
   const [subFilter, setSubFilter] = useState(0);
   const [videosReady, setVideosReady] = useState(false);
@@ -181,6 +187,13 @@ function App() {
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
       cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
     })();
+  }, []);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = window.setInterval(() => {
+      setHeroSubIdx(prev => (prev + 1) % heroSublines.length);
+    }, 2500);
+    return () => window.clearInterval(id);
   }, []);
   const activeCategory = workCategories.find(cat => cat.id === filter) || workCategories[0];
   const visibleItems = activeCategory.subsections?.length
@@ -248,8 +261,18 @@ function App() {
           />
         </div>
         <div className="hero-intro">
-          <h1 className="reveal delay-1">Your Content Partner<em>We do everything you would ever need to grow your brand online.</em></h1>
-          <p className="hero-description reveal delay-2">We help founders &amp; growing brands plan, create, and manage content that moves their business forward</p>
+          <h1 className="reveal delay-1">Your Content Partner</h1>
+          <div className="hero-rotating-sub reveal delay-2" aria-live="polite">
+            {heroSublines.map((line, idx) => (
+              <p
+                key={line}
+                className={idx === heroSubIdx ? 'hero-rotating-sub-line is-active' : 'hero-rotating-sub-line'}
+                aria-hidden={idx !== heroSubIdx}
+              >
+                {line}
+              </p>
+            ))}
+          </div>
           <div className="hero-actions reveal delay-2">
             <div className="hero-actions-primary">
               <CallCta label="Let’s Talk"/>
