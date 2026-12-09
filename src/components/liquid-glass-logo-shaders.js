@@ -366,9 +366,15 @@ vec4 iconLens(vec2 p) {
   float halfSize = uUnit * 0.5 * lensScale;
   vec2 boxHalf = vec2(halfSize, max(1.0, halfSize * mix(1.0, uTileHeight, ease(0.26, 0.40, t))));
   vec2 q = p / boxHalf;
-  float radius = superRadius(q, shape);
-  vec2 qGrad = superNormal(q, shape) / boxHalf;
-  float sd = (radius - 1.0) / max(length(qGrad), 0.0001);
+  float rCorner = mix(min(boxHalf.x, boxHalf.y), min(boxHalf.x, boxHalf.y) * 0.24, ease(0.29, 0.38, t));
+  vec2 bInner = max(boxHalf - vec2(rCorner), vec2(0.001));
+  vec2 boxD = abs(p) - bInner;
+  float sd = length(max(boxD, 0.0)) + min(max(boxD.x, boxD.y), 0.0) - rCorner;
+  vec2 qGrad = (boxD.x > 0.0 && boxD.y > 0.0)
+    ? normalize(max(boxD, 0.0)) * sign(p)
+    : ((boxD.x > boxD.y) ? vec2(sign(p.x), 0.0) : vec2(0.0, sign(p.y)));
+  if (length(qGrad) < 0.001) qGrad = normalize(p + vec2(0.0001));
+  float radius = clamp(1.0 + sd / max(min(boxHalf.x, boxHalf.y), 1.0), 0.0, 2.0);
   float aa = max(fwidth(sd), 0.65);
   float mask = (1.0 - smoothstep(-aa, aa, sd));
   float glass = (1.0 - ease(1.05, 1.4, t)) * collapse * (1.0 - settle);
@@ -448,11 +454,16 @@ vec4 iconLens(vec2 p) {
   vec2 insetBoxHalf = max(vec2(1.0), boxHalf - vec2(wallGap * uUnit * lensScale));
   // The back face rounds off slightly later, giving the sphere and tile two visible
   // moving boundaries rather than scaling a second outline with the front face.
-  float insetShape = max(2.0, 2.0 + (shape - 2.0) * ease(0.20, 0.55, t) - 0.45);
-  vec2 iq = insetPoint / insetBoxHalf;
-  float insetRadius = superRadius(iq, insetShape);
-  vec2 iqGrad = superNormal(iq, insetShape) / insetBoxHalf;
-  float insetSd = (insetRadius - 1.0) / max(length(iqGrad), 0.0001) + sharedWarp * 0.4 + edgeWarp(arc, 151.0) * reliefScale * 0.7;
+  float insetCorner = mix(min(insetBoxHalf.x, insetBoxHalf.y), max(2.0, min(insetBoxHalf.x, insetBoxHalf.y) * 0.22), ease(0.20, 0.55, t));
+  vec2 insetInner = max(insetBoxHalf - vec2(insetCorner), vec2(0.001));
+  vec2 insetD = abs(insetPoint) - insetInner;
+  float insetRawSd = length(max(insetD, 0.0)) + min(max(insetD.x, insetD.y), 0.0) - insetCorner;
+  float insetRadius = clamp(1.0 + insetRawSd / max(min(insetBoxHalf.x, insetBoxHalf.y), 1.0), 0.0, 2.0);
+  vec2 iqGrad = (insetD.x > 0.0 && insetD.y > 0.0)
+    ? normalize(max(insetD, 0.0)) * sign(insetPoint)
+    : ((insetD.x > insetD.y) ? vec2(sign(insetPoint.x), 0.0) : vec2(0.0, sign(insetPoint.y)));
+  if (length(iqGrad) < 0.001) iqGrad = normalize(insetPoint + vec2(0.0001));
+  float insetSd = insetRawSd + sharedWarp * 0.4 + edgeWarp(arc, 151.0) * reliefScale * 0.7;
   float channel = ease(-uUnit * 0.008, uUnit * 0.025, insetSd) * mask;
   float echoMask = channel * lowerRight * glass * (1.0 - settle);
   vec3 backFace = vec3(0.0);
@@ -731,10 +742,11 @@ void main() {
     float lensScale = mix(expand * mix(0.48, 1.0, collapse), 1.0, smoothstep(0.0, 1.0, uSettle));
     float halfSize = max(0.001, uUnit * lensScale * 0.5);
     vec2 boxHalf = vec2(halfSize, max(1.0, halfSize * mix(1.0, uTileHeight, smoothstep(0.26, 0.40, uTime))));
-    float shape = 2.0 + 3.0 * smoothstep(0.29, 0.36, uTime);
-    vec2 p = abs((gl_FragCoord.xy - uResolution * 0.5) / uDpr) / boxHalf;
-    float radius = pow(pow(p.x, shape) + pow(p.y, shape), 1.0 / shape);
-    float distance = (radius - 1.0) * min(boxHalf.x, boxHalf.y);
+    float rCorner = mix(min(boxHalf.x, boxHalf.y), min(boxHalf.x, boxHalf.y) * 0.24, smoothstep(0.29, 0.38, uTime));
+    vec2 bInner = max(boxHalf - vec2(rCorner), vec2(0.001));
+    vec2 pPx = abs((gl_FragCoord.xy - uResolution * 0.5) / uDpr);
+    vec2 boxD = pPx - bInner;
+    float distance = length(max(boxD, 0.0)) + min(max(boxD.x, boxD.y), 0.0) - rCorner;
     waveMask = smoothstep(0.0, max(0.75, uUnit * 0.004), distance) * wavePhase;
     if (waveMask > 0.001) {
       base = mix(base, softenedWaves(uv, max(0.0, offset + 0.15)), waveMask * 0.94);
