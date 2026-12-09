@@ -602,3 +602,6 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .services .service-note-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:20px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .services .service-note-bottom>span{font-family:'Geist',sans-serif;color:var(--ink);font-size:16px;font-weight:500;line-height:1.35;letter-spacing:-.02em}
 .services .service-note-bottom>p{max-width:68ch;margin:0;font-family:'DM Sans','Geist',sans-serif;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:14px;line-height:1.55}
+.site-card-nav .card-nav__logo{transform:translateX(20px)}
+.site-card-nav .card-nav__menu[data-icon-only]{padding-inline:0;border-radius:50%}
+@media(max-width:600px){.site-card-nav .card-nav__logo{transform:translateX(18px)}}

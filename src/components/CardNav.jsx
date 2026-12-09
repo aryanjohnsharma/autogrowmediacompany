@@ -51,6 +51,7 @@ const BAR = 'card-nav__bar';
 const MENU = 'card-nav__menu';
 const BURGER = 'card-nav__burger';
 const LINE_TOP = 'card-nav__line card-nav__line--top';
+const LINE_MIDDLE = 'card-nav__line card-nav__line--middle';
 const LINE_BOTTOM = 'card-nav__line card-nav__line--bottom';
 const MENU_LABEL = 'card-nav__menu-label';
 const WORD_OPEN = 'card-nav__word card-nav__word--open';
@@ -442,6 +443,7 @@ const CardNav = ({
           >
             <span className={BURGER} aria-hidden="true">
               <span className={LINE_TOP} />
+              <span className={LINE_MIDDLE} />
               <span className={LINE_BOTTOM} />
             </span>
             {menuLabel && (
