@@ -604,4 +604,5 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .services .service-note-bottom>p{max-width:68ch;margin:0;font-family:'DM Sans','Geist',sans-serif;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:14px;line-height:1.55}
 .site-card-nav .card-nav__logo{transform:translateX(20px)}
 .site-card-nav .card-nav__menu[data-icon-only]{padding-inline:0;border-radius:50%}
-@media(max-width:600px){.site-card-nav .card-nav__logo{transform:translateX(18px)}}
+.site-card-nav[data-open] .card-nav__content{right:0}
+@media(max-width:600px){.site-card-nav .card-nav__logo{transform:translateX(18px)}.site-card-nav[data-open] .card-nav__content{right:0}}
