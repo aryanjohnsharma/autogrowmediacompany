@@ -444,7 +444,6 @@ function App() {
       <section className="team section-pad" id="team">
         <div className="team-intro reveal">
           <h2>People you’ll work with</h2>
-          <p>The people behind the edits, pages, and content plans. Names and portraits will be added here.</p>
         </div>
         <div className="team-grid">
           {['Person 1', 'Person 2', 'Person 3'].map((name, i) => (
