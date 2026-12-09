@@ -10,7 +10,7 @@
   position: relative;
   isolation: isolate;
   container: dh-faq / inline-size;
-  padding: clamp(88px, 11vw, 136px) var(--pad, 24px);
+  padding: clamp(64px, 7vw, 92px) var(--pad, 24px) clamp(52px, 5vw, 72px);
   background: transparent;
   color: var(--dh-fg);
   font-family: inherit;
