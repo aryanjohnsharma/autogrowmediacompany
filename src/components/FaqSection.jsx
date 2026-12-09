@@ -109,10 +109,10 @@ export function FaqSection({
           <p>{text}</p>
         </header>
         <aside className="dh-faq-help">
-          <p>
-            <b>Want answer to any other question?</b> Shoot us an Email right
-            away.
-          </p>
+          <h3 className="dh-faq-help-title">
+            Want an answer to any other question?
+          </h3>
+          <p className="dh-faq-help-copy">Shoot us an email right away.</p>
           <DitherButton
             aria-label={`Email us at ${email}`}
             onClick={() => {

@@ -100,17 +100,27 @@
 /* Quiet note under topics */
 .dh-faq-help {
   align-self: end;
-  margin-top: 24px;
-  padding-top: 14px;
+  margin-top: 28px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
-  color: var(--dh-muted);
-  font-size: 12px;
-  line-height: 18px;
 }
 
-.dh-faq-help b {
+.dh-faq-help-title {
   color: var(--dh-fg);
+  font-family: var(--font-display, 'Geist', sans-serif);
+  font-size: 16px;
   font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.dh-faq-help-copy {
+  margin-top: 5px;
+  color: var(--dh-muted);
+  font-family: var(--font-body, 'DM Sans', 'Geist', sans-serif);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .dh-faq-help .dh-faq-email-link {
