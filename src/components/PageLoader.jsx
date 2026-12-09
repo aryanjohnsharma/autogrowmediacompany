@@ -2,9 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { LiquidGlassLogo } from './liquid-glass-logo';
 import './PageLoader.css';
 
-const MIN_ANIMATION_MS = 2000;
-const MAX_WAIT_MS = 5500;
-const FADE_MS = 720;
+const MIN_ANIMATION_MS = 1550;
+const DESKTOP_MAX_WAIT_MS = 3200;
+const MOBILE_MAX_WAIT_MS = 2300;
+const FADE_MS = 620;
+
+function isConstrainedDevice() {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.innerWidth <= 768 ||
+    Boolean(window.matchMedia?.('(pointer: coarse)').matches) ||
+    (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
+  );
+}
 
 /**
  * Full-screen preloader curtain backed by LiquidGlassLogo.
@@ -75,14 +85,15 @@ export function PageLoader({ contentReady = false, onRevealStart, onRevealComple
       observer.observe(logoNode, { attributes: true, attributeFilter: ['data-liquid-glass-ready'] });
     }
 
-    const fallbackAnimTimer = window.setTimeout(startAnimCountdown, 2200);
+    const fallbackAnimTimer = window.setTimeout(startAnimCountdown, 1750);
 
+    const maxWait = isConstrainedDevice() ? MOBILE_MAX_WAIT_MS : DESKTOP_MAX_WAIT_MS;
     const maxTimer = window.setTimeout(() => {
       stateRef.current.pageLoaded = true;
       stateRef.current.animDone = true;
       stateRef.current.contentReady = true;
       dismiss();
-    }, MAX_WAIT_MS);
+    }, maxWait);
 
     const handleLoad = () => {
       stateRef.current.pageLoaded = true;
@@ -112,6 +123,8 @@ export function PageLoader({ contentReady = false, onRevealStart, onRevealComple
 
   if (!mounted) return null;
 
+  const constrained = isConstrainedDevice();
+
   return (
     <div
       className={fading ? 'page-loader is-fading' : 'page-loader'}
@@ -126,11 +139,13 @@ export function PageLoader({ contentReady = false, onRevealStart, onRevealComple
           background="#f5f8f2"
           tileColor="#eef2ea"
           logoColor="#11120f"
-          logoSize={340}
+          logoSize={constrained ? 240 : 340}
           logoScale={0.68}
           tileHeightRatio={0.38}
+          maxDpr={constrained ? 1.25 : 1.75}
+          speed={constrained ? 1.25 : 1}
           ending="logo"
-          style={{ height: 480 }}
+          style={{ height: constrained ? 320 : 480 }}
         />
       </div>
     </div>

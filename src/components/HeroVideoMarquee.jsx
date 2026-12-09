@@ -7,6 +7,12 @@ const FAST_HOLD_SPEED_PX = 340;
 const STEP_JUMP_PX = 360;
 const CARD_GAP_PX = 16;
 const INITIAL_EAGER_COUNT = 6;
+const INITIAL_EAGER_COUNT_MOBILE = 2;
+
+function getInitialEagerCount() {
+  if (typeof window === 'undefined') return INITIAL_EAGER_COUNT;
+  return window.innerWidth <= 768 ? INITIAL_EAGER_COUNT_MOBILE : INITIAL_EAGER_COUNT;
+}
 
 let vimeoApiPromise = null;
 
@@ -283,7 +289,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [manualPaused, setManualPaused] = useState(false);
   const [unmutedIndex, setUnmutedIndex] = useState(null);
-  const [mountLimit, setMountLimit] = useState(INITIAL_EAGER_COUNT);
+  const [mountLimit, setMountLimit] = useState(getInitialEagerCount);
 
   const stateRef = useRef({
     scrollX: 0,
@@ -315,7 +321,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       card.setAttribute('data-video-ready', 'true');
     }
     readyIndicesRef.current.add(index);
-    const threshold = Math.min(3, videos.length);
+    const threshold = Math.min(window.innerWidth <= 768 ? 1 : 3, videos.length);
     if (!reportedReadyRef.current && readyIndicesRef.current.size >= threshold) {
       reportedReadyRef.current = true;
       onInitialReady?.();
@@ -351,7 +357,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
     player.setMuted(true).catch(() => {});
     player.play().catch(() => {});
 
-    window.setTimeout(revealOnFrame, 2600);
+    window.setTimeout(revealOnFrame, window.innerWidth <= 768 ? 1400 : 2600);
   };
 
   const muteAllPreviews = () => {

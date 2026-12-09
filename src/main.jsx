@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { getCalApi } from '@calcom/embed-react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpRight01Icon, Moon01Icon, PlayIcon, Sun03Icon } from '@hugeicons/core-free-icons';
+import { ArrowUpRight01Icon, PlayIcon } from '@hugeicons/core-free-icons';
 import { FaqSection } from './components/FaqSection';
 import { FooterGlow } from './components/FooterGlow';
 import CardNav from './components/CardNav';
@@ -17,9 +17,7 @@ const makeIcon = icon => function SiteIcon({ size = 16, strokeWidth = 1.7, fill,
   return <HugeiconsIcon icon={icon} size={size} strokeWidth={strokeWidth} {...props} />;
 };
 const ArrowUpRight = makeIcon(ArrowUpRight01Icon);
-const Moon = makeIcon(Moon01Icon);
 const Play = makeIcon(PlayIcon);
-const Sun = makeIcon(Sun03Icon);
 const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
 const CAL_NAMESPACE = '15min';
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
@@ -245,7 +243,11 @@ function App() {
     <div className={siteClass} onClickCapture={playButtonSound}>
     <header className="nav nav-shell">
       <CardNav className="site-card-nav" logo={<img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} menuLabel={false} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '30px', '--cn-radius': '28px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
-      <button className="theme-toggle nav-theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
+      <button className="theme-toggle nav-theme-toggle" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}>{light ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      ) : (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      )}</button>
     </header>
 
     <main id="top">
