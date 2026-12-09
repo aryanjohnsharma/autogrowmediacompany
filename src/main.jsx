@@ -34,7 +34,7 @@ const workCategories = [
     priority: true,
     subsections: [
       {
-        title: 'Short-form & talking head',
+        title: 'Short-Form & Talking Head',
         items: [
           { id: 'v-sf-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
           { id: 'v-sf-2', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
@@ -43,14 +43,14 @@ const workCategories = [
         ],
       },
       {
-        title: 'VSLs & campaign cuts',
+        title: 'VSLs & Campaign Cuts',
         items: [
           { id: 'v-vsl-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
           { id: 'v-vsl-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
         ],
       },
       {
-        title: 'Podcast & YouTube edits',
+        title: 'Podcast & YouTube Edits',
         items: [
           { id: 'v-pod-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
           { id: 'v-pod-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
@@ -63,14 +63,14 @@ const workCategories = [
     label: 'Graphics',
     subsections: [
       {
-        title: 'Social carousels & thumbnails',
+        title: 'Social Carousels & Thumbnails',
         items: [
           { id: 'g-sc-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
           { id: 'g-sc-2', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
         ],
       },
       {
-        title: 'Brand & campaign visuals',
+        title: 'Brand & Campaign Visuals',
         items: [
           { id: 'g-bc-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
           { id: 'g-bc-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
@@ -83,14 +83,14 @@ const workCategories = [
     label: 'Pages',
     subsections: [
       {
-        title: 'Offer & launch pages',
+        title: 'Offer & Launch Pages',
         items: [
           { id: 'p-ol-1', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
           { id: 'p-ol-2', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add page link' },
         ],
       },
       {
-        title: 'Lead & booking funnels',
+        title: 'Lead & Booking Funnels',
         items: [
           { id: 'p-lb-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add page link' },
           { id: 'p-lb-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add page link' },
