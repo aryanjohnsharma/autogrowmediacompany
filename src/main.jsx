@@ -8,7 +8,6 @@ import { FooterGlow } from './components/FooterGlow';
 import CardNav from './components/CardNav';
 import { DitherButton } from './components/dither-button';
 import PixelCard from './components/PixelCard';
-import ProfileCard from './components/ProfileCard';
 import { HeroVideoMarquee } from './components/HeroVideoMarquee';
 import { PageLoader } from './components/PageLoader';
 import './styles.css';
@@ -228,7 +227,7 @@ function App() {
   const navigationItems = [
     { label: 'How we can help', description: 'Answers to common questions.', links: [{ label: 'Questions & answers', href: '#contact' }, { label: 'Book a discovery call', href: '#contact' }] },
     { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Client pages', href: '#work' }] },
-    { label: 'What we do', description: 'Strategy, editing, design, and management.', links: [{ label: 'Services', href: '#services' }, { label: 'The team', href: '#team' }] }
+    { label: 'What we do', description: 'Strategy, editing, design, and management.', links: [{ label: 'Services', href: '#services' }] }
   ];
 
   const siteClass = [
@@ -440,19 +439,6 @@ function App() {
           <span>Not sure where to start?</span>
           <p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p>
         </aside>
-      </section>
-
-      <section className="team section-pad" id="team">
-        <div className="team-intro reveal">
-          <h2>People you’ll work with</h2>
-        </div>
-        <div className="team-grid">
-          {['Person 1', 'Person 2', 'Person 3'].map((name, i) => (
-            <article className={`team-card reveal team-card-${i}`} key={name}>
-              <ProfileCard name={name} title="" theme={light ? 'light' : 'dark'} showUserInfo={false} avatarUrl="" holo={0} glare={0} enableTilt={false} tiltStrength={0} parallax={0} radius={2} intro={false} className="team-profile"/>
-            </article>
-          ))}
-        </div>
       </section>
 
     </main>

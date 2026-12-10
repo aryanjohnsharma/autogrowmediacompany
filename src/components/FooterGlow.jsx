@@ -15,7 +15,6 @@ const columns = [
     title: "Studio",
     links: [
       { label: "Our work", href: "#work" },
-      { label: "The team", href: "#team" },
       { label: "How we can help", href: "#contact" },
       { label: "Back to top", href: "#top" },
     ],
