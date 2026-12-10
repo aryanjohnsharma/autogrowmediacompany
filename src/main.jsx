@@ -76,26 +76,6 @@ const workCategories = [
     ],
   },
   {
-    id: 'Pages',
-    label: 'Pages',
-    subsections: [
-      {
-        title: 'Offer & Launch Pages',
-        items: [
-          { id: 'p-ol-1', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add page link' },
-          { id: 'p-ol-2', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add page link' },
-        ],
-      },
-      {
-        title: 'Lead & Booking Funnels',
-        items: [
-          { id: 'p-lb-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add page link' },
-          { id: 'p-lb-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add page link' },
-        ],
-      },
-    ],
-  },
-  {
     id: 'Web Design',
     label: 'Web Design',
     items: [
@@ -246,7 +226,7 @@ function App() {
   };
   const navigationItems = [
     { label: 'How we can help', description: 'Answers to common questions.', links: [{ label: 'Questions & answers', href: '#contact' }, { label: 'Book a discovery call', href: '#contact' }] },
-    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Our clientele', href: '#clientele' }] },
+    { label: 'Our work', description: 'Video, graphics, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Our clientele', href: '#clientele' }] },
     { label: 'What we do', description: 'Strategy, editing, design, and management.', links: [{ label: 'Services', href: '#services' }] }
   ];
 
