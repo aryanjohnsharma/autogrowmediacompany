@@ -391,7 +391,6 @@ function App() {
       <section className="services section-pad" id="services">
         <div className="vsl-heading reveal">
           <h2>What we do</h2>
-          <p>We bring strategy, creativity, and execution together to help founders, businesses, and brands build a stronger digital presence.</p>
         </div>
         <div className="service-list service-bento">
           {[
