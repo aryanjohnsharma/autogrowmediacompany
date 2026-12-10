@@ -99,7 +99,7 @@ export function FaqSection({
   email = "autogrowmediacompany@gmail.com",
   questions = defaultQuestions,
 }) {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
 
   return (
     <section className="dh-faq" id={sectionId}>
