@@ -126,18 +126,25 @@
 .dh-faq-help .dh-dbutton {
   position: relative;
   width: 100%;
-  height: 48px;
+  height: 52px;
   margin-top: 16px;
-  padding: 0 20px;
+  padding: 0 22px;
   justify-content: center;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   --dh-dbutton-from: 40%;
 }
 
+.light .dh-faq-help .dh-dbutton {
+  --dh-dbutton-colour: #ffffff;
+  --dh-on-accent: var(--acid);
+  --dh-dbutton-dots: color-mix(in oklab, var(--acid) 22%, #ffffff);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
 .dh-faq-help .dh-dbutton svg {
   position: absolute;
-  right: 18px;
+  right: 20px;
 }
 
 .dh-faq-help .dh-dbutton::after {
