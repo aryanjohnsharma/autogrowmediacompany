@@ -6,7 +6,7 @@ import { ArrowUpRight01Icon, PlayIcon } from '@hugeicons/core-free-icons';
 import { FaqSection } from './components/FaqSection';
 import { FooterGlow } from './components/FooterGlow';
 import CardNav from './components/CardNav';
-import { DitherButton } from './components/dither-button';
+import { RimButton } from './components/rim-button';
 import PixelCard from './components/PixelCard';
 import { HeroVideoMarquee } from './components/HeroVideoMarquee';
 import { PageLoader } from './components/PageLoader';
@@ -21,7 +21,7 @@ const CAL_BOOKING_LINK = 'autogrow-media-company-2qa4br/15min';
 const CAL_NAMESPACE = '15min';
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}';
 function CallCta({ label }) {
-  return <DitherButton aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{label}</DitherButton>;
+  return <RimButton withArrow aria-label={label} data-cal-namespace={CAL_NAMESPACE} data-cal-link={CAL_BOOKING_LINK} data-cal-config={CAL_CONFIG}>{label}</RimButton>;
 }
 
 const workCategories = [
@@ -241,7 +241,7 @@ function App() {
     const context = audioContext.current || (audioContext.current = new AudioContext());
     const play = () => {
       const now = context.currentTime;
-      const primary = button.matches('.button-lime, .card-nav__cta');
+      const primary = button.matches('.button-lime, .card-nav__cta, .dh-rim-button:not(.dh-rim-button--white)');
       const oscillator = context.createOscillator();
       const gain = context.createGain();
       oscillator.type = 'sine';
@@ -314,8 +314,8 @@ function App() {
               <CallCta label="Let’s Talk"/>
             </div>
             <div className="hero-actions-secondary">
-              <DitherButton quiet arrow={false} onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>How we can help</DitherButton>
-              <DitherButton quiet arrow={false} onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}>Our Work</DitherButton>
+              <RimButton white onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>How we can help</RimButton>
+              <RimButton white onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}>Our Work</RimButton>
             </div>
           </div>
         </div>
