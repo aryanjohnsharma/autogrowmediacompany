@@ -107,42 +107,62 @@ const workCategories = [
   },
 ];
 
-const clientPages = [
+const clientele = [
   {
-    id: 'client-1',
-    name: '[Client / Brand name]',
-    pageNote: 'Add client page link',
-    videos: [
-      { label: '[Video 01]', note: 'Link pending' },
-      { label: '[Video 02]', note: 'Link pending' },
-    ],
+    id: 'xaviertainment',
+    name: 'Xavier Smith',
+    background: 'Relationship Coach & Creator',
+    avatar: '/clientele/xaviertainment.jpg',
+    url: 'https://www.instagram.com/xaviertainment?knvt=MXRxcm1pNXEya2ZyMA==',
   },
   {
-    id: 'client-2',
-    name: '[Client / Brand name]',
-    pageNote: 'Add client page link',
-    videos: [
-      { label: '[Video 01]', note: 'Link pending' },
-      { label: '[Video 02]', note: 'Link pending' },
-    ],
+    id: 'hardikbhattt',
+    name: 'Harddik Hemansu Bhhatt',
+    background: 'Pro Footballer, East Bengal FC',
+    avatar: '/clientele/hardikbhattt.jpg',
+    url: 'https://www.instagram.com/hardikbhattt?avpt=MWh3MWl2b3I4dmo4dA==',
   },
   {
-    id: 'client-3',
-    name: '[Client / Brand name]',
-    pageNote: 'Add client page link',
-    videos: [
-      { label: '[Video 01]', note: 'Link pending' },
-      { label: '[Video 02]', note: 'Link pending' },
-    ],
+    id: 'thefutbolistfc',
+    name: 'The Futbolist FC',
+    background: 'Pro Football Team for Free Agents',
+    avatar: '/clientele/thefutbolistfc.jpg',
+    url: 'https://www.instagram.com/thefutbolistfc?dmpr=M3ppZGs5dzZucXVr',
   },
   {
-    id: 'client-4',
-    name: '[Client / Brand name]',
-    pageNote: 'Add client page link',
-    videos: [
-      { label: '[Video 01]', note: 'Link pending' },
-      { label: '[Video 02]', note: 'Link pending' },
-    ],
+    id: 'extrashotnyc',
+    name: 'EXTRASHOT NYC',
+    background: 'NYC Founder Media Series',
+    avatar: '/clientele/extrashotnyc.jpg',
+    url: 'https://www.instagram.com/extrashotnyc?dmpr=MWxjcHo5Ym1zenZ1eQ==',
+  },
+  {
+    id: 'brownboycode',
+    name: 'Kunal Dutt',
+    background: 'Football & Lifestyle Creator',
+    avatar: '/clientele/brownboycode.jpg',
+    url: 'https://www.instagram.com/brownboycode?jplx=MWd4a2d1ZjNjOW05ZA==',
+  },
+  {
+    id: 'qwskillzz',
+    name: 'Quinton Wilson',
+    background: 'D1 Footballer & Creator',
+    avatar: '/clientele/qwskillzz.jpg',
+    url: 'https://www.instagram.com/qwskillzz?dmpr=MTNnaHpnb2dsbG1oYg==',
+  },
+  {
+    id: 'karanmakkar33',
+    name: 'Karan Makkar',
+    background: 'Pro Footballer, Indian NT & East Bengal',
+    avatar: '/clientele/karanmakkar33.jpg',
+    url: 'https://www.instagram.com/karanmakkar33?dmpr=MXYxN3Nid3RxMzh0Mg==',
+  },
+  {
+    id: 'david_karunarathne',
+    name: 'David Karunarathne',
+    background: 'U23 Pro Footballer & Fitness Coach',
+    avatar: '/clientele/david_karunarathne.jpg',
+    url: 'https://www.instagram.com/david_karunarathne?fqnt=a3E1eHllNzBiODlj',
   },
 ];
 
@@ -226,7 +246,7 @@ function App() {
   };
   const navigationItems = [
     { label: 'How we can help', description: 'Answers to common questions.', links: [{ label: 'Questions & answers', href: '#contact' }, { label: 'Book a discovery call', href: '#contact' }] },
-    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Client pages', href: '#work' }] },
+    { label: 'Our work', description: 'Video, graphics, pages, and web design.', links: [{ label: 'Video & portfolio', href: '#work' }, { label: 'Our clientele', href: '#clientele' }] },
     { label: 'What we do', description: 'Strategy, editing, design, and management.', links: [{ label: 'Services', href: '#services' }] }
   ];
 
@@ -337,26 +357,32 @@ function App() {
           ))}
         </div>
 
-        <div className="work-clients">
+        <div className="work-clients" id="clientele">
           <div className="work-clients-head">
-            <h3>Client pages &amp; linked videos</h3>
+            <h3>Our Clientele</h3>
           </div>
-          <div className="work-clients-grid">
-            {clientPages.map(client => (
-              <article className="work-client-card" key={client.id}>
-                <div className="work-client-top">
+          <div className="work-clientele-grid">
+            {clientele.map(client => (
+              <a
+                className="work-clientele-card"
+                key={client.id}
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${client.name} — ${client.background} on Instagram`}
+              >
+                <img
+                  className="work-clientele-avatar"
+                  src={client.avatar}
+                  alt={client.name}
+                  loading="lazy"
+                />
+                <div className="work-clientele-meta">
                   <h4>{client.name}</h4>
-                  <span className="work-client-link">{client.pageNote}</span>
+                  <p>{client.background}</p>
                 </div>
-                <ul className="work-client-videos">
-                  {client.videos.map((vid, idx) => (
-                    <li key={idx}>
-                      <span>{vid.label}</span>
-                      <small>{vid.note}</small>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <ArrowUpRight className="work-clientele-arrow" size={16} aria-hidden="true" />
+              </a>
             ))}
           </div>
         </div>

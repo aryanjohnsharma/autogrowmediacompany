@@ -618,3 +618,16 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .light :is(.work-section,.services,.team) :is(.section-intro,.vsl-heading>p:last-child,.work-subsection-title,.work-clients-head p,.team-intro>p:last-child,.team-foot,.work-caption){color:var(--hero-body-light);text-shadow:0 1px 2px var(--hero-shadow-light-body)}
 .work-section.section-pad{padding-top:clamp(44px,5vw,68px)}
 .hero::before{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+.work-clientele-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.work-clientele-card{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
+.work-clientele-card:hover{border-color:var(--acid);transform:translateY(-2px)}
+.work-clientele-card:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+.work-clientele-avatar{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--panel2)}
+.work-clientele-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.work-clientele-meta h4{margin:0;font-family:'Geist',sans-serif;font-size:15px;font-weight:600;line-height:1.25;letter-spacing:-.015em;color:var(--ink);overflow-wrap:break-word}
+.work-clientele-meta p{margin:0;font-family:'DM Sans','Geist',sans-serif;font-size:13px;line-height:1.35;color:var(--muted)}
+.work-clientele-arrow{flex:none;color:var(--faint);transition:color .18s ease,transform .18s ease}
+.work-clientele-card:hover .work-clientele-arrow{color:var(--acid);transform:translate(2px,-2px)}
+@media(max-width:1120px){.work-clientele-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.work-clientele-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.work-clientele-card,.work-clientele-arrow{transition:none}}
