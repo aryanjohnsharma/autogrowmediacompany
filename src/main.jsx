@@ -478,6 +478,9 @@ function App() {
         <aside className="service-note-bottom reveal">
           <span>Not sure where to start?</span>
           <p>You don’t have to choose every service. Tell us what’s getting in the way, and we’ll shape the right mix of support together.</p>
+          <div className="service-note-cta">
+            <CallCta label="Let’s Talk"/>
+          </div>
         </aside>
       </section>
 

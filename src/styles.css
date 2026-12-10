@@ -603,6 +603,8 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .light .services .service-note-bottom{background:linear-gradient(135deg,rgba(115,189,25,.11),rgba(182,242,74,.05)),rgba(248,250,245,.92)}
 .services .service-note-bottom>span{font-family:'Geist',sans-serif;color:var(--ink);font-size:16px;font-weight:500;line-height:1.35;letter-spacing:-.02em}
 .services .service-note-bottom>p{max-width:none;margin:0;font-family:'DM Sans','Geist',sans-serif;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:14px;line-height:1.55}
+.service-note-cta{--dh-accent:#245b16;--dh-on-accent:#f6faf2;margin-top:10px}
+.service-note-cta .dh-rim-button{min-width:210px;height:46px;padding:0 22px;justify-content:center;font-size:14px;font-weight:600}
 .site-card-nav .card-nav__logo{transform:translateX(20px)}
 .site-card-nav .card-nav__menu[data-icon-only]{padding-inline:0;border-radius:50%}
 .site-card-nav[data-open] .card-nav__panel{left:-10px;right:-54px}
