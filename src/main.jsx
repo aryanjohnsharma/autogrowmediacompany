@@ -365,7 +365,6 @@ function App() {
             <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
               <div className={`work-visual ${item.color}`}>
                 <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
-                <span className="work-placeholder">{item.note}<br/><b>Link pending</b></span>
               </div>
               <div className="work-info"><div><h5>{item.title}</h5></div><ArrowUpRight size={16}/></div>
             </article>
