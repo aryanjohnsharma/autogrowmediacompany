@@ -31,26 +31,39 @@ const workCategories = [
     priority: true,
     subsections: [
       {
-        title: 'Short-Form & Talking Head',
+        title: 'Talking Head',
         items: [
-          { id: 'v-sf-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
-          { id: 'v-sf-2', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
-          { id: 'v-sf-3', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
-          { id: 'v-sf-4', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
+          { id: 'v-th-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
+          { id: 'v-th-2', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
+          { id: 'v-th-3', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
+          { id: 'v-th-4', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
         ],
       },
       {
-        title: 'VSLs & Campaign Cuts',
+        title: 'Cinematic & Creative',
         items: [
-          { id: 'v-vsl-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
-          { id: 'v-vsl-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
+          { id: 'v-cc-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
+          { id: 'v-cc-2', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
+          { id: 'v-cc-3', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
+          { id: 'v-cc-4', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
         ],
       },
       {
-        title: 'Podcast & YouTube Edits',
+        title: 'VSL & Commercial',
         items: [
-          { id: 'v-pod-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
-          { id: 'v-pod-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
+          { id: 'v-vc-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
+          { id: 'v-vc-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
+          { id: 'v-vc-3', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
+          { id: 'v-vc-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
+        ],
+      },
+      {
+        title: 'Story Based Edits',
+        items: [
+          { id: 'v-sb-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
+          { id: 'v-sb-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
+          { id: 'v-sb-3', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
+          { id: 'v-sb-4', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
         ],
       },
     ],
@@ -60,17 +73,39 @@ const workCategories = [
     label: 'Graphics',
     subsections: [
       {
-        title: 'Social Carousels & Thumbnails',
+        title: 'Commercial',
         items: [
-          { id: 'g-sc-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
-          { id: 'g-sc-2', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
+          { id: 'g-cm-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
+          { id: 'g-cm-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
+          { id: 'g-cm-3', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
+          { id: 'g-cm-4', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
         ],
       },
       {
-        title: 'Brand & Campaign Visuals',
+        title: 'Creative',
         items: [
-          { id: 'g-bc-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
-          { id: 'g-bc-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
+          { id: 'g-cr-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
+          { id: 'g-cr-2', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add graphic link' },
+          { id: 'g-cr-3', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add graphic link' },
+          { id: 'g-cr-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
+        ],
+      },
+      {
+        title: 'Thumbnails',
+        items: [
+          { id: 'g-tn-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
+          { id: 'g-tn-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add graphic link' },
+          { id: 'g-tn-3', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add graphic link' },
+          { id: 'g-tn-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
+        ],
+      },
+      {
+        title: 'Reel Covers',
+        items: [
+          { id: 'g-rc-1', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add graphic link' },
+          { id: 'g-rc-2', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
+          { id: 'g-rc-3', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
+          { id: 'g-rc-4', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add graphic link' },
         ],
       },
     ],
