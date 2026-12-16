@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { getCalApi } from '@calcom/embed-react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUpRight01Icon, PlayIcon } from '@hugeicons/core-free-icons';
+import { ClientShowcasePage } from './components/ClientShowcasePage';
 import { FaqSection } from './components/FaqSection';
 import { FooterGlow } from './components/FooterGlow';
 import CardNav from './components/CardNav';
@@ -136,6 +137,18 @@ const clientele = [
     background: 'Pro Footballer, East Bengal FC',
     avatar: '/clientele/hardikbhattt.jpg',
     url: 'https://www.instagram.com/hardikbhattt?avpt=MWh3MWl2b3I4dmo4dA==',
+    videos: [
+      { id: 'UsSkVpGQU3Y', si: 'ilTJ1ee7syaFpv9d', title: 'Hardik Bhatt 1' },
+      { id: 'uaKIp3Sjh1I', si: 'x3C5LQTjDD0NNnQA', title: 'Hardik Bhatt 2' },
+      { id: 'nIgBR6ZmDZw', si: 'SU3w5Vr-jztIrUwz', title: 'Hardik Bhatt 3' },
+      { id: '_c4ByjLoYe4', si: 'GsgsALaBM3XSFJcN', title: 'Hardik Bhatt 4' },
+      { id: 'wZ80EzrSIhc', si: 'XKtmmC9OlFhQPpGW', title: 'Hardik Bhatt 5' },
+      { id: 'HasfQzpSJ6A', si: 'pt5-jcSY5UCFa5C0', title: 'Hardik Bhatt 6' },
+      { id: 'wqp71k6uRoc', si: 'bweyK1VflWmdDulo', title: 'Hardik Bhatt 7' },
+      { id: 'o2eP2ZHzbgQ', si: 'Q3L9DzoFHjsEn69a', title: 'Hardik Bhatt 8' },
+      { id: 'YK4c-rOpfZk', si: 'klpMZO36XVhrUKfo', title: 'Hardik Bhatt 9' },
+      { id: '_4oHEBG9_9Q', si: 'lxBB_8SCbYAOjwmE', title: 'Hardik Bhatt 10' },
+    ],
   },
   {
     id: 'thefutbolistfc',
@@ -143,6 +156,14 @@ const clientele = [
     background: 'Pro Football Team for Free Agents',
     avatar: '/clientele/thefutbolistfc.jpg',
     url: 'https://www.instagram.com/thefutbolistfc?dmpr=M3ppZGs5dzZucXVr',
+    videos: [
+      { id: 'zp7oC4YIsdA', si: '1EVFVo98Rh4EturB', title: 'TheFutbolist 1' },
+      { id: 'Lf4V36j0Npc', si: 'esjSM7518RyFhFmr', title: 'TheFutbolist 2' },
+      { id: '2XsObHTThZ8', si: 'BsurIqHbkq-ofcTn', title: 'TheFutbolist 3' },
+      { id: 'P3w79cUpQP0', si: 'EiC9b6Ck3jc8Xtao', title: 'TheFutbolist 4' },
+      { id: 'XCb9oAQ93xM', si: '2YUY7eLQ56dI-nGI', title: 'TheFutbolist 5' },
+      { id: '6VPKRpX2LDc', si: 'cdPtbgZxnT8YqPZi', title: 'TheFutbolist 6' },
+    ],
   },
   {
     id: 'extrashotnyc',
@@ -150,6 +171,16 @@ const clientele = [
     background: 'NYC Founder Media Series',
     avatar: '/clientele/extrashotnyc.jpg',
     url: 'https://www.instagram.com/extrashotnyc?dmpr=MWxjcHo5Ym1zenZ1eQ==',
+    videos: [
+      { id: 'SS_YSWoF_Tk', si: '80qUSwMYzYgK76ou', title: 'ExtraShot 1' },
+      { id: 'ALW8GWGObnY', si: 'dMK04jltkfFzBRif', title: 'ExtraShot 2' },
+      { id: '12Ci9PLKNxI', si: 'xOV_eaTFD0aU_HA8', title: 'ExtraShot 3' },
+      { id: 'o6KY1mqkZA8', si: 'Sfyz7MW2amEXTHHt', title: 'ExtraShot 4' },
+      { id: 'LrDubSFcWcg', si: 'lrN3UF1A80B8hl5V', title: 'ExtraShot 5' },
+      { id: 'HDo6fDshSUQ', si: 'FcNUdtLijGrdHw8i', title: 'ExtraShot 6' },
+      { id: 'GPzjfi5jH04', si: '3H2Wbquzx6Dy3V4c', title: 'ExtraShot 7' },
+      { id: 'd2RiHQzjVzQ', si: 'z1SLRBgxPkLIUb53', title: 'ExtraShot 8' },
+    ],
   },
   {
     id: 'brownboycode',
@@ -206,6 +237,10 @@ const heroSublines = [
 function App() {
   const [light, setLight] = useState(true);
   const [heroSubIdx, setHeroSubIdx] = useState(0);
+  const [activeClientId, setActiveClientId] = useState(() => {
+    const m = window.location.hash.match(/^#client\/([^/?#]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  });
   const [filter, setFilter] = useState('Video');
   const [subFilter, setSubFilter] = useState(0);
   const [videosReady, setVideosReady] = useState(false);
@@ -226,6 +261,26 @@ function App() {
       setHeroSubIdx(prev => (prev + 1) % heroSublines.length);
     }, 2500);
     return () => window.clearInterval(id);
+  }, []);
+  useEffect(() => {
+    const syncHash = () => {
+      const m = window.location.hash.match(/^#client\/([^/?#]+)/);
+      setActiveClientId(m ? decodeURIComponent(m[1]) : null);
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+  const activeClient = clientele.find(c => c.id === activeClientId && c.videos?.length) || null;
+  const openClientPage = useCallback((clientId) => {
+    window.location.hash = `#client/${clientId}`;
+    setActiveClientId(clientId);
+  }, []);
+  const closeClientPage = useCallback(() => {
+    window.location.hash = '#clientele';
+    setActiveClientId(null);
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => document.getElementById('clientele')?.scrollIntoView({ behavior: 'smooth' }), 40);
+    });
   }, []);
   const activeCategory = workCategories.find(cat => cat.id === filter) || workCategories[0];
   const visibleItems = activeCategory.subsections?.length
@@ -273,7 +328,7 @@ function App() {
   ].filter(Boolean).join(' ');
 
   return <>
-    <PageLoader contentReady={videosReady} onRevealStart={handleRevealStart} onRevealComplete={handleRevealComplete} />
+    <PageLoader contentReady={videosReady || Boolean(activeClient)} onRevealStart={handleRevealStart} onRevealComplete={handleRevealComplete} />
     <div className={siteClass} onClickCapture={playButtonSound}>
     <header className="nav nav-shell">
       <CardNav className="site-card-nav" logo={<img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} menuLabel={false} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '30px', '--cn-radius': '28px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
@@ -284,6 +339,9 @@ function App() {
       )}</button>
     </header>
 
+    {activeClient ? (
+      <ClientShowcasePage client={activeClient} allClients={clientele} onBack={closeClientPage} onSelectClient={openClientPage} />
+    ) : (
     <main id="top">
       <section className="hero">
         <div className="hero-bg-video" aria-hidden="true">
@@ -376,28 +434,37 @@ function App() {
             <h3>Our Clientele</h3>
           </div>
           <div className="work-clientele-grid">
-            {clientele.map(client => (
-              <a
-                className="work-clientele-card"
-                key={client.id}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${client.name} — ${client.background} on Instagram`}
-              >
-                <img
-                  className="work-clientele-avatar"
-                  src={client.avatar}
-                  alt={client.name}
-                  loading="lazy"
-                />
-                <div className="work-clientele-meta">
-                  <h4>{client.name}</h4>
-                  <p>{client.background}</p>
-                </div>
-                <ArrowUpRight className="work-clientele-arrow" size={16} aria-hidden="true" />
-              </a>
-            ))}
+            {clientele.map(client => {
+              const hasVideos = Array.isArray(client.videos) && client.videos.length > 0;
+              return (
+                <a
+                  className="work-clientele-card"
+                  key={client.id}
+                  href={hasVideos ? `#client/${client.id}` : client.url}
+                  target={hasVideos ? undefined : '_blank'}
+                  rel={hasVideos ? undefined : 'noopener noreferrer'}
+                  aria-label={hasVideos ? `View ${client.name} videos (${client.videos.length})` : `${client.name} — ${client.background} on Instagram`}
+                  onClick={hasVideos ? (e) => { e.preventDefault(); openClientPage(client.id); } : undefined}
+                >
+                  <img
+                    className="work-clientele-avatar"
+                    src={client.avatar}
+                    alt={client.name}
+                    loading="lazy"
+                  />
+                  <div className="work-clientele-meta">
+                    <h4>{client.name}</h4>
+                    <p>{client.background}</p>
+                    {hasVideos && (
+                      <span className="work-clientele-count">
+                        {client.videos.length} {client.videos.length === 1 ? 'video' : 'videos'}
+                      </span>
+                    )}
+                  </div>
+                  <ArrowUpRight className="work-clientele-arrow" size={16} aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -484,6 +551,7 @@ function App() {
       </section>
 
     </main>
+    )}
     <FooterGlow cta={<CallCta label="Book a Discovery Call" />} />
   </div>
   </>
