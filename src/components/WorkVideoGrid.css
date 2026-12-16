@@ -20,6 +20,11 @@
   justify-content: center;
 }
 
+.work-video-row--portrait[data-count="6"] {
+  grid-template-columns: repeat(3, minmax(0, 320px));
+  justify-content: center;
+}
+
 .work-video-row--landscape {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -160,11 +165,9 @@
     gap: 16px;
   }
 
-  .work-video-row--portrait {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .work-video-row--portrait[data-count="2"] {
+  .work-video-row--portrait,
+  .work-video-row--portrait[data-count="2"],
+  .work-video-row--portrait[data-count="6"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
