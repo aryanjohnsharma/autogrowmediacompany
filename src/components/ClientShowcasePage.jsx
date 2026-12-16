@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { InstagramIcon } from '@hugeicons/core-free-icons';
 import { RimButton } from './rim-button';
 import './ClientShowcasePage.css';
 
@@ -98,6 +100,7 @@ export function ClientShowcasePage({ client, allClients, onBack, onSelectClient 
               withArrow
               onClick={() => window.open(client.url, '_blank', 'noopener,noreferrer')}
             >
+              <HugeiconsIcon icon={InstagramIcon} size={16} strokeWidth={1.8} aria-hidden="true" />
               Instagram
             </RimButton>
           </div>
