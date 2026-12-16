@@ -415,7 +415,6 @@ function App() {
               <div className={`work-visual ${item.color}`}>
                 <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
               </div>
-              <div className="work-info"><div><h5>{item.title}</h5></div><ArrowUpRight size={16}/></div>
             </article>
           ))}
         </div>
