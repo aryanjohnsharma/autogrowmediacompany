@@ -145,6 +145,11 @@ export function WorkVideoGrid({ items, preloadUrls = [] }) {
                       <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
                     </svg>
                   </span>
+                  {item.vibe && (
+                    <span className="work-video-vibe">
+                      <span>{item.vibe}</span>
+                    </span>
+                  )}
                 </button>
               </div>
             </article>

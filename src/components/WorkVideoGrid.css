@@ -114,6 +114,39 @@
   transform: translate(-50%, -50%) scale(1.08);
 }
 
+.work-video-vibe {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: center;
+  padding: 40px 12px 13px;
+  background: linear-gradient(
+    to top,
+    rgba(8, 10, 7, 0.88) 0%,
+    rgba(8, 10, 7, 0.44) 55%,
+    rgba(8, 10, 7, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.work-video-vibe span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 242, 74, 0.28);
+  background: rgba(14, 17, 12, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f4f7f1;
+  white-space: nowrap;
+}
+
 /* Cinema modal */
 .work-video-modal {
   position: fixed;
