@@ -570,22 +570,39 @@ function App() {
                   aria-label={hasVideos ? `View ${client.name} videos (${client.videos.length})` : `${client.name} — ${client.background} on Instagram`}
                   onClick={hasVideos ? (e) => { e.preventDefault(); openClientPage(client.id); } : undefined}
                 >
-                  <img
-                    className="work-clientele-avatar"
-                    src={client.avatar}
-                    alt={client.name}
-                    loading="lazy"
-                  />
-                  <div className="work-clientele-meta">
-                    <h4>{client.name}</h4>
-                    <p>{client.background}</p>
-                    {hasVideos && (
-                      <span className="work-clientele-count">
-                        {client.videos.length} {client.videos.length === 1 ? 'video' : 'videos'}
-                      </span>
+                  <div className="work-clientele-top">
+                    <img
+                      className="work-clientele-avatar"
+                      src={client.avatar}
+                      alt={client.name}
+                      loading="lazy"
+                    />
+                    <div className="work-clientele-meta">
+                      <h4>{client.name}</h4>
+                      <p>{client.background}</p>
+                    </div>
+                  </div>
+                  <div className="work-clientele-foot">
+                    {hasVideos ? (
+                      <>
+                        <span className="work-clientele-pill">
+                          {client.videos.length} {client.videos.length === 1 ? 'video' : 'videos'}
+                        </span>
+                        <span className="work-clientele-cta">
+                          <span>View profile</span>
+                          <ArrowUpRight className="work-clientele-arrow" size={14} aria-hidden="true" />
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="work-clientele-pill is-subtle">Instagram</span>
+                        <span className="work-clientele-cta">
+                          <span>Client profile</span>
+                          <ArrowUpRight className="work-clientele-arrow" size={14} aria-hidden="true" />
+                        </span>
+                      </>
                     )}
                   </div>
-                  <ArrowUpRight className="work-clientele-arrow" size={16} aria-hidden="true" />
                 </a>
               );
             })}
