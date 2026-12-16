@@ -41,12 +41,12 @@ function VideoCard({ video, index }) {
                 <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
               </svg>
             </span>
+            <span className="client-video-overlay">
+              <span className="client-video-num">{num}</span>
+              <span className="client-video-title">{video.title}</span>
+            </span>
           </button>
         )}
-      </div>
-      <div className="client-video-meta">
-        <span className="client-video-num">{num}</span>
-        <h3>{video.title}</h3>
       </div>
     </article>
   );
