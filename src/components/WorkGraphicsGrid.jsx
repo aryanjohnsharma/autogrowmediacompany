@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import './WorkGraphicsGrid.css';
+
+function GraphicLightbox({ items, activeIndex, onClose, onNavigate }) {
+  const closeRef = useRef(null);
+  const item = items[activeIndex];
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onNavigate((activeIndex + 1) % items.length);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onNavigate((activeIndex - 1 + items.length) % items.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeIndex, items.length, onClose, onNavigate]);
+
+  if (!item) return null;
+
+  return createPortal(
+    <div
+      className="work-graphic-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.alt}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        className="work-graphic-modal__close"
+        aria-label="Close graphic preview"
+        onClick={onClose}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      <div className="work-graphic-modal__stage">
+        <button
+          type="button"
+          className="work-graphic-modal__nav is-prev"
+          aria-label="Previous graphic"
+          onClick={() => onNavigate((activeIndex - 1 + items.length) % items.length)}
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10.5 3.5L6 8l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        <img
+          className="work-graphic-modal__img"
+          src={encodeURI(item.src)}
+          alt={item.alt}
+        />
+
+        <button
+          type="button"
+          className="work-graphic-modal__nav is-next"
+          aria-label="Next graphic"
+          onClick={() => onNavigate((activeIndex + 1) % items.length)}
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.5 3.5L10 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+export function WorkGraphicsGrid({ items }) {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  return (
+    <>
+      <div className="work-graphics-grid">
+        {items.map((item, index) => (
+          <article className="work-graphic-card" key={item.id}>
+            <button
+              type="button"
+              className="work-graphic-trigger"
+              aria-label={`View ${item.alt}`}
+              onClick={() => setActiveIndex(index)}
+            >
+              <img
+                className="work-graphic-img"
+                src={encodeURI(item.src)}
+                alt={item.alt}
+                loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </button>
+          </article>
+        ))}
+      </div>
+
+      {activeIndex !== null && (
+        <GraphicLightbox
+          items={items}
+          activeIndex={activeIndex}
+          onClose={() => setActiveIndex(null)}
+          onNavigate={setActiveIndex}
+        />
+      )}
+    </>
+  );
+}

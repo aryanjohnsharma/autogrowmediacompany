@@ -11,6 +11,7 @@ import { RimButton } from './components/rim-button';
 import PixelCard from './components/PixelCard';
 import { HeroVideoMarquee } from './components/HeroVideoMarquee';
 import { WorkVideoGrid } from './components/WorkVideoGrid';
+import { WorkGraphicsGrid } from './components/WorkGraphicsGrid';
 import { PageLoader } from './components/PageLoader';
 import './styles.css';
 
@@ -188,43 +189,15 @@ const workCategories = [
   {
     id: 'Graphics',
     label: 'Graphics',
-    subsections: [
-      {
-        title: 'Commercial',
-        items: [
-          { id: 'g-cm-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
-          { id: 'g-cm-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
-          { id: 'g-cm-3', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
-          { id: 'g-cm-4', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
-        ],
-      },
-      {
-        title: 'Creative',
-        items: [
-          { id: 'g-cr-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
-          { id: 'g-cr-2', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add graphic link' },
-          { id: 'g-cr-3', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add graphic link' },
-          { id: 'g-cr-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
-        ],
-      },
-      {
-        title: 'Thumbnails',
-        items: [
-          { id: 'g-tn-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add graphic link' },
-          { id: 'g-tn-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add graphic link' },
-          { id: 'g-tn-3', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add graphic link' },
-          { id: 'g-tn-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add graphic link' },
-        ],
-      },
-      {
-        title: 'Reel Covers',
-        items: [
-          { id: 'g-rc-1', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add graphic link' },
-          { id: 'g-rc-2', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add graphic link' },
-          { id: 'g-rc-3', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add graphic link' },
-          { id: 'g-rc-4', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add graphic link' },
-        ],
-      },
+    items: [
+      { id: 'g-1', src: '/graphics examples/Graphics_PRTFLO (1).png', alt: 'AutoGrow Graphic Design 01' },
+      { id: 'g-2', src: '/graphics examples/Graphics_PRTFLO (2).png', alt: 'AutoGrow Graphic Design 02' },
+      { id: 'g-3', src: '/graphics examples/Graphics_PRTFLO (3).png', alt: 'AutoGrow Graphic Design 03' },
+      { id: 'g-4', src: '/graphics examples/Graphics_PRTFLO (4).png', alt: 'AutoGrow Graphic Design 04' },
+      { id: 'g-5', src: '/graphics examples/Graphics_PRTFLO (5).png', alt: 'AutoGrow Graphic Design 05' },
+      { id: 'g-6', src: '/graphics examples/Graphics_PRTFLO (6).png', alt: 'AutoGrow Graphic Design 06' },
+      { id: 'g-7', src: '/graphics examples/Graphics_PRTFLO (7).png', alt: 'AutoGrow Graphic Design 07' },
+      { id: 'g-8', src: '/graphics examples/Graphics_PRTFLO (8).png', alt: 'AutoGrow Graphic Design 08' },
     ],
   },
   {
@@ -534,6 +507,8 @@ function App() {
             items={visibleItems}
             preloadUrls={allVideoThumbUrls}
           />
+        ) : filter === 'Graphics' ? (
+          <WorkGraphicsGrid items={visibleItems} />
         ) : (
           <div className="work-grid">
             {visibleItems.map((item, i) => (
