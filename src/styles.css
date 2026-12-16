@@ -514,9 +514,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 /* Green texture everywhere below the Hero section */
 .site{--body-texture-wash:rgba(17,18,15,.68)}
 .site.light{--body-texture-wash:rgba(240,240,233,.14)}
-main#top{background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
-.hero{background-color:transparent}
-.hero::before{background-image:linear-gradient(to bottom,var(--hero-texture-wash) 0%,var(--hero-texture-wash) 78%,transparent 100%),url('/hero-texture.png')}
+main#top{background-color:var(--bg)}
+.textured-sections{position:relative;background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
+.hero{background-color:var(--bg)}
+.hero::before{display:none}
+.light .hero-intro h1{color:var(--ink);text-shadow:none}
+.light .hero-rotating-sub-line{color:var(--muted);text-shadow:none}
 
 /* Centered, high-visibility Our Work sorting pills */
 .work-head-centered{justify-content:center;text-align:center;margin-bottom:24px}
@@ -615,7 +618,7 @@ h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .hero-rotating-sub-line{grid-area:1 / 1;margin:0;font-family:'Montserrat','Geist',sans-serif;font-weight:300;font-size:clamp(14px,1.25vw,18px);line-height:1.45;letter-spacing:.005em;color:color-mix(in srgb,var(--ink) 88%,transparent);opacity:0;filter:blur(8px);transform:translateY(6px) scale(.99);pointer-events:none;transition:opacity .45s cubic-bezier(.22,1,.36,1),filter .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
 @media(min-width:760px){.hero-rotating-sub-line{white-space:nowrap}}
 .hero-rotating-sub-line.is-active{opacity:1;filter:blur(0px);transform:translateY(0) scale(1);pointer-events:auto;transition:opacity .65s cubic-bezier(.22,1,.36,1) .14s,filter .65s cubic-bezier(.22,1,.36,1) .14s,transform .65s cubic-bezier(.22,1,.36,1) .14s}
-.light .hero-rotating-sub-line{color:var(--hero-em-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}
+.light .hero-rotating-sub-line{color:var(--muted);text-shadow:none}
 @media(max-width:759px){.hero-rotating-sub{max-width:34ch;margin:12px auto 20px}.hero-rotating-sub-line{font-size:clamp(14px,3.6vw,16px);text-wrap:balance}}
 @media(prefers-reduced-motion:reduce){.hero-rotating-sub-line{transition:none;transform:none;filter:none}}
 .light :is(.work-section,.services,.team) :is(.section-head h2,.vsl-heading h2,.work-category-head h3,.work-clients-head h3,.team-intro h2,.work-info h5){color:var(--hero-ink-light);text-shadow:0 1px 2px var(--hero-shadow-light-sm),0 2px 7px var(--hero-shadow-light-lg)}

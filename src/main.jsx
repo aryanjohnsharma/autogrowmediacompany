@@ -344,16 +344,6 @@ function App() {
     ) : (
     <main id="top">
       <section className="hero">
-        <div className="hero-bg-video" aria-hidden="true">
-          <iframe
-            src="https://player.vimeo.com/video/1251955809?background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1&title=0&byline=0&portrait=0&quality=540p&dnt=1&app_id=58479"
-            title="Hero background showreel"
-            tabIndex={-1}
-            loading="eager"
-            allow="autoplay; fullscreen; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </div>
         <div className="hero-intro">
           <h1 className="reveal delay-1">Your Content Partner</h1>
           <div className="hero-rotating-sub reveal delay-2" aria-live="polite">
@@ -384,6 +374,7 @@ function App() {
         </div>
       </section>
 
+      <div className="textured-sections">
       <FaqSection />
 
       <section className="work-section section-pad" id="work">
@@ -550,6 +541,7 @@ function App() {
         </aside>
       </section>
 
+      </div>
     </main>
     )}
     <FooterGlow cta={<CallCta label="Book a Discovery Call" />} />
