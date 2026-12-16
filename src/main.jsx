@@ -236,6 +236,13 @@ const workCategories = [
         src: '/web-design/reyouth.jpg',
       },
       {
+        id: 'w-krrishsharma',
+        title: 'Krrish Sharma',
+        domain: 'krrishsharma.vercel.app',
+        url: 'https://krrishsharma.vercel.app/',
+        src: '/web-design/krrishsharma.jpg',
+      },
+      {
         id: 'w-nda',
         title: 'Many more (NDA)',
         subtitle: 'Private client builds & custom web experiences',

@@ -1,27 +1,13 @@
 import './WorkWebGrid.css';
 
 export function WorkWebGrid({ items }) {
-  return (
-    <div className="work-web-grid">
-      {items.map((item) => {
-        if (item.nda) {
-          return (
-            <article className="work-web-card work-web-card--nda" key={item.id}>
-              <div className="work-web-nda-inner">
-                <span className="work-web-nda-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <rect x="4" y="11" width="16" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
-                    <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h4>{item.title}</h4>
-                <p>{item.subtitle}</p>
-              </div>
-            </article>
-          );
-        }
+  const sites = items.filter((item) => !item.nda);
+  const ndaItem = items.find((item) => item.nda);
 
-        return (
+  return (
+    <div className="work-web-shell">
+      <div className="work-web-grid">
+        {sites.map((item) => (
           <a
             key={item.id}
             className="work-web-card work-web-card--link"
@@ -50,8 +36,25 @@ export function WorkWebGrid({ items }) {
               </span>
             </span>
           </a>
-        );
-      })}
+        ))}
+      </div>
+
+      {ndaItem && (
+        <div className="work-web-nda-wrap">
+          <div className="work-web-nda-badge">
+            <span className="work-web-nda-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="11" width="16" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="work-web-nda-title">{ndaItem.title}</span>
+            {ndaItem.subtitle && (
+              <span className="work-web-nda-sub">{ndaItem.subtitle}</span>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
