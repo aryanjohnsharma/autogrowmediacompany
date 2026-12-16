@@ -315,34 +315,6 @@ const clientele = [
       { id: 'd2RiHQzjVzQ', si: 'z1SLRBgxPkLIUb53', title: 'The Extra Shot' },
     ],
   },
-  {
-    id: 'brownboycode',
-    name: 'Kunal Dutt',
-    background: 'Football & Lifestyle Creator',
-    avatar: '/clientele/brownboycode.jpg',
-    url: 'https://www.instagram.com/brownboycode?jplx=MWd4a2d1ZjNjOW05ZA==',
-  },
-  {
-    id: 'qwskillzz',
-    name: 'Quinton Wilson',
-    background: 'D1 Footballer & Creator',
-    avatar: '/clientele/qwskillzz.jpg',
-    url: 'https://www.instagram.com/qwskillzz?dmpr=MTNnaHpnb2dsbG1oYg==',
-  },
-  {
-    id: 'karanmakkar33',
-    name: 'Karan Makkar',
-    background: 'Pro Footballer, Indian NT & East Bengal',
-    avatar: '/clientele/karanmakkar33.jpg',
-    url: 'https://www.instagram.com/karanmakkar33?dmpr=MXYxN3Nid3RxMzh0Mg==',
-  },
-  {
-    id: 'david_karunarathne',
-    name: 'David Karunarathne',
-    background: 'U23 Pro Footballer & Fitness Coach',
-    avatar: '/clientele/david_karunarathne.jpg',
-    url: 'https://www.instagram.com/david_karunarathne?fqnt=a3E1eHllNzBiODlj',
-  },
 ];
 
 const heroVideos = [
