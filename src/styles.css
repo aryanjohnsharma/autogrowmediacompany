@@ -266,7 +266,7 @@ button:disabled{cursor:default}
 .footer-mountain-copyright{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:14px;max-width:none;margin:0;padding:0;border:0;text-align:center;color:rgba(255,255,255,.94);font:11px/1.2 var(--mono);text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.65);pointer-events:none}
 
 /* Floating, unified navigation rail */
-.nav-shell{position:sticky;top:14px;width:min(calc(100% - 32px),1360px);height:62px;margin:14px auto -62px;padding:0 10px;display:flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 34px rgba(0,0,0,.14);z-index:20}
+.nav-shell{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),1360px);height:62px;margin:0;padding:0 10px;display:flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 34px rgba(0,0,0,.14);z-index:20}
 .site-card-nav{flex:1;min-width:0;width:auto;max-width:none;margin:0;transform:none}
 .site-card-nav .card-nav__panel{overflow:visible;border-radius:999px;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .site-card-nav .card-nav__rim{display:none}
@@ -284,7 +284,7 @@ button:disabled{cursor:default}
 .nav-theme-toggle:hover{border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 .hero{padding-top:94px}
 .hero-topline{justify-content:flex-end}
-@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:10px auto -56px;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.site-card-nav[data-open] .card-nav__panel{right:-38px}.site-card-nav[data-open] .card-nav__bar{width:calc(100% - 38px)}.site-card-nav[data-open] .card-nav__content{right:38px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}
+@media(max-width:600px){.nav-shell{top:10px;width:calc(100% - 24px);height:56px;margin:0;padding:0 7px;gap:2px}.site-card-nav{width:auto;flex:1}.site-card-nav .card-nav__bar{padding-inline:4px}.site-card-nav .card-nav__logo{transform:none}.site-card-nav .card-nav__logo .brand-logo{width:30px;height:30px}.site-card-nav .card-nav__cta{height:38px;padding-inline:13px}.site-card-nav[data-open] .card-nav__panel{right:-38px}.site-card-nav[data-open] .card-nav__bar{width:calc(100% - 38px)}.site-card-nav[data-open] .card-nav__content{right:38px}.nav-theme-toggle{width:36px;height:36px}.hero{padding-top:75px}.hero-topline{display:none}}
 
 /* Primary brand mark */
 .site-card-nav .card-nav__logo .brand-logo-horizontal{display:block;width:auto;height:26px;max-width:210px;object-fit:contain;border:0;border-radius:0;background:transparent}
