@@ -12,6 +12,7 @@ import PixelCard from './components/PixelCard';
 import { HeroVideoMarquee } from './components/HeroVideoMarquee';
 import { WorkVideoGrid } from './components/WorkVideoGrid';
 import { WorkGraphicsGrid } from './components/WorkGraphicsGrid';
+import { WorkWebGrid } from './components/WorkWebGrid';
 import { PageLoader } from './components/PageLoader';
 import './styles.css';
 
@@ -204,10 +205,26 @@ const workCategories = [
     id: 'Web Design',
     label: 'Web Design',
     items: [
-      { id: 'w-fw-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add site link' },
-      { id: 'w-fw-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add site link' },
-      { id: 'w-ds-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add site link' },
-      { id: 'w-ds-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add site link' },
+      {
+        id: 'w-srtsidecar',
+        title: 'SRT Sidecar',
+        domain: 'srtsidecar.vercel.app',
+        url: 'https://srtsidecar.vercel.app/',
+        src: '/web-design/srtsidecar.jpg',
+      },
+      {
+        id: 'w-reyouth',
+        title: 'The ReYouth Company',
+        domain: 'reyouth.vercel.app',
+        url: 'https://reyouth.vercel.app/',
+        src: '/web-design/reyouth.jpg',
+      },
+      {
+        id: 'w-nda',
+        title: 'Many more (NDA)',
+        subtitle: 'Private client builds & custom web experiences',
+        nda: true,
+      },
     ],
   },
 ];
@@ -510,15 +527,7 @@ function App() {
         ) : filter === 'Graphics' ? (
           <WorkGraphicsGrid items={visibleItems} />
         ) : (
-          <div className="work-grid">
-            {visibleItems.map((item, i) => (
-              <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
-                <div className={`work-visual ${item.color}`}>
-                  <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
-                </div>
-              </article>
-            ))}
-          </div>
+          <WorkWebGrid items={visibleItems} />
         )}
 
         <div className="work-clients" id="clientele">
