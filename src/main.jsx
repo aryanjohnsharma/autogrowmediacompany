@@ -161,7 +161,7 @@ const workCategories = [
         ],
       },
       {
-        title: 'Story Based Edits',
+        title: 'Podcast',
         items: [
           {
             id: 'v-sb-1',
