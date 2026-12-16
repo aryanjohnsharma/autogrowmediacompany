@@ -1,37 +1,6 @@
-.work-video-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.work-video-row {
-  display: grid;
-  gap: 22px;
-}
-
-.work-video-row--portrait {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.work-video-row--portrait[data-count="2"] {
-  grid-template-columns: repeat(2, minmax(0, 290px));
-  justify-content: center;
-}
-
-.work-video-row--portrait[data-count="6"] {
-  grid-template-columns: repeat(3, minmax(0, 320px));
-  justify-content: center;
-}
-
-.work-video-row--landscape {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .work-video-card {
   position: relative;
-  min-width: 0;
+  width: 100%;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 18px;
@@ -44,10 +13,6 @@
   border-color: var(--acid);
   transform: translateY(-2px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-}
-
-.work-video-card.is-playing:hover {
-  transform: none;
 }
 
 .work-video-frame {
@@ -63,15 +28,6 @@
 
 .work-video-card.is-landscape .work-video-frame {
   aspect-ratio: 16 / 9;
-}
-
-.work-video-iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
 }
 
 .work-video-facade {
@@ -95,6 +51,8 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -137,8 +95,8 @@
   top: 50%;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   background: rgba(17, 19, 15, 0.76);
@@ -156,42 +114,85 @@
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-@media (max-width: 900px) {
-  .work-video-shell {
-    gap: 22px;
-  }
+/* Cinema modal */
+.work-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 12, 9, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
 
-  .work-video-row {
-    gap: 16px;
-  }
+.work-video-modal__close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(17, 19, 15, 0.78);
+  color: #f4f7f1;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
 
-  .work-video-row--portrait,
-  .work-video-row--portrait[data-count="2"],
-  .work-video-row--portrait[data-count="6"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.work-video-modal__close:hover {
+  border-color: var(--acid);
+  background: rgba(25, 30, 22, 0.94);
+}
+
+.work-video-modal__stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0d09;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.work-video-modal__stage[data-format="portrait"] {
+  width: min(88vw, calc(84vh * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+
+.work-video-modal__stage[data-format="landscape"] {
+  width: min(92vw, 960px);
+  aspect-ratio: 16 / 9;
+}
+
+.work-video-modal__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 @media (max-width: 600px) {
-  .work-video-shell {
-    gap: 16px;
-  }
-
-  .work-video-row {
-    gap: 12px;
-  }
-
-  .work-video-row--landscape {
-    grid-template-columns: 1fr;
-  }
-
   .work-video-card {
     border-radius: 14px;
   }
 
   .work-video-play {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .work-video-modal {
+    padding: 16px;
+  }
+
+  .work-video-modal__stage {
+    border-radius: 14px;
   }
 }
 
@@ -199,7 +200,8 @@
   .work-video-card,
   .work-video-thumb,
   .work-video-scrim,
-  .work-video-play {
+  .work-video-play,
+  .work-video-modal__close {
     transition: none;
   }
 }

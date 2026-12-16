@@ -1,22 +1,14 @@
-.work-graphics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  max-width: 1200px;
-  margin: 0 auto;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
 .work-graphic-card {
   position: relative;
-  min-width: 0;
+  width: 100%;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 18px;
   background: linear-gradient(160deg, #171d13 0%, #0c0e09 100%);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -140,18 +132,7 @@
   background: rgba(25, 30, 22, 0.94);
 }
 
-@media (max-width: 900px) {
-  .work-graphics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
 @media (max-width: 600px) {
-  .work-graphics-grid {
-    gap: 12px;
-  }
-
   .work-graphic-card {
     border-radius: 14px;
   }

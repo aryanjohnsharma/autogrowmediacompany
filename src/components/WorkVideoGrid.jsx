@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { WorkMarquee } from './WorkMarquee';
 import './WorkVideoGrid.css';
 
 function buildEmbedUrl(item) {
@@ -26,61 +28,78 @@ function getThumbUrl(item) {
   return `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
 }
 
-function WorkVideoCard({ item, isPlaying, onPlay }) {
-  const thumb = getThumbUrl(item);
-  const label = item.ariaLabel || item.title || 'Play video';
+function WorkVideoModal({ item, onClose }) {
+  const closeRef = useRef(null);
 
-  return (
-    <article
-      className={`work-video-card is-${item.kind || 'portrait'}${isPlaying ? ' is-playing' : ''}`}
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  if (!item) return null;
+
+  const label = item.ariaLabel || item.title || 'Video preview';
+
+  return createPortal(
+    <div
+      className="work-video-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div className="work-video-frame">
-        {isPlaying ? (
-          <iframe
-            className="work-video-iframe"
-            src={buildEmbedUrl(item)}
-            title={label}
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        ) : (
-          <button
-            type="button"
-            className="work-video-facade"
-            aria-label={`Play ${label}`}
-            onClick={() => onPlay(item.id)}
-          >
-            <img
-              className="work-video-thumb"
-              src={thumb}
-              alt={label}
-              loading="eager"
-              decoding="async"
-            />
-            <span className="work-video-scrim" aria-hidden="true" />
-            <span className="work-video-play" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
-              </svg>
-            </span>
-          </button>
-        )}
+      <button
+        ref={closeRef}
+        type="button"
+        className="work-video-modal__close"
+        aria-label="Close video"
+        onClick={onClose}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      <div className="work-video-modal__stage" data-format={item.kind || 'portrait'}>
+        <iframe
+          className="work-video-modal__iframe"
+          src={buildEmbedUrl(item)}
+          title={label}
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
       </div>
-    </article>
+    </div>,
+    document.body,
   );
 }
 
 export function WorkVideoGrid({ items, preloadUrls = [] }) {
-  const [playingId, setPlayingId] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
-  // Stop playback when switching subsection tabs.
   const signature = items.map((i) => i.id).join(',');
   useEffect(() => {
-    setPlayingId(null);
+    setSelectedVideo(null);
   }, [signature]);
 
-  // Warm the browser cache for sibling Video subsection thumbnails so tab switches feel instant.
+  // Warm browser cache for sibling Video subsection thumbnails so tab switches feel instant.
   useEffect(() => {
     if (!preloadUrls.length) return;
     preloadUrls.forEach((url) => {
@@ -90,41 +109,55 @@ export function WorkVideoGrid({ items, preloadUrls = [] }) {
     });
   }, [preloadUrls]);
 
-  const landscapeItems = items.filter((item) => item.kind === 'landscape');
-  const portraitItems = items.filter((item) => item.kind !== 'landscape');
-
   return (
-    <div className="work-video-shell">
-      {landscapeItems.length > 0 && (
-        <div
-          className="work-video-row work-video-row--landscape"
-          data-count={landscapeItems.length}
-        >
-          {landscapeItems.map((item) => (
-            <WorkVideoCard
-              key={item.id}
-              item={item}
-              isPlaying={playingId === item.id}
-              onPlay={setPlayingId}
-            />
-          ))}
-        </div>
+    <>
+      <WorkMarquee
+        items={items}
+        ariaLabel="Our Work video showcase"
+        modalOpen={Boolean(selectedVideo)}
+        renderItem={(item, _idx, consumeDragClick) => {
+          const thumb = getThumbUrl(item);
+          const label = item.ariaLabel || item.title || 'Play video';
+
+          return (
+            <article className={`work-video-card is-${item.kind || 'portrait'}`}>
+              <div className="work-video-frame">
+                <button
+                  type="button"
+                  className="work-video-facade"
+                  aria-label={`Play ${label}`}
+                  onClick={() => {
+                    if (consumeDragClick()) return;
+                    setSelectedVideo(item);
+                  }}
+                >
+                  <img
+                    className="work-video-thumb"
+                    src={thumb}
+                    alt={label}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                  />
+                  <span className="work-video-scrim" aria-hidden="true" />
+                  <span className="work-video-play" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </article>
+          );
+        }}
+      />
+
+      {selectedVideo && (
+        <WorkVideoModal
+          item={selectedVideo}
+          onClose={() => setSelectedVideo(null)}
+        />
       )}
-      {portraitItems.length > 0 && (
-        <div
-          className="work-video-row work-video-row--portrait"
-          data-count={portraitItems.length}
-        >
-          {portraitItems.map((item) => (
-            <WorkVideoCard
-              key={item.id}
-              item={item}
-              isPlaying={playingId === item.id}
-              onPlay={setPlayingId}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { WorkMarquee } from './WorkMarquee';
 import './WorkGraphicsGrid.css';
 
 function GraphicLightbox({ items, activeIndex, onClose, onNavigate }) {
@@ -102,31 +103,35 @@ export function WorkGraphicsGrid({ items }) {
 
   return (
     <>
-      <div
-        className="work-graphics-grid"
+      <WorkMarquee
+        items={items}
+        ariaLabel="Our Work graphics showcase"
+        modalOpen={activeIndex !== null}
         onContextMenu={preventContext}
         onDragStart={preventContext}
-      >
-        {items.map((item, index) => (
-          <article className="work-graphic-card" key={item.id}>
+        renderItem={(item, index, consumeDragClick) => (
+          <article className="work-graphic-card">
             <button
               type="button"
               className="work-graphic-trigger"
               aria-label={`View ${item.alt}`}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => {
+                if (consumeDragClick()) return;
+                setActiveIndex(index);
+              }}
             >
               <img
                 className="work-graphic-img"
                 src={encodeURI(item.src)}
                 alt={item.alt}
-                loading={index < 4 ? 'eager' : 'lazy'}
+                loading="eager"
                 decoding="async"
                 draggable={false}
               />
             </button>
           </article>
-        ))}
-      </div>
+        )}
+      />
 
       {activeIndex !== null && (
         <GraphicLightbox
