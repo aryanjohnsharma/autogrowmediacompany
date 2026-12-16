@@ -10,6 +10,7 @@ import CardNav from './components/CardNav';
 import { RimButton } from './components/rim-button';
 import PixelCard from './components/PixelCard';
 import { HeroVideoMarquee } from './components/HeroVideoMarquee';
+import { WorkVideoGrid } from './components/WorkVideoGrid';
 import { PageLoader } from './components/PageLoader';
 import './styles.css';
 
@@ -34,37 +35,152 @@ const workCategories = [
       {
         title: 'Talking Head',
         items: [
-          { id: 'v-th-1', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
-          { id: 'v-th-2', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
-          { id: 'v-th-3', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
-          { id: 'v-th-4', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
+          {
+            id: 'v-th-1',
+            provider: 'vimeo',
+            videoId: '1251955180',
+            thumb: 'https://i.vimeocdn.com/video/2232958999-980489bbf843c979c4eb4bdba711c59d7e06bd593f5828b1b5198fb2b2cd9796-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Founder Talking Head — Waterfront',
+          },
+          {
+            id: 'v-th-2',
+            provider: 'youtube',
+            videoId: 'SS_YSWoF_Tk',
+            si: '80qUSwMYzYgK76ou',
+            kind: 'portrait',
+            ariaLabel: 'Founder Spotlight — ExtraShot NYC',
+          },
+          {
+            id: 'v-th-3',
+            provider: 'youtube',
+            videoId: 'ALW8GWGObnY',
+            si: 'dMK04jltkfFzBRif',
+            kind: 'portrait',
+            ariaLabel: 'Behind the Build — ExtraShot NYC',
+          },
+          {
+            id: 'v-th-4',
+            provider: 'youtube',
+            videoId: 'LrDubSFcWcg',
+            si: 'lrN3UF1A80B8hl5V',
+            kind: 'portrait',
+            ariaLabel: 'Inside the Studio — ExtraShot NYC',
+          },
         ],
       },
       {
         title: 'Cinematic & Creative',
         items: [
-          { id: 'v-cc-1', title: '[Project name]', kind: 'portrait', color: 'blue', note: 'Add video link' },
-          { id: 'v-cc-2', title: '[Project name]', kind: 'portrait', color: 'lime', note: 'Add video link' },
-          { id: 'v-cc-3', title: '[Project name]', kind: 'portrait', color: 'rose', note: 'Add video link' },
-          { id: 'v-cc-4', title: '[Project name]', kind: 'portrait', color: 'sand', note: 'Add video link' },
+          {
+            id: 'v-cc-1',
+            provider: 'vimeo',
+            videoId: '1251954984',
+            hash: 'd521eefcbe',
+            thumb: 'https://i.vimeocdn.com/video/2232958735-6ecfa69fe903f03a87ae57eb6de3764337b54836c7bbc33be1853b458fc1fe2b-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Cinematic Training Reel — Ball Control',
+          },
+          {
+            id: 'v-cc-2',
+            provider: 'vimeo',
+            videoId: '1251954741',
+            hash: 'd15190001a',
+            thumb: 'https://i.vimeocdn.com/video/2232958642-19573e21f20d61834433d0ac3635cc2589e3be29ba29f22d91842b7fe038e66f-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Remember Why You Started — Athlete Reel',
+          },
+          {
+            id: 'v-cc-3',
+            provider: 'vimeo',
+            videoId: '1251954740',
+            hash: 'b9482614f1',
+            thumb: 'https://i.vimeocdn.com/video/2232958555-ade399e5d92f26e2213fbe455b73f21e41bab09c567e2af8d9e6d4afd0320262-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Discipline Edit — Athlete Reel',
+          },
+          {
+            id: 'v-cc-4',
+            provider: 'youtube',
+            videoId: '2XsObHTThZ8',
+            si: 'BsurIqHbkq-ofcTn',
+            kind: 'portrait',
+            ariaLabel: 'Road to Pro — The Futbolist FC',
+          },
         ],
       },
       {
         title: 'VSL & Commercial',
         items: [
-          { id: 'v-vc-1', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
-          { id: 'v-vc-2', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
-          { id: 'v-vc-3', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
-          { id: 'v-vc-4', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
+          {
+            id: 'v-vc-1',
+            provider: 'vimeo',
+            videoId: '1251955809',
+            thumb: 'https://i.vimeocdn.com/video/2232959699-3907277944e80fe656f55a2ab99b5a9678f7b5fb9ba86b39a389ea94d60f6a70-d_640',
+            kind: 'landscape',
+            ariaLabel: 'Fast Cut Brand Teaser',
+          },
+          {
+            id: 'v-vc-2',
+            provider: 'vimeo',
+            videoId: '1251955808',
+            thumb: 'https://i.vimeocdn.com/video/2232959724-ab8c964fda4243a7f3cca8188b3682ab18f772056d651b2d2804f5a81169b028-d_640',
+            kind: 'landscape',
+            ariaLabel: 'Founder VSL — Headlines Edit',
+          },
+          {
+            id: 'v-vc-3',
+            provider: 'youtube',
+            videoId: 'HDo6fDshSUQ',
+            si: 'FcNUdtLijGrdHw8i',
+            kind: 'portrait',
+            ariaLabel: 'Branded Motion Feature — Tennr',
+          },
+          {
+            id: 'v-vc-4',
+            provider: 'youtube',
+            videoId: 'o6KY1mqkZA8',
+            si: 'Sfyz7MW2amEXTHHt',
+            kind: 'portrait',
+            ariaLabel: 'Brand Spotlight — ICONIQ',
+          },
         ],
       },
       {
         title: 'Story Based Edits',
         items: [
-          { id: 'v-sb-1', title: '[Project name]', kind: 'landscape', color: 'blue', note: 'Add video link' },
-          { id: 'v-sb-2', title: '[Project name]', kind: 'landscape', color: 'lime', note: 'Add video link' },
-          { id: 'v-sb-3', title: '[Project name]', kind: 'landscape', color: 'rose', note: 'Add video link' },
-          { id: 'v-sb-4', title: '[Project name]', kind: 'landscape', color: 'sand', note: 'Add video link' },
+          {
+            id: 'v-sb-1',
+            provider: 'vimeo',
+            videoId: '1251955810',
+            thumb: 'https://i.vimeocdn.com/video/2232959779-037bfa992f12b8b2b5b45aad92c8c77a29483b48bb8e669ba23d8a3e9bc87bb8-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Podcast Clipping Edit',
+          },
+          {
+            id: 'v-sb-2',
+            provider: 'vimeo',
+            videoId: '1251955176',
+            thumb: 'https://i.vimeocdn.com/video/2232959112-66a8e8d56ed24835a970599fcaafca2495e46dd3ddf5684be1f99e153395e8e4-d_640',
+            kind: 'portrait',
+            ariaLabel: 'Co-Founder Conversation Edit',
+          },
+          {
+            id: 'v-sb-3',
+            provider: 'youtube',
+            videoId: '12Ci9PLKNxI',
+            si: 'xOV_eaTFD0aU_HA8',
+            kind: 'portrait',
+            ariaLabel: 'City Conversations — ExtraShot NYC',
+          },
+          {
+            id: 'v-sb-4',
+            provider: 'youtube',
+            videoId: 'GPzjfi5jH04',
+            si: '3H2Wbquzx6Dy3V4c',
+            kind: 'portrait',
+            ariaLabel: 'Founder Takeaway — ExtraShot NYC',
+          },
         ],
       },
     ],
@@ -122,6 +238,10 @@ const workCategories = [
     ],
   },
 ];
+
+const allVideoThumbUrls = (workCategories.find(c => c.id === 'Video')?.subsections || [])
+  .flatMap(sub => sub.items)
+  .map(item => item.thumb || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`);
 
 const clientele = [
   {
@@ -409,15 +529,22 @@ function App() {
             </div>
           )}
         </div>
-        <div className="work-grid">
-          {visibleItems.map((item, i) => (
-            <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
-              <div className={`work-visual ${item.color}`}>
-                <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
-              </div>
-            </article>
-          ))}
-        </div>
+        {filter === 'Video' ? (
+          <WorkVideoGrid
+            items={visibleItems}
+            preloadUrls={allVideoThumbUrls}
+          />
+        ) : (
+          <div className="work-grid">
+            {visibleItems.map((item, i) => (
+              <article className={`work-card ${item.kind} reveal`} key={item.id} style={{ '--delay': `${i * 0.08}s` }}>
+                <div className={`work-visual ${item.color}`}>
+                  <button className="work-play" aria-label={item.note} disabled><Play fill="currentColor" size={16}/></button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <div className="work-clients" id="clientele">
           <div className="work-clients-head">
