@@ -293,6 +293,8 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
 
   const stateRef = useRef({
     scrollX: 0,
+    targetScrollX: 0,
+    velocity: 0,
     boost: 0,
     holdDir: 0,
     totalWidth: 0,
@@ -486,17 +488,36 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
         !state.drag;
 
       if (dt > 0) {
-        if (state.holdDir !== 0 && !state.modalOpen && !state.drag) {
-          state.scrollX += state.holdDir * FAST_HOLD_SPEED_PX * dt;
-        } else if (shouldAdvance) {
-          state.scrollX += MARQUEE_SPEED_PX * dt;
-        }
-        if (Math.abs(state.boost) > 0.25) {
-          const step = state.boost * (1 - Math.exp(-dt * 12));
-          state.scrollX += step;
-          state.boost -= step;
+        if (state.drag) {
+          // Elastic spring ease toward pointer target while dragging.
+          const follow = 1 - Math.exp(-dt * 26);
+          state.scrollX += (state.targetScrollX - state.scrollX) * follow;
         } else {
-          state.boost = 0;
+          if (state.holdDir !== 0 && !state.modalOpen) {
+            state.scrollX += state.holdDir * FAST_HOLD_SPEED_PX * dt;
+            state.velocity = 0;
+          } else if (Math.abs(state.velocity) > 6) {
+            // Apple-style inertial ease-out glide on release, blending smoothly into auto-scroll.
+            state.scrollX += state.velocity * dt;
+            state.velocity *= Math.exp(-dt * 4.2);
+            if (shouldAdvance) {
+              const autoBlend = Math.max(0, 1 - Math.min(1, Math.abs(state.velocity) / 180));
+              state.scrollX += MARQUEE_SPEED_PX * autoBlend * dt;
+            }
+          } else {
+            state.velocity = 0;
+            if (shouldAdvance) {
+              state.scrollX += MARQUEE_SPEED_PX * dt;
+            }
+          }
+          if (Math.abs(state.boost) > 0.25) {
+            const step = state.boost * (1 - Math.exp(-dt * 10));
+            state.scrollX += step;
+            state.boost -= step;
+          } else {
+            state.boost = 0;
+          }
+          state.targetScrollX = state.scrollX;
         }
       }
 
@@ -516,11 +537,17 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const handlePointerDown = (event) => {
     usedKeyboardRef.current = false;
     if (event.button !== 0 || event.target.closest('[data-marquee-toggle], .hero-marquee__sound')) return;
+    stateRef.current.velocity = 0;
+    stateRef.current.boost = 0;
+    stateRef.current.targetScrollX = stateRef.current.scrollX;
     stateRef.current.drag = {
       id: event.pointerId,
       x0: event.clientX,
       y0: event.clientY,
       startScroll: stateRef.current.scrollX,
+      lastX: event.clientX,
+      lastTime: performance.now(),
+      vel: 0,
       moved: false,
     };
   };
@@ -528,6 +555,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const handlePointerMove = (event) => {
     const drag = stateRef.current.drag;
     if (!drag || drag.id !== event.pointerId) return;
+    const now = performance.now();
     const dx = event.clientX - drag.x0;
     const dy = event.clientY - drag.y0;
     if (!drag.moved && Math.hypot(dx, dy) > 6) {
@@ -540,7 +568,13 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       viewportRef.current?.classList.add('is-dragging');
     }
     if (drag.moved) {
-      stateRef.current.scrollX = drag.startScroll - dx;
+      const stepDt = Math.max(0.004, (now - drag.lastTime) / 1000);
+      const instantVel = -(event.clientX - drag.lastX) / stepDt;
+      // Exponentially smoothed release velocity for Apple-like inertia.
+      drag.vel = drag.vel * 0.55 + instantVel * 0.45;
+      drag.lastX = event.clientX;
+      drag.lastTime = now;
+      stateRef.current.targetScrollX = drag.startScroll - dx;
     }
   };
 
@@ -548,6 +582,8 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
     const drag = stateRef.current.drag;
     if (!drag || drag.id !== event.pointerId) return;
     lastDragMovedRef.current = drag.moved;
+    const stale = performance.now() - drag.lastTime > 90;
+    stateRef.current.velocity = drag.moved && !stale ? Math.max(-2400, Math.min(2400, drag.vel)) : 0;
     stateRef.current.drag = null;
     viewportRef.current?.classList.remove('is-dragging');
     if (viewportRef.current?.hasPointerCapture?.(event.pointerId)) {
