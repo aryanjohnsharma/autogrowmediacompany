@@ -4,6 +4,9 @@
   gap: 22px;
   max-width: 1200px;
   margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .work-graphic-card {
@@ -44,6 +47,8 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -62,6 +67,9 @@
   background: rgba(10, 12, 9, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .work-graphic-modal__close {
@@ -95,15 +103,22 @@
   max-height: 88vh;
 }
 
+.work-graphic-modal__frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
 .work-graphic-modal__img {
   display: block;
   max-width: min(78vw, 460px);
   max-height: 86vh;
   width: auto;
   height: auto;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .work-graphic-modal__nav {
@@ -149,10 +164,13 @@
     gap: 8px;
   }
 
+  .work-graphic-modal__frame {
+    border-radius: 14px;
+  }
+
   .work-graphic-modal__img {
     max-width: calc(100vw - 112px);
     max-height: 82vh;
-    border-radius: 14px;
   }
 
   .work-graphic-modal__nav {

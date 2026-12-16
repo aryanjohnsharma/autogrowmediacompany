@@ -33,12 +33,16 @@ function GraphicLightbox({ items, activeIndex, onClose, onNavigate }) {
 
   if (!item) return null;
 
+  const preventContext = (event) => event.preventDefault();
+
   return createPortal(
     <div
       className="work-graphic-modal"
       role="dialog"
       aria-modal="true"
       aria-label={item.alt}
+      onContextMenu={preventContext}
+      onDragStart={preventContext}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -67,11 +71,14 @@ function GraphicLightbox({ items, activeIndex, onClose, onNavigate }) {
           </svg>
         </button>
 
-        <img
-          className="work-graphic-modal__img"
-          src={encodeURI(item.src)}
-          alt={item.alt}
-        />
+        <div className="work-graphic-modal__frame">
+          <img
+            className="work-graphic-modal__img"
+            src={encodeURI(item.src)}
+            alt={item.alt}
+            draggable={false}
+          />
+        </div>
 
         <button
           type="button"
@@ -91,10 +98,15 @@ function GraphicLightbox({ items, activeIndex, onClose, onNavigate }) {
 
 export function WorkGraphicsGrid({ items }) {
   const [activeIndex, setActiveIndex] = useState(null);
+  const preventContext = (event) => event.preventDefault();
 
   return (
     <>
-      <div className="work-graphics-grid">
+      <div
+        className="work-graphics-grid"
+        onContextMenu={preventContext}
+        onDragStart={preventContext}
+      >
         {items.map((item, index) => (
           <article className="work-graphic-card" key={item.id}>
             <button
@@ -109,6 +121,7 @@ export function WorkGraphicsGrid({ items }) {
                 alt={item.alt}
                 loading={index < 4 ? 'eager' : 'lazy'}
                 decoding="async"
+                draggable={false}
               />
             </button>
           </article>
