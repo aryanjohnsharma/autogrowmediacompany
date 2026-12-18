@@ -689,15 +689,6 @@ function App() {
             })}
           </div>
         </div>
-        <button
-          type="button"
-          className="hero-scroll-cue reveal delay-2"
-          aria-label="Scroll to selected video edits"
-          onClick={() => document.getElementById('hero-reel')?.scrollIntoView({ behavior: 'smooth' })}
-        >
-          <span>Scroll</span>
-          <span className="hero-scroll-line" aria-hidden="true"><i /></span>
-        </button>
       </section>
 
       <section className="services section-pad" id="services">
@@ -779,15 +770,6 @@ function App() {
             <CallCta label="Let’s Talk"/>
           </div>
         </aside>
-        <button
-          type="button"
-          className="hero-scroll-cue reveal delay-2"
-          aria-label="Scroll to selected video edits"
-          onClick={() => document.getElementById('hero-reel')?.scrollIntoView({ behavior: 'smooth' })}
-        >
-          <span>Scroll</span>
-          <span className="hero-scroll-line" aria-hidden="true"><i /></span>
-        </button>
       </section>
 
       </div>
