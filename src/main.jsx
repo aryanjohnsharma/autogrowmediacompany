@@ -408,20 +408,20 @@ const clientele = [
 ];
 
 const heroVideos = [
-  { id: '1251955810', title: 'PODCAST CLIPPING 1', format: 'portrait' },
-  { id: '1251955809', title: 'Fast Cut Teaser', format: 'landscape' },
-  { id: '1251955808', title: 'VSL 2', format: 'landscape' },
-  { id: '1251955176', title: 'TALKING HEAD 1', format: 'portrait' },
-  { id: '1251955180', title: 'TALKING HEAD 5', format: 'portrait' },
-  { id: '1251954984', hash: 'd521eefcbe', title: 'IMG_4706', format: 'portrait' },
-  { id: '1251954903', hash: '10431ac07a', title: 'IMG_3873', format: 'portrait' },
-  { id: '1251954882', hash: '57b61dd913', title: 'IMG_2368', format: 'portrait' },
-  { id: '1251954741', hash: 'd15190001a', title: 'IMG_0080', format: 'portrait' },
-  { id: '1251954898', hash: '32276964fc', title: 'IMG_3532', format: 'portrait' },
-  { id: '1251954740', hash: 'b9482614f1', title: 'IMG_2281', format: 'portrait' },
-  { id: '1251955001', hash: 'd43ce07783', title: 'IMG_9865', format: 'portrait' },
-  { id: '1251954744', hash: 'a3e13f0846', title: 'IMG_1491', format: 'portrait' },
-  { id: '1251954742', hash: '89aafe0cbc', title: 'IMG_0173', format: 'portrait' },
+  { id: '1251955810', title: 'PODCAST CLIPPING 1', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232959779-037bfa992f12b8b2b5b45aad92c8c77a29483b48bb8e669ba23d8a3e9bc87bb8-d_640' },
+  { id: '1251955809', title: 'Fast Cut Teaser', format: 'landscape', poster: 'https://i.vimeocdn.com/video/2232959699-3907277944e80fe656f55a2ab99b5a9678f7b5fb9ba86b39a389ea94d60f6a70-d_640' },
+  { id: '1251955808', title: 'VSL 2', format: 'landscape', poster: 'https://i.vimeocdn.com/video/2232959724-ab8c964fda4243a7f3cca8188b3682ab18f772056d651b2d2804f5a81169b028-d_640' },
+  { id: '1251955176', title: 'TALKING HEAD 1', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232959112-66a8e8d56ed24835a970599fcaafca2495e46dd3ddf5684be1f99e153395e8e4-d_640' },
+  { id: '1251955180', title: 'TALKING HEAD 5', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958999-980489bbf843c979c4eb4bdba711c59d7e06bd593f5828b1b5198fb2b2cd9796-d_640' },
+  { id: '1251954984', hash: 'd521eefcbe', title: 'IMG_4706', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958735-6ecfa69fe903f03a87ae57eb6de3764337b54836c7bbc33be1853b458fc1fe2b-d_640' },
+  { id: '1251954903', hash: '10431ac07a', title: 'IMG_3873', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958704-3c4c487210439d89d4a39488b65e35d698285d2461d792ca9ed14be4ebdb6a87-d_640' },
+  { id: '1251954882', hash: '57b61dd913', title: 'IMG_2368', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958635-f86780b1d2db337200a6da1f90d936a57da96d676e845b1c0cf95e983ef63b53-d_640' },
+  { id: '1251954741', hash: 'd15190001a', title: 'IMG_0080', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958642-19573e21f20d61834433d0ac3635cc2589e3be29ba29f22d91842b7fe038e66f-d_640' },
+  { id: '1251954898', hash: '32276964fc', title: 'IMG_3532', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958660-54435008e1e6b55cc83a664ae442f706f6fb20def6229184ec6caf9b048fbb4c-d_640' },
+  { id: '1251954740', hash: 'b9482614f1', title: 'IMG_2281', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958555-ade399e5d92f26e2213fbe455b73f21e41bab09c567e2af8d9e6d4afd0320262-d_640' },
+  { id: '1251955001', hash: 'd43ce07783', title: 'IMG_9865', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958739-1aaa8d1f6ff97fb0cfc9835fb635be3d8cc92a341fcc43643117ab740487f0ee-d_640' },
+  { id: '1251954744', hash: 'a3e13f0846', title: 'IMG_1491', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958543-0c3b9ae94c9c2ffd7ce891c740c23463362a9fc22b9ef7982f7931e4ff7aad97-d_640' },
+  { id: '1251954742', hash: '89aafe0cbc', title: 'IMG_0173', format: 'portrait', poster: 'https://i.vimeocdn.com/video/2232958532-5a5b127597b7034bfc583f6d898420dcf1e04fdec5934a5a6bbb01ea9ac4e936-d_640' },
 ];
 
 const heroSublines = [

@@ -49,7 +49,8 @@ function buildVimeoUrl(video, { preview }) {
   if (video.hash) params.set('h', video.hash);
   if (preview) {
     params.set('muted', '1');
-    params.set('quality', '540p');
+    params.set('quality', '360p');
+    params.set('pip', '0');
   } else {
     params.set('muted', '0');
   }
@@ -280,6 +281,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const viewportRef = useRef(null);
   const cardRefs = useRef([]);
   const previewPlayersRef = useRef([]);
+  const cardInViewRef = useRef([]);
   const readyIndicesRef = useRef(new Set());
   const reportedReadyRef = useRef(false);
   const triggerRef = useRef(null);
@@ -350,16 +352,31 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
     previewPlayersRef.current[index] = player;
 
     const revealOnFrame = () => markCardReady(index);
-    player.on('play', revealOnFrame);
-    player.on('bufferend', revealOnFrame);
     player.on('timeupdate', (data) => {
-      if (data?.seconds > 0) revealOnFrame();
+      if (data?.seconds > 0.04) revealOnFrame();
+    });
+    player.on('bufferstart', () => {
+      // Keep crisp poster visible underneath if a stream stalls, instead of showing Vimeo's spinner.
+      const card = cardRefs.current[index];
+      if (card && card.getAttribute('data-video-ready') === 'true') {
+        card.removeAttribute('data-video-ready');
+      }
     });
 
     player.setMuted(true).catch(() => {});
-    player.play().catch(() => {});
+    if (cardInViewRef.current[index] !== false) {
+      player.play().catch(() => {});
+    } else {
+      player.pause().catch(() => {});
+    }
 
-    window.setTimeout(revealOnFrame, window.innerWidth <= 768 ? 1400 : 2600);
+    // Ensure the page preloader settles promptly even if Vimeo buffers slowly.
+    window.setTimeout(() => {
+      if (!reportedReadyRef.current) {
+        reportedReadyRef.current = true;
+        onInitialReady?.();
+      }
+    }, 1500);
   };
 
   const muteAllPreviews = () => {
@@ -441,6 +458,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
       const total = state.totalWidth;
       if (!total) return;
 
+      const viewportWidth = viewport.clientWidth || window.innerWidth;
       for (let i = 0; i < videos.length; i += 1) {
         const el = cardRefs.current[i];
         if (!el) continue;
@@ -451,6 +469,21 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
           x -= total;
         }
         el.style.transform = `translate3d(${x}px, -50%, 0)`;
+
+        // Only decode/play cards near or inside the viewport so 15 streams don't starve each other.
+        const inView = x > -width - 240 && x < viewportWidth + 240;
+        const wasInView = cardInViewRef.current[i];
+        if (inView !== wasInView) {
+          cardInViewRef.current[i] = inView;
+          const player = previewPlayersRef.current[i];
+          if (player) {
+            if (inView) {
+              player.play().catch(() => {});
+            } else {
+              player.pause().catch(() => {});
+            }
+          }
+        }
       }
     };
 
@@ -665,6 +698,17 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
                 className="hero-marquee__card"
                 data-format={video.format}
               >
+                {video.poster && (
+                  <img
+                    className="hero-marquee__poster"
+                    src={video.poster}
+                    alt=""
+                    aria-hidden="true"
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    draggable={false}
+                  />
+                )}
                 {index < mountLimit && (
                   <iframe
                     className="hero-marquee__iframe"
