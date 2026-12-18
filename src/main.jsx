@@ -449,6 +449,16 @@ function App() {
     ) : (
     <main id="top">
       <section className="hero">
+        <div className="hero-bg-video" aria-hidden="true">
+          <iframe
+            src="https://player.vimeo.com/video/1256456615?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&dnt=1&app_id=58479"
+            title="Hero background video"
+            tabIndex={-1}
+            loading="eager"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
         <div className="hero-intro">
           <h1 className="reveal delay-1">Your Content Partner</h1>
           <div className="hero-rotating-sub reveal delay-2" aria-live="polite">
