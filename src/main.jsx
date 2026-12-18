@@ -572,14 +572,14 @@ function App() {
             </div>
           </div>
         </div>
-        <div className="hero-showcase reveal delay-2" aria-label="Selected video edits">
-          <div className="hero-reel-stage">
-            <HeroVideoMarquee videos={heroVideos} onInitialReady={handleInitialVideosReady} />
-          </div>
-        </div>
       </section>
 
       <div className="textured-sections">
+      <div className="hero-showcase hero-showcase-band reveal delay-2" aria-label="Selected video edits">
+        <div className="hero-reel-stage">
+          <HeroVideoMarquee videos={heroVideos} onInitialReady={handleInitialVideosReady} />
+        </div>
+      </div>
       <FaqSection />
 
       <section className="work-section section-pad" id="work">
