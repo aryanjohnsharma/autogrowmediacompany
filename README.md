@@ -33,13 +33,13 @@
 
 | Section | Highlights |
 | :--- | :--- |
-| **Visual System** | Dark (`#11120f`) & Light (`#f0f0e9`) themes with green accents (`#b6f24a` / `#73bd19` / `#245b16`), paired with **Geist**, **Montserrat Light**, **DM Sans**, **DM Mono**, and **Instrument Serif**. |
-| **Liquid Glass Preloader** | Hardware-adaptive WebGL2 sphere-to-rounded-rectangle glass SDF animation (`PageLoader` + `LiquidGlassLogo`) tuned for mobile Safari and desktop smoothness. |
-| **Floating Navbar** | Minimal `CardNav` pill with an icon-only 3-line menu toggle, centered AutoGrow wordmark, custom crescent moon/sun theme switcher, and full-width 3-card drawer. |
-| **Hero & Video Marquee** | Single-line **Your Content Partner** headline, smoothly cycling blur-fade subcopy, glossy green `RimButton` CTAs, and an infinite `HeroVideoMarquee` with Vimeo mute/unmute controls and a frosted cinema preview modal. |
-| **How We Can Help (FAQ)** | Feathered light-fade section background with 7 collapsible Q&As (all collapsed by default), `+`/`−` transitions, and a direct `Email us` `RimButton`. |
-| **Our Work** | Centered pill category switcher (**Video**, **Graphics**, **Web Design**) with structured subsections: `Talking Head`, `Cinematic & Creative`, `VSL & Commercial`, `Story Based Edits`, `Commercial`, `Creative`, `Thumbnails`, and `Reel Covers`. |
-| **Our Clientele & Showcases** | 8 creator & brand profiles with circular avatars and dedicated hash-routed `#client/<id>` **9:16 vertical reel showcase pages** powered by click-to-play `youtube-nocookie.com` embeds. |
+| **Visual System** | Dark (`#11120f`) & Light (`#f0f0e9`) themes with continuous green textured canvas (`main#top`), green accents (`#b6f24a` / `#73bd19` / `#245b16`), and **Geist**, **Montserrat Light**, **DM Sans**, **DM Mono**, and **Instrument Serif**. |
+| **Liquid Glass Preloader** | Hardware-adaptive WebGL2 sphere-to-rounded-rectangle glass SDF animation (`PageLoader` + `LiquidGlassLogo`), synchronized to hero background video playback. |
+| **Full-Screen Priority Hero** | Full-bleed `100svh` Vimeo background video (`1256456615`) prioritized first with preloaded poster, smooth bottom alpha dissolve into the green texture, responsive frosted subtext pill, glossy green `RimButton` CTAs, and an architectural `SCROLL` cue. |
+| **Hero Reel Marquee** | Positioned below the hero with Apple-style elastic drag & inertial momentum, viewport-gated playback (pauses off-screen cards to prevent buffering), mute/unmute controls, and a frosted cinema modal. |
+| **How We Can Help (FAQ)** | Symmetric feathered fade background with 7 collapsible Q&As (all collapsed by default), `+`/`−` transitions, and an `Email us` `RimButton`. |
+| **Our Work** | Centered pill switcher (**Video**, **Graphics**, **Web Design**):<br>• **Video:** Bounded left↔right ping-pong scroller with elastic rubber-band edges across **Talking Head**, **Cinematic & Creative** (14 reels), **VSL & Commercial**, and **Podcast**, each tagged by visual vibe and opening in a frosted cinema modal.<br>• **Graphics:** Bounded ping-pong scroller of 8 `9:16` posters with right-click/drag save protection and a frosted zoom lightbox.<br>• **Web Design:** 3-card live showcase (**SRT Sidecar**, **The ReYouth Company**, **Krrish Sharma**) plus a **Many more (NDA)** pill badge. |
+| **Our Clientele & Showcases** | 4 featured clients with circular avatars, clear `View profile` / `Client profile` action footers, and dedicated `#client/<id>` **9:16** vertical reel pages with bottom-overlay titles and `youtube-nocookie.com` embeds. |
 | **What We Do** | Compact 4-column `PixelCard` bento grid (`01–04` + full-width `05`) with matched light/dark sizing and a centered green-tinted CTA box. |
 | **Footer** | Floating dark green-glow `FooterGlow` panel featuring a **Book a Discovery Call** Cal.com trigger, logo, quick links, Instagram, and email. |
 
@@ -47,16 +47,12 @@
 
 ## 🤝 Our Clientele
 
-| Client | Handle | Showcase |
+| Client | Focus | Showcase |
 | :--- | :--- | :--- |
-| **EXTRASHOT NYC** | [`@extrashotnyc`](https://www.instagram.com/extrashotnyc) | [8 Videos →](https://autogrowmediacompany.vercel.app/#client/extrashotnyc) |
-| **Harddik Hemansu Bhhatt** | [`@hardikbhattt`](https://www.instagram.com/hardikbhattt) | [10 Videos →](https://autogrowmediacompany.vercel.app/#client/hardikbhattt) |
-| **The Futbolist FC** | [`@thefutbolistfc`](https://www.instagram.com/thefutbolistfc) | [6 Videos →](https://autogrowmediacompany.vercel.app/#client/thefutbolistfc) |
-| **Xavier Smith** | [`@xaviertainment`](https://www.instagram.com/xaviertainment) | [Instagram →](https://www.instagram.com/xaviertainment) |
-| **Kunal Dutt** | [`@brownboycode`](https://www.instagram.com/brownboycode) | [Instagram →](https://www.instagram.com/brownboycode) |
-| **Quinton Wilson** | [`@qwskillzz`](https://www.instagram.com/qwskillzz) | [Instagram →](https://www.instagram.com/qwskillzz) |
-| **Karan Makkar** | [`@karanmakkar33`](https://www.instagram.com/karanmakkar33) | [Instagram →](https://www.instagram.com/karanmakkar33) |
-| **David Karunarathne** | [`@david_karunarathne`](https://www.instagram.com/david_karunarathne) | [Instagram →](https://www.instagram.com/david_karunarathne) |
+| **Xavier Smith** | Relationship Coach & Creator | [Client Profile →](https://www.instagram.com/xaviertainment) |
+| **Harddik Hemansu Bhhatt** | Pro Footballer, East Bengal FC | [10 Videos →](https://autogrowmediacompany.vercel.app/#client/hardikbhattt) |
+| **The Futbolist FC** | Pro Football Team for Free Agents | [6 Videos →](https://autogrowmediacompany.vercel.app/#client/thefutbolistfc) |
+| **EXTRASHOT NYC** | NYC Founder Media Series | [8 Videos →](https://autogrowmediacompany.vercel.app/#client/extrashotnyc) |
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
@@ -65,8 +61,8 @@
 - **Framework:** React + Vite
 - **Icons:** `@hugeicons/react` & `@hugeicons/core-free-icons`
 - **Scheduling:** `@calcom/embed-react`
-- **Shaders & Motion:** Custom WebGL2 SDF glass preloader + CSS keyframes & spring transitions
-- **Media:** Vimeo Player API + privacy-enhanced `youtube-nocookie.com` click-to-play facades
+- **Shaders & Physics:** Custom WebGL2 SDF glass preloader + Apple-style spring & rubber-band drag momentum
+- **Media:** Priority-loaded Vimeo Player API + privacy-enhanced `youtube-nocookie.com` click-to-play facades
 - **Social Preview:** Custom Open Graph image at `public/og-preview.jpg`
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
