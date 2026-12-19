@@ -573,7 +573,7 @@ function App() {
         <div className="hero-bg-video" data-bg-ready={heroBgReady ? 'true' : undefined} aria-hidden="true">
           <img
             className="hero-bg-poster"
-            src="https://i.vimeocdn.com/video/2239348122-b1367e2a53df1574d4949b9056df1e03ae7dc5631ee2173ba80fff63f610bfe2-d_1280"
+            src="https://i.vimeocdn.com/video/2239818457-8eecf16b9d8c6f60eb6cd40fdb6fa2be78617287a9a90426790d695f39e19867-d_1280"
             alt=""
             aria-hidden="true"
             fetchPriority="high"
@@ -581,7 +581,7 @@ function App() {
           />
           <iframe
             ref={heroBgIframeRef}
-            src="https://player.vimeo.com/video/1256456615?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&quality=720p&dnt=1&app_id=58479"
+            src="https://player.vimeo.com/video/1256735825?h=377b195a39&background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&quality=720p&dnt=1&app_id=58479"
             title="Hero background video"
             tabIndex={-1}
             loading="eager"

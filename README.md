@@ -52,7 +52,7 @@
 | Layer | Implementation Details |
 | :--- | :--- |
 | **SEO & AEO Ready** | Canonical URL, Open Graph & Twitter cards (`public/og-preview.jpg`), `Schema.org` `ProfessionalService` + `WebSite` + `FAQPage` JSON-LD, `public/robots.txt` (allowing search & AI answer crawlers), `public/sitemap.xml`, and `public/llms.txt`. |
-| **Priority Hero & Preloader** | Hardware-adaptive WebGL2 SDF glass preloader (`PageLoader` + `LiquidGlassLogo`) synchronized to first-frame playback of the full-screen `100svh` Vimeo hero video (`1256456615`), dissolving seamlessly into the continuous green textured canvas. |
+| **Priority Hero & Preloader** | Hardware-adaptive WebGL2 SDF glass preloader (`PageLoader` + `LiquidGlassLogo`) synchronized to first-frame playback of the full-screen `100svh` Vimeo hero video (`1256735825`), dissolving seamlessly into the continuous green textured canvas. |
 | **Elastic Reel & Work Scrollers** | Apple-style spring & rubber-band drag momentum across the below-hero reel marquee and bounded left↔right ping-pong **Our Work** tracks (**Talking Head**, **Cinematic & Creative**, **VSL & Commercial**, **Podcast**, and **Graphics**). |
 | **Client Showcases & Web Builds** | Dedicated `#client/<id>` **9:16** vertical video showcase pages (`youtube-nocookie.com` click-to-play embeds) plus **Web Design** builds (**SRT Sidecar**, **The ReYouth Company**, **Krrish Sharma**, NDA). |
 | **Booking & Conversion** | Glossy `RimButton` CTAs wired to Cal.com 15-minute discovery calls inside the hero, services bento, and `FooterGlow`. |
