@@ -439,11 +439,42 @@ function App() {
   const [filter, setFilter] = useState('Video');
   const [subFilter, setSubFilter] = useState(0);
   const [videosReady, setVideosReady] = useState(false);
+  const [heroBgReady, setHeroBgReady] = useState(false);
   const [revealPhase, setRevealPhase] = useState('loading');
+  const heroBgIframeRef = useRef(null);
   const audioContext = useRef(null);
   const handleInitialVideosReady = useCallback(() => setVideosReady(true), []);
   const handleRevealStart = useCallback(() => setRevealPhase('revealing'), []);
   const handleRevealComplete = useCallback(() => setRevealPhase('settled'), []);
+  const handleHeroBgLoad = useCallback(() => {
+    const iframe = heroBgIframeRef.current;
+    const markReady = () => setHeroBgReady(true);
+    const fallback = window.setTimeout(markReady, 1800);
+    const attach = () => {
+      if (!iframe || !window.Vimeo?.Player) return false;
+      const player = new window.Vimeo.Player(iframe);
+      const onPlayFrame = (data) => {
+        if (data?.seconds === undefined || data.seconds > 0.02) {
+          window.clearTimeout(fallback);
+          markReady();
+        }
+      };
+      player.on('play', () => {
+        window.clearTimeout(fallback);
+        markReady();
+      });
+      player.on('timeupdate', onPlayFrame);
+      player.setMuted(true).catch(() => {});
+      player.play().catch(() => {});
+      return true;
+    };
+    if (!attach()) {
+      const poll = window.setInterval(() => {
+        if (attach()) window.clearInterval(poll);
+      }, 80);
+      window.setTimeout(() => window.clearInterval(poll), 1800);
+    }
+  }, []);
   useEffect(() => {
     (async function initializeCalEmbed() {
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
@@ -523,7 +554,7 @@ function App() {
   ].filter(Boolean).join(' ');
 
   return <>
-    <PageLoader contentReady={videosReady || Boolean(activeClient)} onRevealStart={handleRevealStart} onRevealComplete={handleRevealComplete} />
+    <PageLoader contentReady={heroBgReady || Boolean(activeClient)} onRevealStart={handleRevealStart} onRevealComplete={handleRevealComplete} />
     <div className={siteClass} onClickCapture={playButtonSound}>
     <header className="nav nav-shell">
       <CardNav className="site-card-nav" logo={<img className="brand-logo brand-logo-horizontal" src="/autogrow-main-logo.png" alt="Autogrow Media Company"/>} logoAlt="Autogrow Media Company home" logoHref="#top" items={navigationItems} menuLabel={false} theme={light ? 'light' : 'dark'} surface="solid" cardEffect="fade" openOn="click" bounce={0} accentColor={light ? '#73bd19' : '#b6f24a'} maxWidth={1000} style={{ '--cn-max': '1000px', '--cn-logo': '30px', '--cn-radius': '28px', '--cn-panel': light ? '#f0f0e9' : '#11120f', '--cn-solid': light ? '#f0f0e9' : '#11120f', '--cn-edge': light ? 'rgba(24,25,19,.12)' : 'rgba(255,255,255,.1)', '--cn-highlight': 'transparent', '--cn-tile': light ? '#e6e7de' : '#191a17', '--cn-tile-rim': 'none', '--cn-shadow': 'none', '--cn-cta': light ? '#73bd19' : '#b6f24a', '--cn-cta-ink': '#13150e', '--cn-cta-shadow': 'none' }} />
@@ -539,14 +570,24 @@ function App() {
     ) : (
     <main id="top">
       <section className="hero">
-        <div className="hero-bg-video" aria-hidden="true">
+        <div className="hero-bg-video" data-bg-ready={heroBgReady ? 'true' : undefined} aria-hidden="true">
+          <img
+            className="hero-bg-poster"
+            src="https://i.vimeocdn.com/video/2239348122-b1367e2a53df1574d4949b9056df1e03ae7dc5631ee2173ba80fff63f610bfe2-d_1280"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+          />
           <iframe
-            src="https://player.vimeo.com/video/1256456615?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&dnt=1&app_id=58479"
+            ref={heroBgIframeRef}
+            src="https://player.vimeo.com/video/1256456615?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&quality=720p&dnt=1&app_id=58479"
             title="Hero background video"
             tabIndex={-1}
             loading="eager"
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
+            onLoad={handleHeroBgLoad}
           />
         </div>
         <div className="hero-intro">
@@ -586,7 +627,7 @@ function App() {
       <div className="textured-sections">
       <div className="hero-showcase hero-showcase-band reveal delay-2" id="hero-reel" aria-label="Selected video edits">
         <div className="hero-reel-stage">
-          <HeroVideoMarquee videos={heroVideos} onInitialReady={handleInitialVideosReady} />
+          <HeroVideoMarquee videos={heroVideos} enabled={heroBgReady} onInitialReady={handleInitialVideosReady} />
         </div>
       </div>
       <FaqSection />

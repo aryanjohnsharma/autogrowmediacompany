@@ -277,7 +277,7 @@ function ExpandedVideoModal({ video, onClose }) {
  * Loads initial visible cards first for speed, includes per-card sound toggle,
  * and opens a minimal aspect-matched audio modal on click.
  */
-export function HeroVideoMarquee({ videos, onInitialReady }) {
+export function HeroVideoMarquee({ videos, enabled = true, onInitialReady }) {
   const viewportRef = useRef(null);
   const cardRefs = useRef([]);
   const previewPlayersRef = useRef([]);
@@ -291,7 +291,7 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [manualPaused, setManualPaused] = useState(false);
   const [unmutedIndex, setUnmutedIndex] = useState(null);
-  const [mountLimit, setMountLimit] = useState(getInitialEagerCount);
+  const [mountLimit, setMountLimit] = useState(0);
 
   const stateRef = useRef({
     scrollX: 0,
@@ -312,12 +312,17 @@ export function HeroVideoMarquee({ videos, onInitialReady }) {
   stateRef.current.manualPaused = manualPaused;
   stateRef.current.modalOpen = Boolean(selectedVideo);
 
-  // Mount remaining cards shortly after initial visible cards begin loading.
+  // Wait until hero background video is ready before mounting marquee Vimeo streams.
   useEffect(() => {
+    if (!enabled) return undefined;
+    if (mountLimit === 0) {
+      setMountLimit(getInitialEagerCount());
+      return undefined;
+    }
     if (mountLimit >= videos.length) return undefined;
     const timer = window.setTimeout(() => setMountLimit(videos.length), 1100);
     return () => window.clearTimeout(timer);
-  }, [mountLimit, videos.length]);
+  }, [enabled, mountLimit, videos.length]);
 
   const markCardReady = (index) => {
     const card = cardRefs.current[index];
