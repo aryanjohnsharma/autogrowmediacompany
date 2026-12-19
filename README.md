@@ -78,16 +78,9 @@
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
-## Tech Stack & Local Development
+## Tech Stack
 
 - **Stack:** React 18 · Vite 8 · WebGL2 GLSL Shaders · `@calcom/embed-react` · `@hugeicons/react` · Vimeo Player API · YouTube No-Cookie Embeds
-
-```bash
-npm install   # Install dependencies
-npm run dev   # Start local dev server (http://localhost:5173)
-npm run build # Build production bundle
-npm run preview
-```
 
 <div align="center">
   <br />
