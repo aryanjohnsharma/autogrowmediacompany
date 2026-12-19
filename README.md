@@ -4,7 +4,7 @@
     <img src=".github/assets/hero-banner.svg" alt="AutoGrow Media Company — Your Content Partner" width="100%" />
   </a>
 
-  <br /><br />
+  <h1>AutoGrow Media Company — Founder-Led Content, Video Production &amp; Web Design Studio</h1>
 
   <a href="https://autogrowmediacompany.vercel.app/">
     <img src="https://img.shields.io/badge/Live_Site-autogrowmediacompany.vercel.app-245b16?style=for-the-badge&logo=vercel&logoColor=b6f24a&labelColor=11120f" alt="Live Site" />
@@ -20,32 +20,46 @@
 
   <img src="https://img.shields.io/badge/React-18-172013?style=flat-square&logo=react&logoColor=b6f24a" alt="React" />
   <img src="https://img.shields.io/badge/Vite-8-172013?style=flat-square&logo=vite&logoColor=b6f24a" alt="Vite" />
+  <img src="https://img.shields.io/badge/SEO_%26_AEO-JSON--LD_%2B_llms.txt-172013?style=flat-square&labelColor=11120f&color=73bd19" alt="SEO and AEO Ready" />
   <img src="https://img.shields.io/badge/Cal.com-Embed-172013?style=flat-square&logo=googlecalendar&logoColor=b6f24a" alt="Cal.com" />
-  <img src="https://img.shields.io/badge/Theme-Dark_%26_Light-172013?style=flat-square&labelColor=11120f&color=73bd19" alt="Dark and Light Themes" />
-
-  <p><strong>Your Content Partner.</strong> Strategy, video production, branding, social management, and web experiences built for founders and growing brands.</p>
 
 </div>
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
-## ✨ What's Built
+## What is AutoGrow Media Company?
 
-| Section | Highlights |
-| :--- | :--- |
-| **Visual System** | Dark (`#11120f`) & Light (`#f0f0e9`) themes with continuous green textured canvas (`main#top`), green accents (`#b6f24a` / `#73bd19` / `#245b16`), and **Geist**, **Montserrat Light**, **DM Sans**, **DM Mono**, and **Instrument Serif**. |
-| **Liquid Glass Preloader** | Hardware-adaptive WebGL2 sphere-to-rounded-rectangle glass SDF animation (`PageLoader` + `LiquidGlassLogo`), synchronized to hero background video playback. |
-| **Full-Screen Priority Hero** | Full-bleed `100svh` Vimeo background video (`1256456615`) prioritized first with preloaded poster, smooth bottom alpha dissolve into the green texture, responsive frosted subtext pill, glossy green `RimButton` CTAs, and an architectural `SCROLL` cue. |
-| **Hero Reel Marquee** | Positioned below the hero with Apple-style elastic drag & inertial momentum, viewport-gated playback (pauses off-screen cards to prevent buffering), mute/unmute controls, and a frosted cinema modal. |
-| **How We Can Help (FAQ)** | Symmetric feathered fade background with 7 collapsible Q&As (all collapsed by default), `+`/`−` transitions, and an `Email us` `RimButton`. |
-| **Our Work** | Centered pill switcher (**Video**, **Graphics**, **Web Design**):<br>• **Video:** Bounded left↔right ping-pong scroller with elastic rubber-band edges across **Talking Head**, **Cinematic & Creative** (14 reels), **VSL & Commercial**, and **Podcast**, each tagged by visual vibe and opening in a frosted cinema modal.<br>• **Graphics:** Bounded ping-pong scroller of 8 `9:16` posters with right-click/drag save protection and a frosted zoom lightbox.<br>• **Web Design:** 3-card live showcase (**SRT Sidecar**, **The ReYouth Company**, **Krrish Sharma**) plus a **Many more (NDA)** pill badge. |
-| **Our Clientele & Showcases** | 4 featured clients with circular avatars, clear `View profile` / `Client profile` action footers, and dedicated `#client/<id>` **9:16** vertical reel pages with bottom-overlay titles and `youtube-nocookie.com` embeds. |
-| **What We Do** | Compact 4-column `PixelCard` bento grid (`01–04` + full-width `05`) with matched light/dark sizing and a centered green-tinted CTA box. |
-| **Footer** | Floating dark green-glow `FooterGlow` panel featuring a **Book a Discovery Call** Cal.com trigger, logo, quick links, Instagram, and email. |
+**AutoGrow Media Company** is a content strategy, video editing, brand design, and web development studio for **founders, entrepreneurs, athletes, and growing brands**. Built around founder-led personal branding and full-stack digital execution, AutoGrow handles research, scripting, creative direction, short-form reels, VSLs, graphic design, social media management, and custom websites under one roof.
+
+- **Website:** https://autogrowmediacompany.vercel.app/
+- **Contact:** [autogrowmediacompany@gmail.com](mailto:autogrowmediacompany@gmail.com)
+- **Instagram:** [@autogrowmediacompany](https://www.instagram.com/autogrowmediacompany)
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
-## 🤝 Our Clientele
+## Core Services
+
+1. **Content Strategy & Creative Partnership** — Audience research, content planning, scripting, creative direction, and ongoing performance reviews.
+2. **Video Production & Editing** — Talking head reels, cinematic & creative edits, Video Sales Letters (VSLs), commercial teasers, and podcast clipping.
+3. **Branding & Graphic Design** — Visual identities, brand assets, social media creatives, and campaign graphics.
+4. **Social Media Management** — Content calendars, scheduling, publishing, and analytics-driven iteration.
+5. **Web Design & Digital Experiences** — Conversion-focused landing pages and full custom websites.
+
+<img src=".github/assets/divider.svg" alt="" width="100%" />
+
+## Website Architecture & Features
+
+| Layer | Implementation Details |
+| :--- | :--- |
+| **SEO & AEO Ready** | Canonical URL, Open Graph & Twitter cards (`public/og-preview.jpg`), `Schema.org` `ProfessionalService` + `WebSite` + `FAQPage` JSON-LD, `public/robots.txt` (allowing search & AI answer crawlers), `public/sitemap.xml`, and `public/llms.txt`. |
+| **Priority Hero & Preloader** | Hardware-adaptive WebGL2 SDF glass preloader (`PageLoader` + `LiquidGlassLogo`) synchronized to first-frame playback of the full-screen `100svh` Vimeo hero video (`1256456615`), dissolving seamlessly into the continuous green textured canvas. |
+| **Elastic Reel & Work Scrollers** | Apple-style spring & rubber-band drag momentum across the below-hero reel marquee and bounded left↔right ping-pong **Our Work** tracks (**Talking Head**, **Cinematic & Creative**, **VSL & Commercial**, **Podcast**, and **Graphics**). |
+| **Client Showcases & Web Builds** | Dedicated `#client/<id>` **9:16** vertical video showcase pages (`youtube-nocookie.com` click-to-play embeds) plus **Web Design** builds (**SRT Sidecar**, **The ReYouth Company**, **Krrish Sharma**, NDA). |
+| **Booking & Conversion** | Glossy `RimButton` CTAs wired to Cal.com 15-minute discovery calls inside the hero, services bento, and `FooterGlow`. |
+
+<img src=".github/assets/divider.svg" alt="" width="100%" />
+
+## Featured Clientele
 
 | Client | Focus | Showcase |
 | :--- | :--- | :--- |
@@ -56,30 +70,22 @@
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
-## 🛠️ Tech Stack
+## Frequently Asked Questions (AEO Summary)
 
-- **Framework:** React + Vite
-- **Icons:** `@hugeicons/react` & `@hugeicons/core-free-icons`
-- **Scheduling:** `@calcom/embed-react`
-- **Shaders & Physics:** Custom WebGL2 SDF glass preloader + Apple-style spring & rubber-band drag momentum
-- **Media:** Priority-loaded Vimeo Player API + privacy-enhanced `youtube-nocookie.com` click-to-play facades
-- **Social Preview:** Custom Open Graph image at `public/og-preview.jpg`
+- **Who does AutoGrow work with?** Founders, entrepreneurs, business leaders building personal brands, and growing brands or creators needing ongoing or project-based creative execution.
+- **How much founder time is required?** Around 60 minutes a day at most (often less) for idea sharing, recording, and feedback — AutoGrow handles research, scripting, creative direction, and editing.
+- **How does AutoGrow measure results?** Reach, views, watch time, engagement, shares, profile visits, and inbound enquiries, paired with continuous strategy refinement.
 
 <img src=".github/assets/divider.svg" alt="" width="100%" />
 
-## 🚀 Local Development
+## Tech Stack & Local Development
+
+- **Stack:** React 18 · Vite 8 · WebGL2 GLSL Shaders · `@calcom/embed-react` · `@hugeicons/react` · Vimeo Player API · YouTube No-Cookie Embeds
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start the dev server
-npm run dev
-
-# 3. Build for production
-npm run build
-
-# 4. Preview the production build locally
+npm install   # Install dependencies
+npm run dev   # Start local dev server (http://localhost:5173)
+npm run build # Build production bundle
 npm run preview
 ```
 

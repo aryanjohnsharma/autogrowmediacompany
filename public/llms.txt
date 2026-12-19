@@ -1,0 +1,23 @@
+# AutoGrow Media Company
+
+> Your Content Partner. AutoGrow Media Company helps founders, entrepreneurs, and growing brands plan, produce, and manage founder-led content, short-form and commercial video, brand design, social media, and websites.
+
+- **Website:** https://autogrowmediacompany.vercel.app/
+- **Email:** autogrowmediacompany@gmail.com
+- **Instagram:** https://www.instagram.com/autogrowmediacompany
+
+## Services
+
+1. **Content Strategy & Creative Partnership:** Research, content planning, scripting, creative direction, and ongoing performance reviews.
+2. **Video Production & Editing:** Talking head reels, cinematic & creative edits, VSLs & commercials, and podcast edits.
+3. **Branding & Graphic Design:** Visual identities, brand assets, social media creatives, and campaign designs.
+4. **Social Media Management:** Content planning, scheduling, publishing, and performance tracking.
+5. **Web Design & Digital Experiences:** Custom landing pages and full websites built to convert visitors into customers.
+
+## Featured Clientele & Work
+
+- **EXTRASHOT NYC** (`#client/extrashotnyc`): NYC Founder Media Series (8 vertical reels)
+- **Harddik Hemansu Bhhatt** (`#client/hardikbhattt`): Pro Footballer, East Bengal FC (10 vertical reels)
+- **The Futbolist FC** (`#client/thefutbolistfc`): Pro Football Team for Free Agents (6 vertical reels)
+- **Xavier Smith** (`@xaviertainment`): Relationship Coach & Creator
+- **Web Builds:** [SRT Sidecar](https://srtsidecar.vercel.app/), [The ReYouth Company](https://reyouth.vercel.app/), [Krrish Sharma](https://krrishsharma.vercel.app/)
