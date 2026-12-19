@@ -1,6 +1,8 @@
 .work-marquee {
   position: relative;
   width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .work-marquee__viewport {
@@ -10,20 +12,10 @@
   overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
+}
+
+.work-marquee__viewport.is-static {
+  cursor: default;
 }
 
 .work-marquee__viewport.is-dragging {
@@ -79,9 +71,14 @@
   right: 14px;
 }
 
-.work-marquee__nav:hover {
+.work-marquee__nav:hover:not(:disabled) {
   border-color: var(--acid);
   transform: translateY(-50%) scale(1.06);
+}
+
+.work-marquee__nav:disabled {
+  opacity: 0.28;
+  cursor: default;
 }
 
 .work-marquee__controls {
