@@ -514,8 +514,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 /* Green texture everywhere below the Hero section */
 .site{--body-texture-wash:rgba(17,18,15,.68)}
 .site.light{--body-texture-wash:rgba(240,240,233,.14)}
-main#top{background-color:var(--bg)}
-.textured-sections{position:relative;z-index:1;isolation:isolate;margin-top:-120px;padding-top:120px;background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
+main#top{background-color:var(--bg);background-image:linear-gradient(var(--body-texture-wash),var(--body-texture-wash)),url('/hero-texture.png');background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
+.textured-sections{position:relative;z-index:1;isolation:isolate;background:transparent}
 .textured-sections>*{position:relative;z-index:1}
 .hero{background:transparent}
 .hero::before{display:none}
@@ -575,7 +575,7 @@ main#top{background-color:var(--bg)}
 h1,h2,h3,h4,.hero-intro h1{font-family:'Geist',sans-serif}
 .hero-intro h1 em{display:block;margin:.22em auto 0;max-width:34ch;font-family:'Instrument Serif',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.01em}
 .hero-description,.help-answer-paragraphs p,.service-copy>p,.vsl-heading>p:last-child,.footer-about>p,.footer-link-groups a{font-family:'DM Sans','Geist',sans-serif}
-.hero-bg-video{position:absolute;z-index:-1;inset:0;container-type:size;overflow:hidden;pointer-events:none;opacity:1;background:#11120f;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)}
+.hero-bg-video{position:absolute;z-index:-1;inset:0;container-type:size;overflow:hidden;pointer-events:none;opacity:1;background:transparent;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 74%,rgba(0,0,0,.65) 86%,rgba(0,0,0,.22) 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 74%,rgba(0,0,0,.65) 86%,rgba(0,0,0,.22) 94%,transparent 100%)}
 .hero-bg-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .hero-bg-video::after{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(10,12,9,.28) 0%,rgba(10,12,9,.16) 58%,rgba(10,12,9,.28) 100%)}
 .light .hero-bg-video::after{background:linear-gradient(to bottom,rgba(10,12,9,.26) 0%,rgba(10,12,9,.16) 58%,rgba(10,12,9,.26) 100%)}
