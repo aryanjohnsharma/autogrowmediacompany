@@ -63,7 +63,7 @@
 
 | Client | Focus | Showcase |
 | :--- | :--- | :--- |
-| **Xavier Smith** | Relationship Coach & Creator | [Client Profile →](https://www.instagram.com/xaviertainment) |
+| **Xavier Smith** | Relationship Coach & Creator | [9 Videos →](https://autogrowmediacompany.vercel.app/#client/xaviertainment) |
 | **Harddik Hemansu Bhhatt** | Pro Footballer, East Bengal FC | [10 Videos →](https://autogrowmediacompany.vercel.app/#client/hardikbhattt) |
 | **The Futbolist FC** | Pro Football Team for Free Agents | [6 Videos →](https://autogrowmediacompany.vercel.app/#client/thefutbolistfc) |
 | **EXTRASHOT NYC** | NYC Founder Media Series | [8 Videos →](https://autogrowmediacompany.vercel.app/#client/extrashotnyc) |

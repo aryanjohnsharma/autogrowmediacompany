@@ -19,5 +19,5 @@
 - **EXTRASHOT NYC** (`#client/extrashotnyc`): NYC Founder Media Series (8 vertical reels)
 - **Harddik Hemansu Bhhatt** (`#client/hardikbhattt`): Pro Footballer, East Bengal FC (10 vertical reels)
 - **The Futbolist FC** (`#client/thefutbolistfc`): Pro Football Team for Free Agents (6 vertical reels)
-- **Xavier Smith** (`@xaviertainment`): Relationship Coach & Creator
+- **Xavier Smith** (`#client/xaviertainment`): Relationship Coach & Creator (9 vertical reels)
 - **Web Builds:** [SRT Sidecar](https://srtsidecar.vercel.app/), [The ReYouth Company](https://reyouth.vercel.app/), [Krrish Sharma](https://krrishsharma.vercel.app/)

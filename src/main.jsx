@@ -353,6 +353,17 @@ const clientele = [
     background: 'Relationship Coach & Creator',
     avatar: '/clientele/xaviertainment.jpg',
     url: 'https://www.instagram.com/xaviertainment?knvt=MXRxcm1pNXEya2ZyMA==',
+    videos: [
+      { id: '2lyqwYAYBj4', si: 'jTIq5_sjynKYwAGp', title: 'Honest Conversations' },
+      { id: 'sxNTATCqeTY', si: 'NvPhRUH1NbxE4Zqj', title: 'Modern Dating Reality' },
+      { id: 'xg_H2JtoH2I', si: '05pC-_1T3Hkq-IqS', title: 'Relationship Perspective' },
+      { id: 'jIeRU7Cw0fk', si: 'sRZXpnvKsHqzxdcv', title: 'Real Talk Cut' },
+      { id: 'ki6og9kLdVY', si: 'AzKZiEShPmZdiWMV', title: 'Emotional Clarity' },
+      { id: 'WMGns3QWUgE', si: 'G4Pao-M212y4zAJx', title: 'Connection & Trust' },
+      { id: 'avLsbmwm0Bs', si: 'JLzNPU5OoH5BUNVC', title: 'Love Unfiltered' },
+      { id: 'yNwuTUPkROQ', si: '_r1bqGGGdgk5oreP', title: 'Hard Truths' },
+      { id: 'TZSSsY0w03Y', si: '1dVEn_4ayGpJrcVY', title: 'Coach’s Takeaway' },
+    ],
   },
   {
     id: 'hardikbhattt',
